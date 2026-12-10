@@ -56,9 +56,18 @@ export const luckTurtle: Project = {
       title: '발송과 정산',
       body: '결제된 주문은 발송 기록과 정산 집계로 이어집니다. 우체국 접수는 아직 모의 단계입니다.',
       artifact: {
-        code: 'In: paid 주문(B04), admin 발송 입력(B08), postal_config\nOut: shipments 원장, get_settlement_* 집계(환불일 반영), /orders 추적 링크 표시',
-        codeLang: 'text',
-        caption: '발송·정산 블록의 입출력 정의.',
+        groups: [
+          {
+            heading: '들어오는 것',
+            items: ['결제가 끝난 주문', '사장님이 입력한 발송 정보', '우체국 접수 설정'],
+          },
+          {
+            heading: '나오는 것',
+            items: ['발송 기록', '일별·월별 정산 집계', '구매자 배송 추적 링크'],
+          },
+        ],
+        caption:
+          '설계 문서에서 가져온 발송·정산 블록의 역할입니다. 지금까지 유료 주문이 0건이라 실제 거래로는 확인하지 못했습니다.',
         source: '01_system/07_shipping-settlement.md §2',
       },
     },
@@ -69,7 +78,7 @@ export const luckTurtle: Project = {
         code: '[2026-12-10 22:35:00] INFO === lt_ops_monitor 완료 ===\n[2026-12-10 09:15:06] INFO 일일 요약 발송 완료\n[2026-12-10 08:05:03] INFO 스냅샷 저장 완료: 2026-12-09\n2026-12-10 08:31:16 no changes',
         codeLang: 'text',
         caption: '오늘 실제로 남은 예약 작업 로그.',
-        source: '~/Library/Logs/hih/ (2026-12-10 실행분)',
+        source: '예약 작업 로그 (2026-12-10 실행분)',
       },
     },
   ],

@@ -282,6 +282,18 @@ a.card:hover {
   margin-top: 20px;
 }
 
+.demo-summary-top {
+  margin: 16px 0 0;
+}
+
+.demo-summary-top a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .section {
   padding: 56px 0;
   border-bottom: 1px solid var(--line);
@@ -321,8 +333,28 @@ a.card:hover {
 .diagram svg {
   display: block;
   width: 100%;
-  min-width: 640px;
   height: auto;
+}
+
+.diagram .dg-desktop {
+  min-width: 640px;
+}
+
+.diagram .dg-mobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .diagram {
+    overflow-x: visible;
+  }
+  .diagram .dg-desktop {
+    display: none;
+  }
+  .diagram .dg-mobile {
+    display: block;
+    min-width: 0;
+  }
 }
 
 .caption {
@@ -383,6 +415,30 @@ a.card:hover {
   width: 100%;
   border-radius: 8px;
   background: #f2f0ea;
+}
+
+.artifact-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.artifact-group h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--lucky);
+}
+
+.artifact-group ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-soft);
+}
+
+.artifact-group li {
+  margin: 2px 0;
+  font-size: 15px;
 }
 
 .artifact pre {
@@ -465,6 +521,15 @@ a.card:hover {
   color: var(--unknown);
 }
 
+.badge.summary {
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+}
+
 /* Reusable */
 .reuse-grid {
   display: grid;
@@ -531,7 +596,8 @@ a.card:hover {
   }
   .how-grid,
   .project-grid,
-  .reuse-grid {
+  .reuse-grid,
+  .artifact-groups {
     grid-template-columns: 1fr;
   }
   .step {

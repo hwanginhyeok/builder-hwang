@@ -2,6 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/url';
 import { projectCards } from '../data/projects/index';
+import { luckTurtle } from '../data/projects/luck-turtle';
+import { demoSummaryText } from '../lib/demo';
+
+const luckTurtleSummary = demoSummaryText(luckTurtle.demo);
 ---
 
 <BaseLayout
@@ -53,7 +57,7 @@ import { projectCards } from '../data/projects/index';
                 <span class="name">{card.name}</span>
                 <p class="tagline">{card.tagline}</p>
                 <span class="card-foot">
-                  <span class="badge partial">일부 작동 · 확인 중</span>
+                  <span class="badge summary">{luckTurtleSummary}</span>
                 </span>
               </a>
             ) : (

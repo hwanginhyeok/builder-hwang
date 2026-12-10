@@ -1,11 +1,12 @@
 export type DemoState = 'done' | 'partial' | 'notdone' | 'unknown';
 
 export interface Artifact {
-  // An image under /public, or a short excerpt of a real file.
+  // An image under /public, a short excerpt of a real file, or plain list groups.
   image?: string;
   imageAlt?: string;
   code?: string;
   codeLang?: string;
+  groups?: { heading: string; items: string[] }[];
   caption: string;
   // Where the artifact comes from in the source project.
   source: string;

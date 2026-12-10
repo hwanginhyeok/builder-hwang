@@ -2,7 +2,8 @@
 
 - Date run: 2026-12-10 (KST), `date` => `2026-12-10 22:39:44 KST`
 - Scope: read-only. No login, no form submit, no payment, no database write.
-  The source project `~/Workspace/projects/luck-turtle` was not modified.
+  The source luck-turtle project was not modified.
+- `$LOG_DIR` below is the harness job-log directory on the Mac; only file names are shown.
 
 ## (a) Public pages: HTTP status and fresh screenshots
 
@@ -68,7 +69,7 @@ Output:
 Commands and real tail output:
 
 ```bash
-tail -2 ~/Library/Logs/hih/luck_ops_monitor.log
+tail -2 $LOG_DIR/luck_ops_monitor.log
 ```
 
 ```
@@ -77,7 +78,7 @@ tail -2 ~/Library/Logs/hih/luck_ops_monitor.log
 ```
 
 ```bash
-tail -3 ~/Library/Logs/hih/luck_daily_summary.log
+tail -3 $LOG_DIR/luck_daily_summary.log
 ```
 
 ```
@@ -87,7 +88,7 @@ tail -3 ~/Library/Logs/hih/luck_daily_summary.log
 ```
 
 ```bash
-tail -2 ~/Library/Logs/hih/luck_growth_snapshot.log
+tail -2 $LOG_DIR/luck_growth_snapshot.log
 ```
 
 ```
@@ -96,7 +97,7 @@ tail -2 ~/Library/Logs/hih/luck_growth_snapshot.log
 ```
 
 ```bash
-tail -2 ~/Library/Logs/hih/luck-turtle-notion-sync.log
+tail -2 $LOG_DIR/luck-turtle-notion-sync.log
 ```
 
 ```
@@ -105,7 +106,7 @@ tail -2 ~/Library/Logs/hih/luck-turtle-notion-sync.log
 ```
 
 ```bash
-tail -3 ~/Library/Logs/hih/luck_insta_schedule.log
+tail -3 $LOG_DIR/luck_insta_schedule.log
 ```
 
 ```
@@ -117,7 +118,7 @@ tail -3 ~/Library/Logs/hih/luck_insta_schedule.log
 Last insta-schedule log write: 2026-11-29 09:10 (file mtime). Not loaded now.
 
 ```bash
-tail -3 ~/Library/Logs/hih/luck_turtle_watch.log
+tail -3 $LOG_DIR/luck_turtle_watch.log
 ```
 
 ```

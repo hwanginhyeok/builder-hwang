@@ -1,5 +1,6 @@
 ---
 import { url } from '../lib/url';
+import { demoSummaryText } from '../lib/demo';
 import type { DemoState, Project } from '../data/types';
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const demoSummary = demoSummaryText(project.demo);
 
 const stateLabel: Record<DemoState, string> = {
   done: '오늘 됨',
@@ -22,6 +24,9 @@ const stateLabel: Record<DemoState, string> = {
       <p class="kicker">{project.kicker}</p>
       <h1>{project.name}</h1>
       <p class="summary">{project.summary}</p>
+      <p class="demo-summary-top">
+        <a href="#demo">{project.demoChecked} 확인 · {demoSummary} · 시연 상태로 이동</a>
+      </p>
       <div class="actions">
         {
           project.links.map((link, i) => (
@@ -83,6 +88,20 @@ const stateLabel: Record<DemoState, string> = {
                     />
                   )}
                   {step.artifact.code && <pre>{step.artifact.code}</pre>}
+                  {step.artifact.groups && (
+                    <div class="artifact-groups">
+                      {step.artifact.groups.map((group) => (
+                        <div class="artifact-group">
+                          <h4>{group.heading}</h4>
+                          <ul>
+                            {group.items.map((item) => (
+                              <li>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <div class="artifact-meta">
                     <span>{step.artifact.caption}</span>
                     <span class="src">출처: {step.artifact.source}</span>
@@ -96,7 +115,7 @@ const stateLabel: Record<DemoState, string> = {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="demo">
     <div class="wrap">
       <div class="section-head">
         <h2>시연 상태</h2>

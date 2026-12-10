@@ -3,6 +3,7 @@
 ---
 
 <svg
+  class="dg-desktop"
   viewBox="0 0 820 470"
   xmlns="http://www.w3.org/2000/svg"
   role="img"
@@ -96,4 +97,84 @@
     <circle cx="626" cy="226" r="12" fill="#fbfaf6" stroke="#c26a3f" />
     <text x="626" y="231" text-anchor="middle">6</text>
   </g>
+</svg>
+
+<!-- Vertical layout for narrow screens (<= 640px). -->
+<svg
+  class="dg-mobile"
+  viewBox="0 0 340 700"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="행운의 거북이 시스템 구조를 위에서 아래로 본 그림: 좌판 사진, 사진 처리 워커, 개체 칩, 좌판 화면, 그릇, 주문과 결제, 발송과 정산이 차례로 이어지고, 맨 아래 운영 자동화가 데이터베이스로 연결된다."
+  font-family="inherit"
+>
+  <defs>
+    <marker id="arrow-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f4a3a" />
+    </marker>
+  </defs>
+
+  <!-- 1 -->
+  <rect x="50" y="16" width="240" height="60" rx="12" fill="#ffffff" stroke="#c9c5ba" />
+  <circle cx="72" cy="36" r="10" fill="#fbfaf6" stroke="#c26a3f" />
+  <text x="72" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#c26a3f">1</text>
+  <text x="176" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b18">좌판 사진 한 장</text>
+  <line x1="170" y1="78" x2="170" y2="94" stroke="#2f4a3a" stroke-width="1.6" marker-end="url(#arrow-m)" />
+
+  <!-- 2 -->
+  <rect x="50" y="96" width="240" height="60" rx="12" fill="#ffffff" stroke="#c9c5ba" />
+  <circle cx="72" cy="116" r="10" fill="#fbfaf6" stroke="#c26a3f" />
+  <text x="72" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#c26a3f">2</text>
+  <text x="176" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b18">사진 처리 워커</text>
+  <text x="176" y="144" text-anchor="middle" font-size="12.5" fill="#4f4e48">검출 · 누끼</text>
+  <line x1="170" y1="158" x2="170" y2="174" stroke="#2f4a3a" stroke-width="1.6" marker-end="url(#arrow-m)" />
+
+  <!-- 3 -->
+  <rect x="50" y="176" width="240" height="60" rx="12" fill="#ffffff" stroke="#c9c5ba" />
+  <circle cx="72" cy="196" r="10" fill="#fbfaf6" stroke="#c26a3f" />
+  <text x="72" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#c26a3f">3</text>
+  <text x="176" y="204" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b18">개체 칩</text>
+  <text x="176" y="224" text-anchor="middle" font-size="12.5" fill="#4f4e48">상품 이미지</text>
+  <line x1="170" y1="238" x2="170" y2="254" stroke="#2f4a3a" stroke-width="1.6" marker-end="url(#arrow-m)" />
+
+  <!-- 4 -->
+  <rect x="50" y="256" width="240" height="60" rx="12" fill="#eef1ea" stroke="#2f4a3a" />
+  <circle cx="72" cy="276" r="10" fill="#eef1ea" stroke="#c26a3f" />
+  <text x="72" y="281" text-anchor="middle" font-size="12" font-weight="700" fill="#c26a3f">4</text>
+  <text x="176" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b18">좌판 화면</text>
+  <text x="176" y="304" text-anchor="middle" font-size="12.5" fill="#4f4e48">사진 위에서 고르기</text>
+  <line x1="170" y1="318" x2="170" y2="334" stroke="#2f4a3a" stroke-width="1.6" marker-end="url(#arrow-m)" />
+
+  <!-- 5 -->
+  <rect x="50" y="336" width="240" height="60" rx="12" fill="#ffffff" stroke="#c9c5ba" />
+  <circle cx="72" cy="356" r="10" fill="#fbfaf6" stroke="#c26a3f" />
+  <text x="72" y="361" text-anchor="middle" font-size="12" font-weight="700" fill="#c26a3f">5</text>
+  <text x="176" y="371" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b18">그릇에 담기</text>
+  <line x1="170" y1="398" x2="170" y2="414" stroke="#2f4a3a" stroke-width="1.6" marker-end="url(#arrow-m)" />
+
+  <!-- 6 -->
+  <rect x="50" y="416" width="240" height="60" rx="12" fill="#ffffff" stroke="#c9c5ba" />
+  <circle cx="72" cy="436" r="10" fill="#fbfaf6" stroke="#c26a3f" />
+  <text x="72" y="441" text-anchor="middle" font-size="12" font-weight="700" fill="#c26a3f">6</text>
+  <text x="176" y="444" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b18">주문 · 결제</text>
+  <text x="176" y="464" text-anchor="middle" font-size="12.5" fill="#4f4e48">배송지 · 결제</text>
+  <line x1="170" y1="478" x2="170" y2="494" stroke="#2f4a3a" stroke-width="1.6" marker-end="url(#arrow-m)" />
+
+  <!-- 7 -->
+  <rect x="50" y="496" width="240" height="60" rx="12" fill="#ffffff" stroke="#c9c5ba" />
+  <circle cx="72" cy="516" r="10" fill="#fbfaf6" stroke="#c26a3f" />
+  <text x="72" y="521" text-anchor="middle" font-size="12" font-weight="700" fill="#c26a3f">7</text>
+  <text x="176" y="524" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b18">발송 · 정산</text>
+  <text x="176" y="544" text-anchor="middle" font-size="12.5" fill="#4f4e48">발송 기록 · 정산 집계</text>
+
+  <!-- shared database and operations -->
+  <line x1="170" y1="558" x2="170" y2="574" stroke="#b7b3a8" stroke-width="1.4" stroke-dasharray="4 4" />
+  <rect x="112" y="570" width="116" height="22" rx="6" fill="#fbfaf6" />
+  <text x="170" y="586" text-anchor="middle" font-size="12" font-weight="600" fill="#82807a">데이터베이스</text>
+  <line x1="170" y1="592" x2="170" y2="600" stroke="#b7b3a8" stroke-width="1.4" stroke-dasharray="4 4" />
+
+  <rect x="50" y="600" width="240" height="84" rx="12" fill="#ffffff" stroke="#c9c5ba" />
+  <text x="170" y="630" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b18">운영 자동화</text>
+  <text x="170" y="652" text-anchor="middle" font-size="12.5" fill="#4f4e48">5분 모니터 · 아침 요약</text>
+  <text x="170" y="672" text-anchor="middle" font-size="12.5" fill="#4f4e48">노션 동기화 · 인스타 일정</text>
 </svg>
