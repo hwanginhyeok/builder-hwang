@@ -1,0 +1,140 @@
+---
+import { url } from '../lib/url';
+import type { DemoState, Project } from '../data/types';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+const stateLabel: Record<DemoState, string> = {
+  done: '오늘 됨',
+  partial: '일부 됨',
+  notdone: '아직 안 됨',
+  unknown: '확인 못 함',
+};
+---
+
+<article>
+  <header class="project-head">
+    <div class="wrap">
+      <p class="kicker">{project.kicker}</p>
+      <h1>{project.name}</h1>
+      <p class="summary">{project.summary}</p>
+      <div class="actions">
+        {
+          project.links.map((link, i) => (
+            <a class:list={['btn', i === 0 ? 'primary' : 'ghost']} href={link.href}>
+              {link.label}
+            </a>
+          ))
+        }
+        <a class="btn ghost" href={url('/#projects')}>다른 프로젝트 보기</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>문제</h2>
+        <span class="section-tag">1 / 5</span>
+      </div>
+      <p class="problem-text">{project.problem}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>시스템</h2>
+        <span class="section-tag">2 / 5</span>
+      </div>
+      <div class="diagram">
+        <slot name="diagram" />
+      </div>
+      <p class="caption">{project.systemCaption}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>흐름</h2>
+        <span class="section-tag">3 / 5</span>
+      </div>
+      <ol class="flow" style="list-style:none;padding:0;margin:0">
+        {
+          project.flow.map((step, i) => (
+            <li class="step">
+              <span class="step-num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div class="step-body">
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+                <div class="artifact">
+                  {step.artifact.image && (
+                    <img
+                      src={url(step.artifact.image)}
+                      alt={step.artifact.imageAlt ?? ''}
+                      loading="lazy"
+                    />
+                  )}
+                  {step.artifact.code && <pre>{step.artifact.code}</pre>}
+                  <div class="artifact-meta">
+                    <span>{step.artifact.caption}</span>
+                    <span class="src">출처: {step.artifact.source}</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>시연 상태</h2>
+        <span class="section-tag">4 / 5 · {project.demoChecked} 확인</span>
+      </div>
+      <ul class="demo-list">
+        {
+          project.demo.map((item) => (
+            <li>
+              <span class="demo-item">{item.item}</span>
+              <span class:list={['badge', item.state]}>{stateLabel[item.state]}</span>
+              <span class="demo-checked">{item.checked}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="caption">
+        오늘 직접 실행해서 본 항목만 "오늘 됨"으로 적었습니다. 확인하지 못한 항목은 이유를 함께 적었습니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>다시 쓸 수 있는 것</h2>
+        <span class="section-tag">5 / 5</span>
+      </div>
+      <div class="reuse-grid">
+        {
+          project.reusable.map((item) => (
+            <div class="reuse">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,44 @@
+### date
+2026-12-10 22:39:44 KST
+
+### curl HTTP status
+/ 200
+/stalls 200
+/stall/6 200
+/schedule 200
+
+### launchctl list | grep-h luck-turtle
+-	0	hih.luck-turtle.daily-summary
+782	0	hih.luck-turtle.watch
+797	0	hih.luck-turtle.serve
+-	0	hih.luck-turtle.ops-monitor
+800	0	hih.luck-turtle.bot
+-	0	hih.luck-turtle.notion-sync
+-	0	hih.luck-turtle.growth-snapshot
+
+### ops-monitor tail
+[2026-12-10 22:35:00] INFO heartbeat upsert 완료 (status=200)
+[2026-12-10 22:35:00] INFO === lt_ops_monitor 완료 ===
+
+### daily-summary tail
+[2026-12-10 09:15:04] INFO 인스타 수집 현황: {'status': 'stale', 'new_count': 0, 'reason': '', 'age_hours': 264}
+[2026-12-10 09:15:06] INFO 일일 요약 발송 완료
+[2026-12-10 09:15:06] INFO === lt_daily_summary 완료 ===
+
+### growth-snapshot tail
+[2026-12-10 08:05:03] INFO 스냅샷 대상 날짜: 2026-12-09
+[2026-12-10 08:05:03] INFO 스냅샷 저장 완료: 2026-12-09
+
+### notion-sync tail
+2026-12-09 08:31:18 no changes
+2026-12-10 08:31:16 no changes
+
+### insta-schedule last run
+[ERROR] 게시물 수집 실패 (automation Chrome): profile timeline response not seen (login lost or layout changed)
+[INFO] 모드: APPLY, limit=12
+[INFO] 기존 수집 shortcode 수: 37
+
+### watch tail
+[2026-12-10 22:26:03] INFO 대기 중인 검출 잡 없음
+[2026-12-10 22:31:03] INFO 대기 중인 검출 잡 없음
+[2026-12-10 22:36:03] INFO 대기 중인 검출 잡 없음

@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+import { projectCards } from '../data/projects/index';
+---
+
+<BaseLayout
+  title="빌더황 · 시스템 구축가, 문제 해결사"
+  description="정확한 문제와 시스템을 정의하고, 반복해서 확장되는 시스템을 만드는 빌더황의 프로젝트 기록."
+>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">시스템 구축가 · 문제 해결사</p>
+      <h1>정확한 문제와 시스템을 정의하고, 반복해서 확장되는 시스템을 만듭니다.</h1>
+      <p class="lead">
+        무엇이 문제인지 정확히 적고, 그 문제를 푸는 시스템을 만듭니다. 한 번 만들고 끝내지 않고
+        다시 쓸 수 있게 확장합니다. 결과물과 중간 산출물을 함께 보여 드립니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <p class="section-label">일하는 방식</p>
+      <div class="how-grid">
+        <div class="how-item">
+          <span class="num">01</span>
+          <h3>문제를 정확히 정의한다</h3>
+          <p>무엇이 불편하고 무엇이 되어야 하는지 먼저 적습니다.</p>
+        </div>
+        <div class="how-item">
+          <span class="num">02</span>
+          <h3>시스템을 만든다</h3>
+          <p>한 번 만들고 끝나지 않도록 다시 쓸 수 있는 구조로 만듭니다.</p>
+        </div>
+        <div class="how-item">
+          <span class="num">03</span>
+          <h3>돌아가는지 확인한다</h3>
+          <p>화면, 로그, 산출물로 실제 동작을 확인하고 보여 드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <p class="section-label">프로젝트</p>
+      <div class="project-grid">
+        {
+          projectCards.map((card) =>
+            card.slug ? (
+              <a class="card" href={url(`/projects/${card.slug}/`)}>
+                <span class="name">{card.name}</span>
+                <p class="tagline">{card.tagline}</p>
+                <span class="card-foot">
+                  <span class="badge partial">일부 작동 · 확인 중</span>
+                </span>
+              </a>
+            ) : (
+              <div class="card dim">
+                <span class="name">{card.name}</span>
+                <span class="card-foot">
+                  <span class="badge unknown">준비 중</span>
+                </span>
+              </div>
+            ),
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
