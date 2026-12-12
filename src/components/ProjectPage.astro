@@ -22,7 +22,7 @@ const stateLabel: Record<DemoState, string> = {
   <header class="project-head">
     <div class="wrap">
       <p class="kicker">{project.kicker}</p>
-      <h1>{project.name}</h1>
+      <h1 transition:name={`bh-title-${project.slug}`}>{project.name}</h1>
       <p class="summary">{project.summary}</p>
       <p class="demo-summary-top">
         <a href="#demo">{project.demoChecked} 확인 · {demoSummary} · 시연 상태로 이동</a>

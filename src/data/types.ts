@@ -44,4 +44,6 @@ export interface ProjectCard {
   name: string;
   tagline: string;
   state?: DemoState;
+  // A real image under /public/media/<slug>/ shown on the home card.
+  cardMedia?: string;
 }

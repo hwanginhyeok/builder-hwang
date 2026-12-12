@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme="paper"] {
   --paper: #fbfaf6;
   --surface: #ffffff;
   --ink: #1b1b18;
@@ -13,6 +14,31 @@
   --notdone: #a23b32;
   --unknown: #6b6a64;
   --max: 1040px;
+  --header-bg: rgba(251, 250, 246, 0.72);
+  --header-bg-condensed: rgba(251, 250, 246, 0.9);
+  --header-line: rgba(27, 27, 24, 0.1);
+  --header-h: 64px;
+  color-scheme: light;
+}
+
+[data-theme="home-dark"] {
+  --paper: #050506;
+  --surface: #0d0d10;
+  --ink: #f5f5f7;
+  --ink-soft: #c9c9cf;
+  --muted: #a1a1a6;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #ff8a4c;
+  --accent-soft: #17171b;
+  --lucky: #ff8a4c;
+  --done: #59c98a;
+  --partial: #e2b25a;
+  --notdone: #ff6b5e;
+  --unknown: #a1a1a6;
+  --header-bg: rgba(5, 5, 6, 0.55);
+  --header-bg-condensed: rgba(5, 5, 6, 0.82);
+  --header-line: rgba(255, 255, 255, 0.12);
+  color-scheme: dark;
 }
 
 * {
@@ -52,8 +78,20 @@ img {
 }
 
 .site-header {
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-line);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  backdrop-filter: saturate(160%) blur(18px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.site-header.is-condensed {
+  background: var(--header-bg-condensed);
 }
 
 .site-header .wrap {
@@ -61,8 +99,12 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 18px;
-  padding-bottom: 18px;
+  height: var(--header-h);
+  transition: height 0.3s ease;
+}
+
+.site-header.is-condensed .wrap {
+  height: calc(var(--header-h) - 8px);
 }
 
 .wordmark {
@@ -99,6 +141,7 @@ img {
 
 main {
   display: block;
+  padding-top: var(--header-h);
 }
 
 .site-footer {
@@ -617,5 +660,518 @@ a.card:hover {
   }
   .diagram {
     padding: 10px;
+  }
+}
+
+/* ---------- Home: dark stage, motion, 3D ---------- */
+[data-theme="home-dark"] .site-footer {
+  background: var(--paper);
+  position: relative;
+  z-index: 2;
+}
+
+.bh-home {
+  position: relative;
+}
+
+/* Fixed 3D stage sits behind the hero and the pinned scene. */
+.bh-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 85% at 50% 0%, #15151d 0%, #08080b 45%, #050506 100%);
+}
+
+.bh-stage-glow {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 70vh;
+  background:
+    radial-gradient(40% 60% at 70% 20%, rgba(255, 138, 76, 0.16), transparent 70%),
+    radial-gradient(45% 60% at 24% 30%, rgba(90, 120, 255, 0.1), transparent 72%);
+  filter: blur(10px);
+}
+
+.bh-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.bh-canvas.is-ready {
+  opacity: 1;
+}
+
+.bh-home > section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero */
+.bh-hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - var(--header-h));
+  padding: 6vh 0 10vh;
+}
+
+.bh-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 5, 6, 0.96) 0%,
+    rgba(5, 5, 6, 0.72) 42%,
+    rgba(5, 5, 6, 0) 78%
+  );
+}
+
+.bh-hero .wrap {
+  width: 100%;
+}
+
+.bh-hero .kicker {
+  margin-bottom: 22px;
+}
+
+.bh-hero .bh-headline {
+  font-size: clamp(40px, 7vw, 96px);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  max-width: 17ch;
+  margin: 0 0 32px;
+}
+
+.bh-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.bh-line > span {
+  display: block;
+  transform: translateY(112%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bh-line > span {
+    animation: bh-line-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  .bh-line:nth-child(1) > span {
+    animation-delay: 0.05s;
+  }
+  .bh-line:nth-child(2) > span {
+    animation-delay: 0.14s;
+  }
+  .bh-line:nth-child(3) > span {
+    animation-delay: 0.23s;
+  }
+  .bh-line:nth-child(4) > span {
+    animation-delay: 0.32s;
+  }
+  .bh-hero .lead {
+    animation: bh-fade-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.42s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-line > span {
+    transform: none;
+  }
+}
+
+@keyframes bh-line-up {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes bh-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bh-hero .lead {
+  color: var(--ink-soft);
+  font-size: clamp(18px, 2.1vw, 22px);
+  max-width: 32ch;
+  margin: 0;
+}
+
+.bh-cta-row {
+  margin-top: 38px;
+}
+
+.bh-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #120a06;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.2s ease;
+}
+
+.bh-cta:hover {
+  filter: brightness(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-cta {
+    transition: none;
+    transform: none !important;
+  }
+  .bh-canvas {
+    transition: none;
+  }
+}
+
+/* Pinned "일하는 방식" scene */
+.bh-how {
+  position: relative;
+  height: 300vh;
+  padding: 0;
+}
+
+.bh-how-pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+}
+
+.bh-how-pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 5, 6, 0.94) 0%,
+    rgba(5, 5, 6, 0.62) 46%,
+    rgba(5, 5, 6, 0) 74%
+  );
+}
+
+.bh-how-inner {
+  width: 100%;
+  padding-top: var(--header-h);
+}
+
+.bh-how-copy {
+  max-width: 560px;
+}
+
+.bh-how-copy .section-label {
+  color: var(--lucky);
+}
+
+.bh-steps {
+  position: relative;
+  min-height: 220px;
+  margin-top: 8px;
+}
+
+.bh-step {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.bh-step.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.bh-step .num {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--lucky);
+  margin-bottom: 14px;
+}
+
+.bh-step h3 {
+  font-size: clamp(26px, 3.4vw, 40px);
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.bh-step p {
+  color: var(--ink-soft);
+  font-size: clamp(16px, 1.6vw, 19px);
+  margin: 0;
+  max-width: 40ch;
+}
+
+.bh-progress {
+  position: relative;
+  height: 2px;
+  max-width: 300px;
+  margin-top: 40px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.bh-progress-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.15s linear;
+}
+
+/* Projects: bento grid */
+.bh-projects {
+  background: var(--paper);
+  padding: 100px 0 40px;
+  border-top: 1px solid var(--line);
+}
+
+.bh-projects .section-label {
+  color: var(--muted);
+}
+
+.bh-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 34px;
+}
+
+.bh-home .bh-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease;
+  will-change: transform;
+}
+
+.bh-home .bh-card:hover {
+  transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    translateY(-3px);
+  border-color: var(--accent);
+}
+
+.bh-card--wide {
+  grid-column: span 2;
+}
+
+.bh-card-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #111114;
+}
+
+.bh-card--wide .bh-card-media {
+  aspect-ratio: 21 / 9;
+}
+
+.bh-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bh-home .bh-card:hover .bh-card-media img {
+  transform: scale(1.06);
+}
+
+.bh-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 26px 26px;
+}
+
+.bh-card-body .name {
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.bh-card-body .tagline {
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin: 0;
+}
+
+.bh-card-body .card-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bh-card-body .badge.summary {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.bh-card-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 138, 76, 0.26),
+    transparent 62%
+  );
+}
+
+.bh-home .bh-card:hover .bh-card-glow {
+  opacity: 1;
+}
+
+.bh-home .bh-card.dim {
+  min-height: 150px;
+  justify-content: center;
+  padding: 26px;
+  background: var(--surface);
+  color: var(--muted);
+  transform: none;
+}
+
+.bh-home .bh-card.dim .name {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-home .bh-card,
+  .bh-home .bh-card:hover {
+    transform: none;
+  }
+  .bh-step {
+    transition: none;
+  }
+}
+
+/* Narrow screens and reduced motion: pinned scene becomes stacked blocks. */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .bh-how {
+    height: auto;
+  }
+  .bh-how-pin {
+    position: static;
+    height: auto;
+    padding: 72px 0;
+  }
+  .bh-how-copy {
+    max-width: none;
+  }
+  .bh-steps {
+    min-height: 0;
+    display: grid;
+    gap: 36px;
+  }
+  .bh-step {
+    position: static;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+  }
+  .bh-progress {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .bh-project-grid {
+    grid-template-columns: 1fr;
+  }
+  .bh-card--wide {
+    grid-column: auto;
+  }
+  .bh-card--wide .bh-card-media,
+  .bh-card-media {
+    aspect-ratio: 16 / 10;
+  }
+  .bh-projects {
+    padding: 72px 0 24px;
+  }
+  .bh-headline {
+    max-width: 20ch;
+  }
+}
+
+/* Scroll reveal (one-shot). Cards animate opacity only so tilt keeps its transform. */
+[data-reveal]:not(.bh-card) {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-reveal]:not(.bh-card).is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.bh-home .bh-card[data-reveal] {
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.2s ease;
+}
+
+.bh-home .bh-card[data-reveal].is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal]:not(.bh-card) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .bh-home .bh-card[data-reveal] {
+    opacity: 1;
+    transition: none;
   }
 }

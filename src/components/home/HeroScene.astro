@@ -1,0 +1,10 @@
+---
+// Fixed, full-viewport stage behind the hero and the pinned scene.
+// The WebGL canvas is created at runtime only on wide screens with WebGL and no
+// reduced-motion request (reduced motion gets one static frame). The CSS
+// gradient below is the fallback so the stage is never a blank box.
+---
+
+<div class="bh-stage" data-bh-stage aria-hidden="true">
+  <div class="bh-stage-glow"></div>
+</div>

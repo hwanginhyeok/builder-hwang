@@ -1,18 +1,20 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import { url } from '../lib/url';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
+  theme?: 'paper' | 'home-dark';
 }
 
-const { title, description } = Astro.props;
+const { title, description, theme = 'paper' } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,6 +24,7 @@ const year = new Date().getFullYear();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <ClientRouter />
   </head>
   <body>
     <header class="site-header">
@@ -45,5 +48,225 @@ const year = new Date().getFullYear();
         <p>© {year} 빌더황. 정확한 문제와 시스템을 정의하고, 반복 확장되는 시스템을 만듭니다.</p>
       </div>
     </footer>
+
+    <script>
+      import {
+        initPageMotion,
+        prefersReducedMotion,
+        scrollProgress,
+      } from '../lib/motion';
+
+      type SceneHandle = {
+        setProgress(progress: number): void;
+        setPointer(nx: number, ny: number): void;
+        resize(): void;
+        start(): void;
+        stop(): void;
+        renderStatic(progress: number): void;
+        dispose(): void;
+      };
+
+      type HomeState = {
+        bound: boolean;
+        mounting: boolean;
+        generation: number;
+        webgl: boolean | null;
+        scene: SceneHandle | null;
+        canvas: HTMLCanvasElement | null;
+        observers: IntersectionObserver[];
+        onScroll: (() => void) | null;
+        onResize: (() => void) | null;
+        onPointer: ((event: PointerEvent) => void) | null;
+        onLost: (() => void) | null;
+      };
+
+      const store = window as unknown as { __bhHome?: HomeState };
+      const state: HomeState =
+        store.__bhHome ??
+        (store.__bhHome = {
+          bound: false,
+          mounting: false,
+          generation: 0,
+          webgl: null,
+          scene: null,
+          canvas: null,
+          observers: [],
+          onScroll: null,
+          onResize: null,
+          onPointer: null,
+          onLost: null,
+        });
+
+      const WIDE = '(min-width: 768px)';
+
+      function hasWebGL(): boolean {
+        if (state.webgl !== null) return state.webgl;
+        try {
+          const probe = document.createElement('canvas');
+          const gl = probe.getContext('webgl2');
+          state.webgl = !!gl;
+          gl
+            ?.getExtension('WEBGL_lose_context')
+            ?.loseContext();
+          probe.width = 0;
+          probe.height = 0;
+        } catch {
+          state.webgl = false;
+        }
+        return state.webgl;
+      }
+
+      function disposeScene(): void {
+        state.generation += 1;
+        state.mounting = false;
+        for (const observer of state.observers) observer.disconnect();
+        state.observers = [];
+        if (state.onScroll) window.removeEventListener('scroll', state.onScroll);
+        if (state.onResize) window.removeEventListener('resize', state.onResize);
+        if (state.onPointer) window.removeEventListener('pointermove', state.onPointer);
+        if (state.canvas && state.onLost) {
+          state.canvas.removeEventListener('webglcontextlost', state.onLost);
+        }
+        state.onScroll = null;
+        state.onResize = null;
+        state.onPointer = null;
+        state.onLost = null;
+        if (state.scene) {
+          try {
+            state.scene.dispose();
+          } catch {
+            /* dispose is best effort */
+          }
+          state.scene = null;
+        }
+        if (state.canvas) {
+          state.canvas.remove();
+          state.canvas = null;
+        }
+      }
+
+      async function mountScene(): Promise<void> {
+        const stage = document.querySelector<HTMLElement>('[data-bh-stage]');
+        if (!stage) {
+          disposeScene();
+          return;
+        }
+        if (!window.matchMedia(WIDE).matches || !hasWebGL()) {
+          disposeScene();
+          return;
+        }
+        if (state.scene || state.mounting) return;
+        state.mounting = true;
+        const token = (state.generation += 1);
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'bh-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        canvas.style.pointerEvents = 'none';
+        stage.appendChild(canvas);
+        state.canvas = canvas;
+
+        try {
+          const { createBlockScene } = await import('../lib/scene/blocks');
+          if (token !== state.generation || !canvas.isConnected) {
+            canvas.remove();
+            if (state.canvas === canvas) state.canvas = null;
+            return;
+          }
+          const reduced = prefersReducedMotion();
+          const scene = createBlockScene(canvas, { reduced });
+          state.scene = scene;
+
+          const how = document.querySelector<HTMLElement>('[data-bh-how]');
+          const hero = document.querySelector<HTMLElement>('[data-bh-hero]');
+          const steps = Array.from(
+            document.querySelectorAll<HTMLElement>('[data-bh-step]'),
+          );
+          const bar = document.querySelector<HTMLElement>('[data-bh-progress]');
+
+          const updateProgress = () => {
+            if (!how || !state.scene) return;
+            const progress = scrollProgress(how);
+            state.scene.setProgress(progress);
+            const index = progress < 1 / 3 ? 0 : progress < 2 / 3 ? 1 : 2;
+            steps.forEach((el, i) =>
+              el.classList.toggle('is-active', i === index),
+            );
+            if (bar) bar.style.width = `${(progress * 100).toFixed(1)}%`;
+          };
+
+          const onScroll = () => updateProgress();
+          const onResize = () => {
+            state.scene?.resize();
+            const eligible =
+              window.matchMedia(WIDE).matches && hasWebGL();
+            if (!eligible && state.scene) disposeScene();
+          };
+          const onPointer = (event: PointerEvent) => {
+            if (event.pointerType === 'touch') return;
+            const nx = (event.clientX / window.innerWidth) * 2 - 1;
+            const ny = (event.clientY / window.innerHeight) * 2 - 1;
+            state.scene?.setPointer(nx, ny);
+          };
+          const onLost = () => {
+            canvas.classList.remove('is-ready');
+            disposeScene();
+          };
+
+          state.onScroll = onScroll;
+          state.onResize = onResize;
+          state.onPointer = onPointer;
+          state.onLost = onLost;
+
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', onResize, { passive: true });
+          window.addEventListener('pointermove', onPointer, { passive: true });
+          canvas.addEventListener('webglcontextlost', onLost, false);
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              const visible = entries.some((entry) => entry.isIntersecting);
+              if (visible) state.scene?.start();
+              else state.scene?.stop();
+            },
+            { threshold: 0 },
+          );
+          if (hero) observer.observe(hero);
+          if (how) observer.observe(how);
+          state.observers.push(observer);
+
+          updateProgress();
+          if (reduced) {
+            scene.renderStatic(0.5);
+          } else {
+            scene.start();
+          }
+          requestAnimationFrame(() => canvas.classList.add('is-ready'));
+        } catch (error) {
+          canvas.remove();
+          state.canvas = null;
+          console.warn('[bh] home scene unavailable', error);
+        } finally {
+          if (token === state.generation) state.mounting = false;
+        }
+      }
+
+      function onPageLoad(): void {
+        initPageMotion();
+        void mountScene();
+      }
+
+      if (!state.bound) {
+        state.bound = true;
+        document.addEventListener('astro:before-swap', disposeScene);
+        document.addEventListener('astro:page-load', onPageLoad);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', onPageLoad, { once: true });
+      } else {
+        onPageLoad();
+      }
+    </script>
   </body>
 </html>
