@@ -682,17 +682,45 @@ a.card:hover {
   pointer-events: none;
   overflow: hidden;
   background:
+    radial-gradient(55% 70% at 82% 28%, rgba(255, 138, 76, 0.16), transparent 68%),
+    radial-gradient(50% 65% at 18% 24%, rgba(86, 112, 168, 0.14), transparent 70%),
     radial-gradient(120% 85% at 50% 0%, #15151d 0%, #08080b 45%, #050506 100%);
+}
+
+/* Faint hairline grid, faded out by a radial mask. */
+.bh-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 72px);
+  -webkit-mask-image: radial-gradient(70% 60% at 62% 40%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(70% 60% at 62% 40%, #000 0%, transparent 78%);
 }
 
 .bh-stage-glow {
   position: absolute;
   inset: -20% -10% auto;
-  height: 70vh;
+  height: 100vh;
   background:
-    radial-gradient(40% 60% at 70% 20%, rgba(255, 138, 76, 0.16), transparent 70%),
-    radial-gradient(45% 60% at 24% 30%, rgba(90, 120, 255, 0.1), transparent 72%);
-  filter: blur(10px);
+    radial-gradient(38% 52% at 74% 26%, rgba(255, 138, 76, 0.36), transparent 70%),
+    radial-gradient(42% 55% at 22% 34%, rgba(96, 126, 190, 0.28), transparent 72%),
+    radial-gradient(46% 46% at 56% 82%, rgba(126, 96, 200, 0.16), transparent 74%);
+  filter: blur(26px);
+}
+
+.bh-stage-glow {
+  animation: bh-glow-drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes bh-glow-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+  }
 }
 
 .bh-canvas {
@@ -729,9 +757,11 @@ a.card:hover {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(5, 5, 6, 0.96) 0%,
-    rgba(5, 5, 6, 0.72) 42%,
-    rgba(5, 5, 6, 0) 78%
+    rgba(5, 5, 6, 0.99) 0%,
+    rgba(5, 5, 6, 0.94) 28%,
+    rgba(5, 5, 6, 0.62) 46%,
+    rgba(5, 5, 6, 0.18) 62%,
+    rgba(5, 5, 6, 0) 76%
   );
 }
 
@@ -744,12 +774,12 @@ a.card:hover {
 }
 
 .bh-hero .bh-headline {
-  font-size: clamp(40px, 7vw, 96px);
+  font-size: clamp(40px, 6vw, 84px);
   font-weight: 700;
-  line-height: 1.03;
+  line-height: 1.05;
   letter-spacing: -0.035em;
-  max-width: 17ch;
-  margin: 0 0 32px;
+  max-width: 13em;
+  margin: 0 0 30px;
 }
 
 .bh-line {
@@ -870,9 +900,11 @@ a.card:hover {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(5, 5, 6, 0.94) 0%,
-    rgba(5, 5, 6, 0.62) 46%,
-    rgba(5, 5, 6, 0) 74%
+    rgba(5, 5, 6, 0.98) 0%,
+    rgba(5, 5, 6, 0.9) 30%,
+    rgba(5, 5, 6, 0.5) 50%,
+    rgba(5, 5, 6, 0.12) 64%,
+    rgba(5, 5, 6, 0) 76%
   );
 }
 
@@ -975,8 +1007,8 @@ a.card:hover {
   min-height: 0;
   overflow: hidden;
   border-radius: 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   text-decoration: none;
   color: inherit;
   transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -990,8 +1022,10 @@ a.card:hover {
   border-color: var(--accent);
 }
 
-.bh-card--wide {
+.bh-home .bh-card--wide {
   grid-column: span 2;
+  flex-direction: row;
+  min-height: 340px;
 }
 
 .bh-card-media {
@@ -1002,21 +1036,33 @@ a.card:hover {
   background: #111114;
 }
 
-.bh-card--wide .bh-card-media {
-  aspect-ratio: 21 / 9;
+.bh-home .bh-card--wide .bh-card-media {
+  width: 55%;
+  flex: 0 0 55%;
+  aspect-ratio: auto;
+  align-self: stretch;
+  min-height: 340px;
+}
+
+.bh-home .bh-card--wide .bh-card-body {
+  width: 45%;
+  flex: 1 1 45%;
+  justify-content: center;
+  padding: 34px 36px;
 }
 
 .bh-card-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top;
   display: block;
-  transform: scale(1.02);
+  transform: scale(1);
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .bh-home .bh-card:hover .bh-card-media img {
-  transform: scale(1.06);
+  transform: scale(1.03);
 }
 
 .bh-card-body {
@@ -1069,10 +1115,10 @@ a.card:hover {
 }
 
 .bh-home .bh-card.dim {
-  min-height: 150px;
+  min-height: 132px;
   justify-content: center;
   padding: 26px;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.02);
   color: var(--muted);
   transform: none;
 }
@@ -1089,6 +1135,9 @@ a.card:hover {
   }
   .bh-step {
     transition: none;
+  }
+  .bh-stage-glow {
+    animation: none;
   }
 }
 
@@ -1122,55 +1171,97 @@ a.card:hover {
   }
 }
 
+/* No JavaScript: content is never hidden and the pinned scene is stacked. */
+html:not(.bh-js) .bh-how {
+  height: auto;
+}
+html:not(.bh-js) .bh-how-pin {
+  position: static;
+  height: auto;
+  padding: 72px 0;
+}
+html:not(.bh-js) .bh-how-copy {
+  max-width: none;
+}
+html:not(.bh-js) .bh-steps {
+  min-height: 0;
+  display: grid;
+  gap: 36px;
+}
+html:not(.bh-js) .bh-step {
+  position: static;
+  opacity: 1;
+  transform: none;
+  transition: none;
+  pointer-events: auto;
+}
+html:not(.bh-js) .bh-progress {
+  display: none;
+}
+html:not(.bh-js) .bh-stage-glow {
+  animation: none;
+}
+
 @media (max-width: 767px) {
   .bh-project-grid {
     grid-template-columns: 1fr;
   }
-  .bh-card--wide {
+  .bh-home .bh-card--wide {
     grid-column: auto;
+    flex-direction: column;
+    min-height: 0;
   }
-  .bh-card--wide .bh-card-media,
+  .bh-home .bh-card--wide .bh-card-media,
   .bh-card-media {
+    width: 100%;
+    flex: none;
     aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+  .bh-home .bh-card--wide .bh-card-body {
+    width: 100%;
+    flex: none;
+    padding: 24px 26px 26px;
   }
   .bh-projects {
     padding: 72px 0 24px;
   }
-  .bh-headline {
-    max-width: 20ch;
+  .bh-hero .bh-headline {
+    max-width: 18ch;
   }
 }
 
-/* Scroll reveal (one-shot). Cards animate opacity only so tilt keeps its transform. */
-[data-reveal]:not(.bh-card) {
+/* Scroll reveal (one-shot). Hidden only when the inline head script set
+   `html.bh-js`, so content is fully visible with JavaScript off. */
+.bh-js [data-reveal]:not(.bh-card) {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-[data-reveal]:not(.bh-card).is-visible {
+.bh-js [data-reveal]:not(.bh-card).is-visible {
   opacity: 1;
   transform: none;
 }
 
-.bh-home .bh-card[data-reveal] {
+.bh-js .bh-home .bh-card[data-reveal] {
   opacity: 0;
   transition: opacity 0.6s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
     border-color 0.2s ease;
 }
 
-.bh-home .bh-card[data-reveal].is-visible {
+.bh-js .bh-home .bh-card[data-reveal].is-visible {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal],
-  [data-reveal]:not(.bh-card) {
+  .bh-js [data-reveal],
+  .bh-js [data-reveal]:not(.bh-card) {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .bh-home .bh-card[data-reveal] {
+  .bh-js .bh-home .bh-card[data-reveal] {
     opacity: 1;
     transition: none;
   }

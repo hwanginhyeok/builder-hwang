@@ -24,6 +24,9 @@ const year = new Date().getFullYear();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <script is:inline>
+      document.documentElement.classList.add('bh-js');
+    </script>
     <ClientRouter />
   </head>
   <body>
@@ -73,7 +76,6 @@ const year = new Date().getFullYear();
         webgl: boolean | null;
         scene: SceneHandle | null;
         canvas: HTMLCanvasElement | null;
-        observers: IntersectionObserver[];
         onScroll: (() => void) | null;
         onResize: (() => void) | null;
         onPointer: ((event: PointerEvent) => void) | null;
@@ -90,7 +92,6 @@ const year = new Date().getFullYear();
           webgl: null,
           scene: null,
           canvas: null,
-          observers: [],
           onScroll: null,
           onResize: null,
           onPointer: null,
@@ -119,8 +120,6 @@ const year = new Date().getFullYear();
       function disposeScene(): void {
         state.generation += 1;
         state.mounting = false;
-        for (const observer of state.observers) observer.disconnect();
-        state.observers = [];
         if (state.onScroll) window.removeEventListener('scroll', state.onScroll);
         if (state.onResize) window.removeEventListener('resize', state.onResize);
         if (state.onPointer) window.removeEventListener('pointermove', state.onPointer);
@@ -184,6 +183,20 @@ const year = new Date().getFullYear();
           );
           const bar = document.querySelector<HTMLElement>('[data-bh-progress]');
 
+          const inView = (el: HTMLElement | null): boolean => {
+            if (!el) return false;
+            const rect = el.getBoundingClientRect();
+            return rect.bottom > 0 && rect.top < window.innerHeight;
+          };
+
+          // Start the loop only while the hero or the pinned scene is on screen,
+          // and stop it off-screen. Scroll-driven, so it recovers from any jump.
+          const syncRun = () => {
+            if (!state.scene || reduced) return;
+            if (inView(hero) || inView(how)) state.scene.start();
+            else state.scene.stop();
+          };
+
           const updateProgress = () => {
             if (!how || !state.scene) return;
             const progress = scrollProgress(how);
@@ -193,6 +206,7 @@ const year = new Date().getFullYear();
               el.classList.toggle('is-active', i === index),
             );
             if (bar) bar.style.width = `${(progress * 100).toFixed(1)}%`;
+            syncRun();
           };
 
           const onScroll = () => updateProgress();
@@ -200,7 +214,15 @@ const year = new Date().getFullYear();
             state.scene?.resize();
             const eligible =
               window.matchMedia(WIDE).matches && hasWebGL();
-            if (!eligible && state.scene) disposeScene();
+            if (!eligible) {
+              if (state.scene) disposeScene();
+              return;
+            }
+            if (!state.scene) {
+              void mountScene();
+              return;
+            }
+            syncRun();
           };
           const onPointer = (event: PointerEvent) => {
             if (event.pointerType === 'touch') return;
@@ -223,23 +245,11 @@ const year = new Date().getFullYear();
           window.addEventListener('pointermove', onPointer, { passive: true });
           canvas.addEventListener('webglcontextlost', onLost, false);
 
-          const observer = new IntersectionObserver(
-            (entries) => {
-              const visible = entries.some((entry) => entry.isIntersecting);
-              if (visible) state.scene?.start();
-              else state.scene?.stop();
-            },
-            { threshold: 0 },
-          );
-          if (hero) observer.observe(hero);
-          if (how) observer.observe(how);
-          state.observers.push(observer);
-
           updateProgress();
           if (reduced) {
             scene.renderStatic(0.5);
           } else {
-            scene.start();
+            syncRun();
           }
           requestAnimationFrame(() => canvas.classList.add('is-ready'));
         } catch (error) {
@@ -256,10 +266,24 @@ const year = new Date().getFullYear();
         void mountScene();
       }
 
+      // One persistent resize guard: mount when a narrow viewport widens, drop
+      // the scene when it narrows or loses WebGL. Mounted scenes resize in their
+      // own handler.
+      function ensureScene(): void {
+        if (!document.querySelector('[data-bh-stage]')) return;
+        const eligible = window.matchMedia(WIDE).matches && hasWebGL();
+        if (eligible) {
+          if (!state.scene && !state.mounting) void mountScene();
+        } else if (state.scene) {
+          disposeScene();
+        }
+      }
+
       if (!state.bound) {
         state.bound = true;
         document.addEventListener('astro:before-swap', disposeScene);
         document.addEventListener('astro:page-load', onPageLoad);
+        window.addEventListener('resize', ensureScene, { passive: true });
       }
 
       if (document.readyState === 'loading') {

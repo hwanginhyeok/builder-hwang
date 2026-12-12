@@ -25,7 +25,8 @@ function markReady(el: Element, flag: string): boolean {
   return true;
 }
 
-// One-shot IntersectionObserver reveal.
+// One-shot IntersectionObserver reveal. Content is only hidden when the inline
+// head script added `bh-js`, so with JavaScript off everything stays visible.
 export function initReveal(): void {
   const reduced = prefersReducedMotion();
   const nodes = Array.from(
@@ -39,20 +40,43 @@ export function initReveal(): void {
     return;
   }
 
+  const show = (el: Element) => el.classList.add('is-visible');
+
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        // Reveal when visible, and also when a fast jump left the element above
-        // the viewport, so nothing stays invisible after a scrollbar jump.
+        // Reveal when 10% visible, and also when a fast jump left the element
+        // above the viewport, so nothing stays invisible after a scrollbar jump.
         if (!entry.isIntersecting && entry.boundingClientRect.bottom > 0) continue;
-        entry.target.classList.add('is-visible');
+        show(entry.target);
         io.unobserve(entry.target);
       }
     },
-    { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+    { threshold: 0.1, rootMargin: '0px 0px -4% 0px' },
   );
 
-  nodes.forEach((el) => io.observe(el));
+  const vh = window.innerHeight || 0;
+  nodes.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    // Already in view at load: reveal at once.
+    if (rect.top < vh && rect.bottom > 0) {
+      show(el);
+      return;
+    }
+    io.observe(el);
+  });
+
+  // Safety: after 2.5 s reveal anything still hidden near the viewport.
+  window.setTimeout(() => {
+    document
+      .querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)')
+      .forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 1.5 && rect.bottom > -window.innerHeight * 0.5) {
+          show(el);
+        }
+      });
+  }, 2500);
 }
 
 // Pointer tilt with a pointer-following highlight. Pointer devices only.
@@ -74,8 +98,8 @@ export function initTilt(): void {
       const rect = el.getBoundingClientRect();
       const nx = clamp01((px - rect.left) / (rect.width || 1));
       const ny = clamp01((py - rect.top) / (rect.height || 1));
-      el.style.setProperty('--rx', `${((0.5 - ny) * 8).toFixed(2)}deg`);
-      el.style.setProperty('--ry', `${((nx - 0.5) * 10).toFixed(2)}deg`);
+      el.style.setProperty('--rx', `${((0.5 - ny) * 4).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${((nx - 0.5) * 4).toFixed(2)}deg`);
       el.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
       el.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
     };
