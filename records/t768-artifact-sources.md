@@ -62,3 +62,53 @@ only sanitized excerpts were copied into this repo.
   shown.
 - Workboard screen: would show private and company items; not captured.
 
+
+# sns-studio page
+
+Each flow step on `/projects/sns-studio/` names its source on the page.
+Originals are read-only files of the sns-studio checkout
+(the sns-studio checkout root); nothing in that project was run or
+written. The page follows ONE real item: the "우주 데이터센터" engineering
+piece (X article t474 + the YouTube long-form built from it).
+
+| Page step | Original path (sns-studio) | Copied path (this repo) | Notes |
+|---|---|---|---|
+| 1. 재료 수집 | `01_content/11_x-articles/attachments/7_space-dc-critique.md` (header lines) | inline excerpt | verbatim header; source-tag rules, no personal data |
+| 2. 정리·판단 | `01_content/11_x-articles/7_space-datacenter-article.md` (title, v7 header lines, section headings) | inline excerpt | verbatim lines; section list joins the real `##` headings |
+| 3. 카드·영상 | `records/youtube/2026-11_ep1-space-datacenter/out/thumbnail.png` | `public/media/sns-studio/video-thumbnail.png` | opened and checked: dark thumbnail, panel graphic + "479 m²", no personal data |
+| 4. 대기열 | the live queue store (one real draft record, human-decided) | inline excerpt | real record; draft id/body/title and numbers below seconds masked as `<비공개>`/omitted, noted in the caption |
+| 5. 승인 (사람) | `bot/sns_bot.py` (approval card keyboard builder) | inline excerpt | verbatim code excerpt of the button rows |
+| 6. 게시 | `records/x-articles/7_space-dc-published.png` (title crop) | `public/media/sns-studio/article-published-top.png` | cropped to the title block only (750x118, two-step sips crop from the original, verified visually); the account row (name, handle, profile picture) is cut out |
+| 7. 기록·측정 | `records/publish-ledger/ledger.jsonl` (1,412 rows) and the measurement event store (44,064 events), counted 2026-12-12 | inline list groups | counts only; urls, accounts and titles never copied |
+
+Why steps 4-5 come from a different real item: the space-datacenter item
+published through manual lanes (article via `hih social post --article`,
+video via a scripted upload), so it has no queue record; the queue and
+approval steps show one real, human-approved draft from the queue store, and
+the page says so.
+
+## Images opened and checked (sns-studio)
+
+- `out/thumbnail.png` (video thumbnail): dark background, solar-panel graphic,
+  "479 m²" numerals only. No people, handles or text besides the number.
+- `7_space-dc-published.png`: the published article page. Shows the account
+  display name, handle and profile picture; copied only as the top crop
+  (1920x118) that ends above the account row. Verified after cropping.
+- `7_space-dc-cover.png`: AI-generated satellite artwork from the article.
+  Clean, but not used on the page (step 3 uses the video thumbnail).
+
+## Images skipped (sns-studio)
+
+- `records/t554-rotate/home-pasta-wine-before-after.png` and
+  `queued-would-rotate-before-after.png`: food photos from the restaurant/
+  visit series (forbidden lane). Not used.
+- `90_docs/reports/card-redesign-preview.html` and its attachments: market
+  data card redesigns (finance lane). Not used.
+- `00_sns-pipeline.html` and `90_docs/reports/pipeline-flow-map.html`: the
+  generated lane pages carry channel handles and counts; only their stage
+  structure (수집 → 정리·판단 → … → 기록·보고) informed the diagram. Not copied.
+- `90_docs/reports/content-calendar.html` and episode 003 card crops that
+  show blurred handles or finance-lane cards (`XD-20261024-close`,
+  `BF-2026-10-23`): not used.
+- Telegram approval chat: never captured (private chat content); the
+  approval step shows the button builder code from `bot/sns_bot.py` instead.
