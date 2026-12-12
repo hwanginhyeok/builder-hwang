@@ -26,3 +26,39 @@ Source paths are relative to the luck-turtle project root.
   Skipped to avoid any customer data, even though no name was visible.
 - Live `/stall/6` body: entering takes an admission seat (a DB write), so only
   the waiting room was captured; the body is shown from the existing capture.
+
+# ai-work-system page
+
+Each flow step on `/projects/ai-work-system/` names its source on the page.
+The page tells the building of this very site (plan card t768), so the
+originals live in the project-manager records; they are read-only sources and
+only sanitized excerpts were copied into this repo.
+
+| Page step | Original | Copied path (this repo) | Notes |
+|---|---|---|---|
+| 1. 한 문장 요청 | project-manager: plans/t768-homepage-project-showcase.md ("Operator request" line) | inline excerpt | verbatim Korean request; no paths |
+| 2. 계획 카드 | project-manager: plans/t768-homepage-project-showcase.md (Goal + the five step lines) | inline excerpt | verbatim excerpt; absolute paths and other card ids left out |
+| 3. 후보 조사와 순서 정하기 | project-manager: plans/t768-homepage-project-showcase.md (plan_approved_note) | inline excerpt | the survey file itself is private and is not copied; only the operator pick note |
+| 4. 워커 작업 지시 | project-manager: records/t768/task-pilot-luck-turtle.md (Accept gates + Must-not-appear) | inline excerpt | condensed excerpt; private names (company, client, internal hosts, service ids) replaced with general words |
+| 5. 워커 실행 | this repo: `git log --oneline` | inline excerpt | verbatim commit subjects (008b23a, 7418223) |
+| 6. 검토와 수정 | project-manager: records/t768/task-pilot-fix1.md (six fixes) + this repo records/t768-screens/diagram-390.png at 008b23a (before) and current (after) | public/media/ai-work-system/diagram-390-before-after.png | composite of the two real screenshots, no other edit; the fix list is summarized in plain Korean on the page, internal identifiers dropped |
+| 7. 결과와 보고 | this repo: records/t768-screens/luck-turtle-1440.png, luck-turtle-390.png | public/media/ai-work-system/result-pages.png | top 1800 px crops of the two real captures, side by side |
+
+## Images opened and checked (ai-work-system)
+
+- diagram-390-before.png (git show 008b23a) and diagram-390.png (current):
+  the luck-turtle system diagram in Korean, already public on this site. No
+  personal data.
+- luck-turtle-1440.png / luck-turtle-390.png: captures of this site's own
+  pilot page. Public copy only, no personal data.
+- The demo-state check took no screenshots: the workboard and terminal panes
+  are private, so only counts and a status code were recorded (see
+  t768-demo-check-ai-work-system.md).
+
+## Images skipped (ai-work-system)
+
+- project-manager records/t768/project-inventory.md: private candidate
+  survey; not copied, only its existence and the operator's order pick are
+  shown.
+- Workboard screen: would show private and company items; not captured.
+
