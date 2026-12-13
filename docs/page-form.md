@@ -24,21 +24,85 @@ order from the content file.
 ## Files
 
 ```
-src/data/types.ts                 shared types (Project, FlowStep, DemoItem, ...)
+src/data/types.ts                 shared types (Project, FlowStep, DemoItem, PageTheme, ...)
 src/data/projects/<slug>.ts       one content file per project
 src/data/projects/index.ts        home cards + project registry
-src/components/ProjectPage.astro  the reusable layout (all five sections)
-src/components/<X>Diagram.astro   optional hand-authored inline SVG per project
+src/components/ProjectPage.astro  the reusable layout (all five sections + shared motion layer)
+src/components/<X>Diagram.astro   optional hand-authored inline SVG per project (theme-token colors)
 src/pages/projects/<slug>.astro   thin route: data + layout + diagram
+src/lib/motion.ts                 shared motion helpers (reveal, rail, count-up, artifact depth)
+src/styles/global.css             theme tokens ([data-theme]) + all component styles
 public/media/<slug>/...           copied artifacts (images)
 ```
+
+## Theme
+
+Each project picks one page tone via `theme` in its data file; the route passes
+it to `BaseLayout`, which sets `data-theme` on `<html>`:
+
+- `warm` — warm cream `#faf6ee`, ink `#2a2420`, terracotta accent `#c26a3f`,
+  soft shadows, large radius. Tactile product-page feel (luck-turtle).
+- `tech-dark` — `#08090c` background, `#eceef2` text, hairlines
+  `rgba(255,255,255,.1)`, electric blue-violet accent `#7c8cff`. Code
+  artifacts render in a glass terminal frame with a three-dots bar
+  (ai-work-system).
+- `editorial` — off-white `#fcfbff`, ink `#16131f`, magenta-to-violet gradient
+  accent (`#e0457b` -> `#6b4bff`) on the kicker, links, step numbers and the
+  header backdrop (sns-studio).
+
+Every component reads colors from tokens (`--paper`, `--surface`, `--accent`,
+`--accent-ink`, `--done`, ...), so adding a theme means adding one
+`[data-theme="..."]` token block in `global.css`. Small accent text uses
+`--accent-ink` (the >= 4.5:1-readable variant); the bright accent stays for
+decorative uses. Diagram SVGs must use the `dg-*` classes
+(`.dg-box`, `.dg-title`, `.dg-flow`, ...) that map to `--dg-*` tokens — no
+fixed light colors, so the same SVG works on every theme.
+
+## Header and the `header-visual` slot
+
+The page header is a product-page header: kicker, name at
+`clamp(44px, 7vw, 92px)`, summary, the demo summary link and buttons, plus a
+`<slot name="header-visual" />` beside (desktop) or below (phone) the text.
+The slot hosts the per-page signature effect (next step); it sits in
+`.bh-header-visual`, a framed panel whose themed backdrop (warm soft radial
+light, tech-dark grid + glow, editorial animated gradient mesh + grain) is
+already visible when the slot is empty. The h1 keeps
+`transition:name={`bh-title-${slug}`}` so the home card title morphs into it.
+
+## Motion a new page gets for free
+
+`ProjectPage` and `src/lib/motion.ts` provide the shared layer; a new project
+page inherits all of it by following the form:
+
+- Section reveal: every section head and body reveals on scroll
+  (`data-reveal`, translate 24 px + fade, 90 ms stagger for children).
+- Section progress rail: fixed links to the five sections (desktop: left edge
+  with labels; mid widths: dots; phone: a 2 px bar under the header). The
+  current section is highlighted while scrolling (`aria-label="페이지 구간"`).
+- Flow steps: two-column rows on desktop (text sticky left, artifact right in
+  a framed card with a caption bar and a connector line that fills as the
+  reader scrolls); the artifact enters with a depth move tied to scroll
+  (`animation-timeline: view()` where supported, IntersectionObserver
+  fallback).
+- Demo state: four count-up tiles (오늘 됨 / 일부 됨 / 아직 안 됨 / 확인 못 함)
+  computed from `project.demo` — no new numbers — and rows revealing one by
+  one.
+- Reusable grid: cards with hover lift in the theme accent.
+
+Safety rules already wired: content is hidden only under `html.bh-js`, so
+everything is visible with JavaScript off; `prefers-reduced-motion: reduce`
+shows everything at once with no running animations; images carry explicit
+`width`/`height` (set `imageWidth`/`imageHeight` in the data file) so nothing
+jumps; no canvas, no three.js and no network calls on project pages.
 
 ## Add a project
 
 1. **Write the content file** `src/data/projects/<slug>.ts` exporting a
-   `Project`. Fill `problem`, `systemCaption`, `flow[]`, `demo[]`, `reusable[]`,
-   and `links[]`. For each `flow[].artifact`, set exactly one of `image` (a path
-   under `public/media/`) or `code` (a short excerpt), plus `caption` and
+   `Project`. Set `theme` (`warm`, `tech-dark` or `editorial`), and fill
+   `problem`, `systemCaption`, `flow[]`, `demo[]`, `reusable[]`, and
+   `links[]`. For each `flow[].artifact`, set exactly one of `image` (a path
+   under `public/media/`, with `imageWidth`/`imageHeight` in pixels so the
+   layout reserves space) or `code` (a short excerpt), plus `caption` and
    `source` (the original path in the source project).
 2. **Copy real artifacts** into `public/media/<slug>/`. Open every image and
    check it for personal data before copying. Skip anything unsure and note it.
@@ -56,7 +120,7 @@ public/media/<slug>/...           copied artifacts (images)
    import MyDiagram from '../../components/MyDiagram.astro';
    import { myProject } from '../../data/projects/my-project';
    ---
-   <BaseLayout title="..." description="...">
+   <BaseLayout theme={myProject.theme} title="..." description="...">
      <ProjectPage project={myProject}>
        <MyDiagram slot="diagram" />
      </ProjectPage>
@@ -65,7 +129,11 @@ public/media/<slug>/...           copied artifacts (images)
 
 5. **Draw the diagram** as a hand-authored inline SVG (or a build-time rendered
    diagram). No client-side diagram library and no CDN. Keep it simple enough for
-   a non-developer to read: plain boxes, arrows and Korean labels.
+   a non-developer to read: plain boxes, arrows and Korean labels. Color it
+   only through the `dg-*` classes (`.dg-box`, `.dg-box-soft`, `.dg-title`,
+   `.dg-sub`, `.dg-note`, `.dg-flow`, `.dg-dash`, `.dg-arrow-head`,
+   `.dg-num`, `.dg-num-text`), which read the `--dg-*` theme tokens — never
+   fixed light colors, or the diagram breaks on dark themes.
 6. **Add the home card** in `src/data/projects/index.ts` with a `slug` (so it
    links to the page). Projects that are not ready stay as name-only `준비 중`
    cards with no `slug` and no invented description.

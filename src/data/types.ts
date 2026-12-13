@@ -4,6 +4,9 @@ export interface Artifact {
   // An image under /public, a short excerpt of a real file, or plain list groups.
   image?: string;
   imageAlt?: string;
+  // Intrinsic pixel size of `image`, so the layout reserves space before load.
+  imageWidth?: number;
+  imageHeight?: number;
   code?: string;
   codeLang?: string;
   groups?: { heading: string; items: string[] }[];
@@ -30,6 +33,9 @@ export interface Project {
   name: string;
   kicker: string;
   summary: string;
+  // Page tone: `warm` (tactile product page), `tech-dark` (linear/vercel-like),
+  // `editorial` (stripe-like gradient). Passed to BaseLayout as data-theme.
+  theme: PageTheme;
   problem: string;
   systemCaption: string;
   flow: FlowStep[];
@@ -38,6 +44,8 @@ export interface Project {
   reusable: { title: string; body: string }[];
   links: { label: string; href: string }[];
 }
+
+export type PageTheme = 'warm' | 'tech-dark' | 'editorial';
 
 export interface ProjectCard {
   slug?: string;

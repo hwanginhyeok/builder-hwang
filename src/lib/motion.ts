@@ -40,7 +40,20 @@ export function initReveal(): void {
     return;
   }
 
-  const show = (el: Element) => el.classList.add('is-visible');
+  const show = (el: Element) => {
+    el.classList.add('is-visible');
+    // Stagger: --reveal-delay (set inline per element by the page) delays the
+    // reveal transition; cleared afterwards so hover transitions are instant.
+    const raw = getComputedStyle(el).getPropertyValue('--reveal-delay').trim();
+    const delay = Number.parseFloat(raw);
+    if (delay > 0) {
+      const node = el as HTMLElement;
+      node.style.transitionDelay = `${delay}ms`;
+      window.setTimeout(() => {
+        node.style.transitionDelay = '0ms';
+      }, delay + 700);
+    }
+  };
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -207,4 +220,202 @@ export function initPageMotion(): void {
   initReveal();
   initTilt();
   initMagnetic();
+  initScrollFx();
+  initCountUp();
+  initArtifactDepth();
+}
+
+// ---------------------------------------------------------------------------
+// Project-page shared layer: section progress rail, phone progress bar and the
+// flow connector line. One passive scroll handler bound per document; every
+// update re-queries the DOM, so it survives Astro view transitions and is a
+// no-op on pages without those elements (the home).
+// ---------------------------------------------------------------------------
+
+type PageFxState = { bound: boolean; ticking: boolean };
+
+const pageFxStore = window as unknown as { __bhPageFx?: PageFxState };
+
+function updateScrollFx(): void {
+  const vh = window.innerHeight || 1;
+
+  // Rail: highlight the section whose top is above the reading line (40% of
+  // the viewport), choosing the last one that qualifies.
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('[data-rail-link]'),
+  );
+  if (links.length) {
+    const readLine = vh * 0.4;
+    let currentId = '';
+    for (const link of links) {
+      const target = document.getElementById(
+        (link.getAttribute('href') || '').replace(/^#/, ''),
+      );
+      if (!target) continue;
+      if (target.getBoundingClientRect().top <= readLine) currentId =
+        target.id;
+    }
+    // Above the first section (still in the header): nothing highlighted yet.
+    for (const link of links) {
+      const id = (link.getAttribute('href') || '').replace(/^#/, '');
+      link.classList.toggle('is-current', id === currentId);
+    }
+  }
+
+  // Phone progress bar: scroll progress across the project article.
+  const bar = document.querySelector<HTMLElement>('[data-rail-bar]');
+  const article = document.querySelector<HTMLElement>('.proj');
+  if (bar && article) {
+    const rect = article.getBoundingClientRect();
+    const span = rect.height - vh;
+    const progress = span <= 0 ? (rect.top <= 0 ? 1 : 0) : clamp01(-rect.top / span);
+    bar.style.width = `${(progress * 100).toFixed(2)}%`;
+  }
+
+  // Flow connector line: fill follows the reading position. Geometry is
+  // measured here (cheap, two rects) so it stays correct after image loads.
+  const flowWrap = document.querySelector<HTMLElement>('.flow-wrap');
+  const fill = document.querySelector<HTMLElement>('[data-flow-fill]');
+  const track = document.querySelector<HTMLElement>('[data-flow-track]');
+  if (flowWrap && fill && track) {
+    const nums = flowWrap.querySelectorAll<HTMLElement>('.step-num');
+    if (nums.length) {
+      const wrapRect = flowWrap.getBoundingClientRect();
+      const first = nums[0].getBoundingClientRect();
+      const last = nums[nums.length - 1].getBoundingClientRect();
+      const top = first.top - wrapRect.top + first.height / 2;
+      const bottom = last.top - wrapRect.top + last.height / 2;
+      track.style.top = `${top.toFixed(1)}px`;
+      track.style.height = `${Math.max(0, bottom - top).toFixed(1)}px`;
+      const readLine = vh * 0.55;
+      const progress = clamp01((readLine - wrapRect.top) / (wrapRect.height || 1));
+      fill.style.top = `${top.toFixed(1)}px`;
+      fill.style.height = `${(progress * (bottom - top)).toFixed(1)}px`;
+    }
+  }
+}
+
+export function initScrollFx(): void {
+  if (!pageFxStore.__bhPageFx) {
+    pageFxStore.__bhPageFx = { bound: false, ticking: false };
+  }
+  const fx = pageFxStore.__bhPageFx;
+
+  if (!fx.bound) {
+    fx.bound = true;
+    const onScroll = () => {
+      if (fx.ticking) return;
+      fx.ticking = true;
+      requestAnimationFrame(() => {
+        fx.ticking = false;
+        if (!document.hidden) updateScrollFx();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
+  updateScrollFx();
+}
+
+// ---------------------------------------------------------------------------
+// Demo count-up tiles. The markup already carries the final numbers, so with
+// JavaScript off or reduced motion nothing changes; with JS the number starts
+// at 0 and eases to the real value the first time the tile is seen.
+// ---------------------------------------------------------------------------
+
+export function initCountUp(): void {
+  const reduced = prefersReducedMotion();
+  const nodes = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-count-up]'),
+  ).filter((el) => markReady(el, 'data-count-up-ready'));
+
+  if (!nodes.length || reduced || !('IntersectionObserver' in window)) return;
+
+  const run = (el: HTMLElement) => {
+    if (el.dataset.countUpDone) return;
+    el.dataset.countUpDone = 'true';
+    const target = Number.parseInt(el.dataset.countUp ?? '0', 10);
+    const t0 = performance.now();
+    const duration = 900;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = `${Math.round(eased * target)}`;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  nodes.forEach((el) => {
+    el.textContent = '0';
+  });
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting && entry.boundingClientRect.bottom > 0) continue;
+        run(entry.target as HTMLElement);
+        io.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.5 },
+  );
+
+  const vh = window.innerHeight || 0;
+  nodes.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh && rect.bottom > 0) run(el);
+    else io.observe(el);
+  });
+
+  // Safety: after 2.5 s finish anything still at 0 near the viewport.
+  window.setTimeout(() => {
+    nodes.forEach((el) => {
+      if (!el.dataset.countUpDone) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 2 && rect.bottom > -vh) run(el);
+      }
+    });
+  }, 2500);
+}
+
+// ---------------------------------------------------------------------------
+// Flow artifact depth fallback for browsers without `animation-timeline:
+// view()`. One-shot: the artifact eases in when it enters the viewport. Where
+// scroll timelines are supported the CSS handles it and this is a no-op.
+// ---------------------------------------------------------------------------
+
+export function initArtifactDepth(): void {
+  if (prefersReducedMotion()) return;
+  const supported =
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    CSS.supports('animation-timeline: view()');
+  if (supported || !('IntersectionObserver' in window)) return;
+
+  const nodes = Array.from(
+    document.querySelectorAll<HTMLElement>('.proj .artifact'),
+  ).filter((el) => markReady(el, 'data-depth-ready'));
+  if (!nodes.length) return;
+
+  // bh-depth is only ever added by JS, so without JavaScript nothing hides.
+  nodes.forEach((el) => el.classList.add('bh-depth'));
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting && entry.boundingClientRect.bottom > 0) continue;
+        entry.target.classList.add('is-inview');
+        io.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -4% 0px' },
+  );
+
+  const vh = window.innerHeight || 0;
+  nodes.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh && rect.bottom > 0) el.classList.add('is-inview');
+    else io.observe(el);
+  });
 }

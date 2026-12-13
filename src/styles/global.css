@@ -18,6 +18,25 @@
   --header-bg-condensed: rgba(251, 250, 246, 0.9);
   --header-line: rgba(27, 27, 24, 0.1);
   --header-h: 64px;
+  /* Readable accent for small text (>= 4.5:1 on this theme's background). */
+  --accent-ink: var(--accent);
+  --kicker-ink: var(--lucky);
+  --btn-bg: var(--accent);
+  --btn-ink: #ffffff;
+  --shadow-soft: 0 18px 40px -26px rgba(27, 27, 24, 0.28);
+  --caption-bg: rgba(27, 27, 24, 0.035);
+  --code-bg: #f7f5ef;
+  --code-ink: #4f4e48;
+  --img-bg: #f2f0ea;
+  /* Diagram tokens (see .diagram classes at the bottom). */
+  --dg-surface: #ffffff;
+  --dg-surface-soft: #eef1ea;
+  --dg-line: #c9c5ba;
+  --dg-accent: #2f4a3a;
+  --dg-ink: #1b1b18;
+  --dg-ink-soft: #4f4e48;
+  --dg-muted: #82807a;
+  --dg-dash: #b7b3a8;
   color-scheme: light;
 }
 
@@ -35,10 +54,143 @@
   --partial: #e2b25a;
   --notdone: #ff6b5e;
   --unknown: #a1a1a6;
+  --accent-ink: var(--accent);
+  --kicker-ink: var(--lucky);
+  --btn-bg: var(--accent);
+  --btn-ink: #120a06;
+  --shadow-soft: 0 18px 44px -22px rgba(0, 0, 0, 0.6);
+  --caption-bg: rgba(255, 255, 255, 0.04);
+  --code-bg: #17171b;
+  --code-ink: #c9c9cf;
+  --img-bg: #111114;
+  --dg-surface: #14141a;
+  --dg-surface-soft: #1d1d24;
+  --dg-line: rgba(255, 255, 255, 0.16);
+  --dg-accent: #ff8a4c;
+  --dg-ink: #f5f5f7;
+  --dg-ink-soft: #c9c9cf;
+  --dg-muted: #a1a1a6;
+  --dg-dash: rgba(255, 255, 255, 0.22);
   --header-bg: rgba(5, 5, 6, 0.55);
   --header-bg-condensed: rgba(5, 5, 6, 0.82);
   --header-line: rgba(255, 255, 255, 0.12);
   color-scheme: dark;
+}
+
+/* warm — luck-turtle: tactile light product page, terracotta accent. */
+[data-theme="warm"] {
+  --paper: #faf6ee;
+  --surface: #fffdf8;
+  --ink: #2a2420;
+  --ink-soft: #5a5148;
+  --muted: #8a8076;
+  --line: #e9e1d3;
+  --accent: #c26a3f;
+  --accent-soft: #f6e9df;
+  --lucky: #c26a3f;
+  --done: #2f6d46;
+  --partial: #8a5e1a;
+  --notdone: #a23b32;
+  --unknown: #6b6a64;
+  --accent-ink: #9c4d26;
+  --kicker-ink: #9c4d26;
+  --btn-bg: #9c4d26;
+  --btn-ink: #ffffff;
+  --shadow-soft: 0 20px 44px -26px rgba(42, 36, 32, 0.3);
+  --caption-bg: rgba(42, 36, 32, 0.04);
+  --code-bg: #f4eee1;
+  --code-ink: #5a5148;
+  --img-bg: #f3ecdd;
+  --dg-surface: #fffdf8;
+  --dg-surface-soft: #f6e9df;
+  --dg-line: #d9cdb8;
+  --dg-accent: #9c4d26;
+  --dg-ink: #2a2420;
+  --dg-ink-soft: #5a5148;
+  --dg-muted: #8a8076;
+  --dg-dash: #c9bda9;
+  --header-bg: rgba(250, 246, 238, 0.72);
+  --header-bg-condensed: rgba(250, 246, 238, 0.92);
+  --header-line: rgba(42, 36, 32, 0.1);
+  color-scheme: light;
+}
+
+/* tech-dark — ai-work-system: linear.app / vercel-like dark console. */
+[data-theme="tech-dark"] {
+  --paper: #08090c;
+  --surface: #10131b;
+  --ink: #eceef2;
+  --ink-soft: #b9bdc9;
+  --muted: #8b90a0;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #7c8cff;
+  --accent-soft: rgba(124, 140, 255, 0.12);
+  --lucky: #7c8cff;
+  --done: #5fd398;
+  --partial: #e3b563;
+  --notdone: #ff8074;
+  --unknown: #9298a8;
+  --accent-ink: #7c8cff;
+  --kicker-ink: #7c8cff;
+  --btn-bg: #7c8cff;
+  --btn-ink: #0a0b12;
+  --shadow-soft: 0 20px 46px -22px rgba(0, 0, 0, 0.65);
+  --caption-bg: rgba(255, 255, 255, 0.04);
+  --code-bg: transparent;
+  --code-ink: #c9cdd8;
+  --img-bg: #171a24;
+  --dg-surface: #12151f;
+  --dg-surface-soft: rgba(124, 140, 255, 0.13);
+  --dg-line: rgba(255, 255, 255, 0.18);
+  --dg-accent: #7c8cff;
+  --dg-ink: #eceef2;
+  --dg-ink-soft: #b9bdc9;
+  --dg-muted: #8b90a0;
+  --dg-dash: rgba(255, 255, 255, 0.22);
+  --header-bg: rgba(8, 9, 12, 0.6);
+  --header-bg-condensed: rgba(8, 9, 12, 0.88);
+  --header-line: rgba(255, 255, 255, 0.1);
+  color-scheme: dark;
+}
+
+/* editorial — sns-studio: stripe-like off-white page with a magenta-violet
+   gradient accent (bright stops for decoration, deep stops for text). */
+[data-theme="editorial"] {
+  --paper: #fcfbff;
+  --surface: #ffffff;
+  --ink: #16131f;
+  --ink-soft: #454054;
+  --muted: #6f6a80;
+  --line: #e6e3ef;
+  --accent: #e0457b;
+  --accent-2: #6b4bff;
+  --accent-soft: #f7f1f8;
+  --lucky: #c22d64;
+  --done: #2f6d46;
+  --partial: #9a6a1e;
+  --notdone: #a23b32;
+  --unknown: #6b6a64;
+  --accent-ink: #c22d64;
+  --kicker-ink: #c22d64;
+  --btn-bg: #6b4bff;
+  --btn-ink: #ffffff;
+  --shadow-soft: 0 20px 42px -26px rgba(22, 19, 31, 0.24);
+  --caption-bg: rgba(22, 19, 31, 0.035);
+  --code-bg: #f4f2fb;
+  --code-ink: #454054;
+  --img-bg: #efeaf7;
+  --dg-surface: #ffffff;
+  --dg-surface-soft: #f3effb;
+  --dg-line: #d9d4e8;
+  --dg-accent: #c22d64;
+  --dg-ink: #16131f;
+  --dg-ink-soft: #454054;
+  --dg-muted: #6f6a80;
+  --dg-dash: #c3bed6;
+  --header-bg: rgba(252, 251, 255, 0.72);
+  --header-bg-condensed: rgba(252, 251, 255, 0.92);
+  --header-line: rgba(22, 19, 31, 0.08);
+  color-scheme: light;
 }
 
 * {
@@ -156,7 +308,7 @@ main {
   font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--lucky);
+  color: var(--kicker-ink, var(--lucky));
   margin: 0 0 14px;
 }
 
@@ -310,12 +462,22 @@ a.card:hover {
 
 /* Project page */
 .project-head {
-  padding: 72px 0 48px;
+  padding: 64px 0 56px;
   border-bottom: 1px solid var(--line);
 }
 
+.bh-head-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px 40px;
+  align-items: center;
+}
+
 .project-head h1 {
-  margin-bottom: 12px;
+  font-size: clamp(44px, 7vw, 92px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
 }
 
 .project-head .summary {
@@ -325,6 +487,105 @@ a.card:hover {
   margin-top: 20px;
 }
 
+/* header-visual: named slot for the per-page signature effect (t780 step 5).
+   Empty for now; the themed backdrop keeps the header looking finished. */
+.bh-header-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  min-height: 320px;
+}
+
+.bh-header-visual > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="warm"] .bh-header-visual {
+  background:
+    radial-gradient(120% 95% at 72% 18%, rgba(194, 106, 63, 0.2), transparent 62%),
+    radial-gradient(95% 85% at 16% 88%, rgba(194, 106, 63, 0.1), transparent 58%),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+[data-theme="tech-dark"] .bh-header-visual {
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Faint hairline grid, faded out by a radial mask (kit: sticky-story backdrop). */
+[data-theme="tech-dark"] .bh-header-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 44px);
+  -webkit-mask-image: radial-gradient(80% 75% at 60% 42%, #000 0%, transparent 80%);
+  mask-image: radial-gradient(80% 75% at 60% 42%, #000 0%, transparent 80%);
+}
+
+/* Electric glow, slow drift (kit: gradient-mesh). */
+[data-theme="tech-dark"] .bh-header-visual::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(42% 50% at 62% 40%, rgba(124, 140, 255, 0.34), transparent 70%);
+  filter: blur(24px);
+  animation: bh-visual-drift 18s ease-in-out infinite alternate;
+}
+
+[data-theme="editorial"] .bh-header-visual {
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Animated gradient mesh (kit: gradient-mesh). */
+[data-theme="editorial"] .bh-header-visual::before {
+  content: "";
+  position: absolute;
+  inset: -32%;
+  background:
+    radial-gradient(circle at 24% 34%, rgba(224, 69, 123, 0.55), transparent 44%),
+    radial-gradient(circle at 76% 26%, rgba(107, 75, 255, 0.5), transparent 46%),
+    radial-gradient(circle at 62% 82%, rgba(224, 69, 123, 0.34), transparent 44%);
+  filter: blur(42px);
+  animation: bh-visual-drift 16s ease-in-out infinite alternate;
+}
+
+/* Grain (kit: grain). */
+[data-theme="editorial"] .bh-header-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(22, 19, 31, 0.2) 0.6px, transparent 0.8px),
+    radial-gradient(rgba(255, 255, 255, 0.6) 0.6px, transparent 0.8px);
+  background-position: 0 0, 3px 2px;
+  background-size: 6px 6px;
+  mix-blend-mode: soft-light;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+@keyframes bh-visual-drift {
+  from {
+    transform: translate3d(-3%, 2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="tech-dark"] .bh-header-visual::after,
+  [data-theme="editorial"] .bh-header-visual::before {
+    animation: none;
+  }
+}
+
 .demo-summary-top {
   margin: 16px 0 0;
 }
@@ -332,8 +593,9 @@ a.card:hover {
 .demo-summary-top a {
   font-size: 14px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-ink, var(--accent));
   text-decoration: underline;
+  text-decoration-color: var(--accent-ink, var(--accent));
   text-underline-offset: 3px;
 }
 
@@ -407,57 +669,129 @@ a.card:hover {
 }
 
 /* Flow */
-.flow {
-  display: flex;
-  flex-direction: column;
-  gap: 34px;
+.flow-wrap {
+  position: relative;
   margin-top: 6px;
 }
 
+/* Connector line joining the step numbers; the fill tracks the reading
+   position (set by JS, see initScrollFx in src/lib/motion.ts). */
+.bh-flow-track,
+.bh-flow-fill {
+  position: absolute;
+  left: 21px;
+  width: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.bh-flow-track {
+  background: var(--line);
+}
+
+.bh-flow-fill {
+  background: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .bh-flow-track,
+  .bh-flow-fill {
+    left: 15px;
+  }
+}
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Phone / tablet: single column (number + text, artifact below), no sticky. */
 .step {
+  position: relative;
   display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 20px;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px 0;
 }
 
 .step-num {
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  color: var(--accent-ink, var(--accent));
+  background: var(--paper);
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14px;
 }
 
-.step-body {
+.step-text {
   min-width: 0;
+  grid-column: 2;
+  align-self: start;
 }
 
-.step-body h3 {
+.artifact {
+  grid-column: 2;
+}
+
+@media (min-width: 901px) {
+  .step {
+    grid-template-columns: 44px minmax(0, 5fr) minmax(0, 6fr);
+    gap: 16px 28px;
+  }
+  .step-num {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+  .step-text,
+  .artifact {
+    grid-column: auto;
+  }
+  .step-text {
+    position: sticky;
+    top: calc(var(--header-h) + 36px);
+  }
+}
+
+.step-text h3 {
   margin-bottom: 6px;
 }
 
-.step-body > p {
+.step-text > p {
   color: var(--ink-soft);
-  margin-bottom: 16px;
+  margin-bottom: 0;
   max-width: 56ch;
 }
 
 .artifact {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 16px;
+  box-shadow: var(--shadow-soft);
+  min-width: 0;
 }
 
 .artifact img {
-  width: 100%;
-  border-radius: 8px;
-  background: #f2f0ea;
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  background: var(--img-bg);
 }
 
 .artifact-groups {
@@ -484,16 +818,60 @@ a.card:hover {
   font-size: 15px;
 }
 
+/* Code artifact. Under tech-dark it becomes a glass terminal frame with a
+   three-dots bar; other themes show a plain tinted block. */
+.artifact-code-bar {
+  display: none;
+}
+
 .artifact pre {
   margin: 0;
   padding: 16px;
-  background: #f7f5ef;
-  border-radius: 8px;
+  background: var(--code-bg);
+  border-radius: 10px;
   overflow-x: auto;
   font-family: 'SFMono-Regular', ui-monospace, Menlo, monospace;
   font-size: 13px;
   line-height: 1.6;
-  color: var(--ink-soft);
+  color: var(--code-ink);
+}
+
+[data-theme="tech-dark"] .artifact-code {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+[data-theme="tech-dark"] .artifact-code-bar {
+  display: flex;
+  gap: 6px;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="tech-dark"] .artifact-code-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="tech-dark"] .artifact-code-bar i:nth-child(1) {
+  background: #ff6b5e;
+}
+[data-theme="tech-dark"] .artifact-code-bar i:nth-child(2) {
+  background: #e2b25a;
+}
+[data-theme="tech-dark"] .artifact-code-bar i:nth-child(3) {
+  background: #59c98a;
+}
+
+[data-theme="tech-dark"] .artifact-code pre {
+  border-radius: 0 0 12px 12px;
+  background: transparent;
 }
 
 .artifact-meta {
@@ -501,9 +879,13 @@ a.card:hover {
   flex-wrap: wrap;
   gap: 6px 14px;
   align-items: baseline;
-  margin-top: 12px;
+  margin: 14px -16px -16px;
+  padding: 12px 16px;
+  background: var(--caption-bg);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 16px 16px;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .artifact-meta .src {
@@ -513,6 +895,50 @@ a.card:hover {
 }
 
 /* Demo state */
+.demo-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.demo-tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: var(--shadow-soft);
+}
+
+.demo-tile-num {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-tile-num.done {
+  color: var(--done);
+}
+.demo-tile-num.partial {
+  color: var(--partial);
+}
+.demo-tile-num.notdone {
+  color: var(--notdone);
+}
+.demo-tile-num.unknown {
+  color: var(--unknown);
+}
+
+.demo-tile-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
 .demo-list {
   list-style: none;
   margin: 0;
@@ -583,8 +1009,25 @@ a.card:hover {
 
 .reuse {
   background: var(--accent-soft);
-  border-radius: 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
   padding: 22px;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.reuse:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reuse,
+  .reuse:hover {
+    transform: none;
+    transition: none;
+  }
 }
 
 .reuse h3 {
@@ -618,12 +1061,13 @@ a.card:hover {
 }
 
 .btn.primary {
-  background: var(--accent);
-  color: #fff;
+  background: var(--btn-bg, var(--accent));
+  border-color: var(--btn-bg, var(--accent));
+  color: var(--btn-ink, #fff);
 }
 
 .btn.ghost {
-  color: var(--accent);
+  color: var(--accent-ink, var(--accent));
   background: transparent;
 }
 
@@ -643,14 +1087,14 @@ a.card:hover {
   .artifact-groups {
     grid-template-columns: 1fr;
   }
-  .step {
-    grid-template-columns: 32px 1fr;
-    gap: 14px;
+  .bh-head-grid {
+    grid-template-columns: 1fr;
   }
-  .step-num {
-    width: 32px;
-    height: 32px;
-    font-size: 14px;
+  .bh-header-visual {
+    min-height: 190px;
+  }
+  .demo-tiles {
+    grid-template-columns: repeat(2, 1fr);
   }
   .demo-list li {
     grid-template-columns: 1fr;
@@ -1265,4 +1709,245 @@ html:not(.bh-js) .bh-stage-glow {
     opacity: 1;
     transition: none;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Project pages: shared motion layer (t780 step 4)                    */
+/* ------------------------------------------------------------------ */
+
+/* Anchored sections stop below the fixed header when jumped to. */
+.proj section[id] {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+/* Section progress rail: fixed at the left edge of the content. Labels show
+   when the viewport leaves room for them; dots-only in the middle range. */
+.bh-rail {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .bh-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: fixed;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+  }
+}
+
+@media (min-width: 1360px) {
+  .bh-rail {
+    left: max(18px, calc((100vw - var(--max)) / 2 - 150px));
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1359.5px) {
+  .bh-rail-label {
+    display: none;
+  }
+}
+
+.bh-rail-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.bh-rail-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-soft);
+  background: transparent;
+}
+
+.bh-rail-link:hover .bh-rail-dot,
+.bh-rail-link:focus-visible .bh-rail-dot {
+  border-color: var(--accent);
+}
+
+.bh-rail-link.is-current {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.bh-rail-link.is-current .bh-rail-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.bh-rail-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Phone: 2 px progress bar under the fixed header. */
+.bh-rail-bar {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 49;
+  pointer-events: none;
+}
+
+.bh-rail-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
+
+@media (min-width: 1100px) {
+  .bh-rail-bar {
+    display: none;
+  }
+}
+
+/* Section reveal: translate 24 px + fade, one-shot, stagger via JS-set
+   transition-delay (--reveal-delay). Hidden only under html.bh-js. */
+.bh-js .proj [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bh-js .proj [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* The reuse cards keep their own snappy hover after the reveal: the reveal
+   rule above would otherwise pin transform and slow the lift. */
+.bh-js .proj .reuse.is-visible {
+  transition: opacity 0.6s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bh-js .proj .reuse.is-visible:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-js .proj [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Flow artifact depth: scale .96 -> 1 and translateY 32 px -> 0, tied to
+   scroll via animation-timeline: view() where supported; browsers without it
+   get a one-shot JS fallback (.bh-depth + .is-inview, both JS-gated so
+   content is never hidden without JavaScript). */
+@keyframes bh-artifact-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(32px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .proj .artifact {
+      animation: bh-artifact-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bh-js .proj .artifact.bh-depth {
+    opacity: 0.35;
+    transform: translateY(32px) scale(0.96);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bh-js .proj .artifact.bh-depth.is-inview {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Editorial gradient accent: bright stops stay decorative (header mesh,
+   borders); text usages use the deep stops so contrast stays >= 4.5:1. */
+[data-theme="editorial"] .kicker,
+[data-theme="editorial"] .demo-summary-top a,
+[data-theme="editorial"] .step-num {
+  background-image: linear-gradient(105deg, #c22d64, #5a3fe0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="editorial"] .demo-summary-top a {
+  text-decoration-color: #c22d64;
+}
+
+[data-theme="editorial"] .step-num {
+  border-color: #e0457b;
+}
+
+/* Diagram components follow the theme through tokens (no fixed light
+   colors), so the same hand-authored SVG works on every theme. */
+.diagram .dg-box {
+  fill: var(--dg-surface);
+  stroke: var(--dg-line);
+}
+
+.diagram .dg-box-soft {
+  fill: var(--dg-surface-soft);
+  stroke: var(--dg-accent);
+}
+
+.diagram .dg-box-note {
+  fill: var(--dg-surface);
+}
+
+.diagram .dg-title {
+  fill: var(--dg-ink);
+}
+
+.diagram .dg-sub {
+  fill: var(--dg-ink-soft);
+}
+
+.diagram .dg-note {
+  fill: var(--dg-muted);
+}
+
+.diagram .dg-flow {
+  stroke: var(--dg-accent);
+}
+
+.diagram .dg-dash {
+  stroke: var(--dg-dash);
+}
+
+.diagram .dg-arrow-head {
+  fill: var(--dg-accent);
+}
+
+.diagram .dg-num {
+  fill: var(--dg-surface);
+  stroke: var(--dg-accent);
+}
+
+.diagram .dg-num-text {
+  fill: var(--dg-accent);
 }

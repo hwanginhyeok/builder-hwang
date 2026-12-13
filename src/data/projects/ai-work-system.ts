@@ -4,6 +4,7 @@ export const aiWorkSystem: Project = {
   slug: 'ai-work-system',
   name: 'AI 작업 시스템',
   kicker: '운영자 한 명과 PM AI, 워커 AI로 돌리는 작업 체계',
+  theme: 'tech-dark',
   summary:
     '한 사람이 PM AI와 함께 계획을 세우고, 일을 워커 AI에게 나눠 주고, 결과를 검토해 합치는 작업 체계입니다. 정확한 문제와 시스템을 정의하고, 반복해서 확장되는 시스템을 만든다는 원칙으로 돌립니다. 이 사이트를 만든 일이 그대로 첫 사례입니다.',
   problem:
@@ -72,6 +73,8 @@ export const aiWorkSystem: Project = {
         image: '/media/ai-work-system/diagram-390-before-after.png',
         imageAlt:
           '폰 폭 구조도 비교. 왼쪽은 잘려 보이던 이전 모습, 오른쪽은 세로로 전체가 보이는 고친 뒤 모습.',
+        imageWidth: 1452,
+        imageHeight: 1412,
         caption:
           '검토에서 고친 대표 사례. 왼쪽은 폰 폭에서 구조도 오른쪽이 잘려 보이던 모습이고, 오른쪽은 세로 배치로 전체가 보이게 고친 뒤 모습입니다.',
         source: '이 저장소 records/t768-screens/diagram-390.png (008b23a 커밋 이전과 이후)',
@@ -84,6 +87,8 @@ export const aiWorkSystem: Project = {
         image: '/media/ai-work-system/result-pages.png',
         imageAlt:
           '합쳐진 사이트 화면. 왼쪽은 데스크톱 폭의 파일럿 프로젝트 페이지, 오른쪽은 폰 폭 화면.',
+        imageWidth: 1866,
+        imageHeight: 1800,
         caption:
           '지금까지 합쳐진 결과물. 홈과 파일럿 프로젝트 페이지(행운의 거북이)를 데스크톱과 폰 폭으로 담았습니다.',
         source: '이 저장소 records/t768-screens/',

@@ -1,8 +1,9 @@
 # Home motion and 3D design
 
-Phase 1 of the t780 redesign: the home page only. The three project pages keep
-the paper theme and their five-section form; the shared header, the motion
-helpers and the view router are the only pieces they also receive.
+Phase 1 of the t780 redesign: the home page only. The three project pages
+share the motion helpers and the view router, and since t780 step 4 carry
+their own themes and a shared motion layer (below); the per-page signature
+effects plug into the `header-visual` slot.
 
 ## One idea in motion
 
@@ -38,6 +39,74 @@ scroll story, so effects carry meaning instead of decorating.
   points at an image already in `public/media/<slug>/`.
 - `src/components/ProjectPage.astro` — project title carries the shared
   `transition:name` so the card morphs into the page.
+
+## Project pages: shared motion layer and themes (t780 step 4)
+
+The five-section page form (문제, 시스템, 흐름, 시연 상태, 다시 쓸 수 있는 것)
+is unchanged; what changed is that the flat document became a guided product
+page. All of the following is shared (`ProjectPage.astro` +
+`src/lib/motion.ts` + `global.css`), so every project page gets it for free.
+
+### Three themes
+
+`Project.theme` (`warm` | `tech-dark` | `editorial`) goes to `BaseLayout` and
+lands as `data-theme` on `<html>`. All colors are tokens in `global.css`, so
+every component (header, cards, badges, diagrams, buttons) follows the theme.
+
+| Theme | Page | Palette | Accent use |
+| --- | --- | --- | --- |
+| `warm` | 행운의 거북이 | cream `#faf6ee`, ink `#2a2420`, terracotta `#c26a3f` | soft radial light backdrop, terracotta links, soft shadows, large radius |
+| `tech-dark` | AI 작업 시스템 | `#08090c` bg, `#eceef2` text, hairlines `rgba(255,255,255,.1)`, `#7c8cff` accent | faint grid + glow backdrop, glass terminal frame for code artifacts |
+| `editorial` | SNS 스튜디오 | off-white `#fcfbff`, ink `#16131f`, gradient `#e0457b -> #6b4bff` | animated gradient mesh + grain backdrop; gradient on kicker, links, step numbers |
+
+Contrast: small accent text uses `--accent-ink` (deep variant); badges
+(`--done/--partial/--notdone/--unknown`) are >= 4.5:1 on every theme
+(computed 2026-12-13, e.g. warm partial `#8a5e1a` 5.27:1, tech-dark accent
+6.24:1, editorial deep magenta `#c22d64` 5.29:1). Diagrams use `dg-*`
+classes mapped to `--dg-*` tokens, so the same hand-authored SVG works on
+light and dark themes.
+
+### Shared effects
+
+| Area | Experience | Source (kit) |
+| --- | --- | --- |
+| Header | Product-page header: name at `clamp(44px, 7vw, 92px)`, `header-visual` slot panel with themed backdrop | `gradient-mesh`, `grain` (editorial), CSS grid + glow (tech-dark), radial light (warm) |
+| Section rail | Fixed rail of the five sections, current one highlighted; phone: 2 px bar under the header | scroll listener, one rAF-throttled update |
+| Section reveal | Head and body reveal with translate 24 px + fade, 90 ms stagger | `scroll-reveal` (existing `initReveal`) |
+| Flow | Two-column rows: sticky text left, artifact card right (soft shadow, caption bar); connector line fills with reading position; artifact enters with depth (scale .96 -> 1, translateY 32 -> 0) | `scroll-timeline` (`animation-timeline: view()`) with IntersectionObserver fallback |
+| Demo state | Four count-up tiles computed from `project.demo` (오늘 됨 / 일부 됨 / 아직 안 됨 / 확인 못 함), rows reveal one by one | `count-up` |
+| Reusable | Cards with hover lift in the theme accent | CSS transition |
+
+### Files
+
+- `src/styles/global.css` — `[data-theme="warm" | "tech-dark" | "editorial"]`
+  token blocks, header visual backdrops, rail, flow layout, demo tiles,
+  artifact depth, `dg-*` diagram classes.
+- `src/components/ProjectPage.astro` — header grid + `header-visual` slot,
+  rail markup, section ids (`#problem #system #flow #demo #reuse`),
+  two-column flow rows, demo tiles.
+- `src/lib/motion.ts` — `initScrollFx()` (rail highlight, phone bar, flow
+  line fill; one passive scroll handler, rAF-throttled), `initCountUp()`,
+  `initArtifactDepth()` (fallback only; no-op where scroll timelines exist).
+- `src/data/types.ts` — `PageTheme`, `Project.theme`, `Artifact.imageWidth`
+  /`imageHeight`.
+
+### Guards (project pages, verified 2026-12-13 — see records/t780-screens/pages)
+
+- `prefers-reduced-motion: reduce`: no running animations
+  (`document.getAnimations()` running count 0), everything visible at once,
+  count-up shows final numbers, backdrop drift and mesh stop.
+- JavaScript off: everything visible and readable (reveal/depth hiding is
+  gated on `html.bh-js`); the rail is static; count-up tiles show final
+  numbers from the build.
+- No three.js and no canvas on project pages: the home `blocks.*.js` chunk is
+  never requested there (the scene mounts only for `[data-bh-stage]`).
+- No CDN, external font, analytics or network call; all paths through
+  `url()`.
+- No horizontal overflow at 1440 / 1024 / 390; images carry explicit
+  `width`/`height`, so nothing jumps.
+- Text of the three pages identical to the pre-redesign build: the shared
+  layer adds structure and labels (rail, tiles) but drops nothing.
 
 ## Guards (verified 2026-12-12)
 

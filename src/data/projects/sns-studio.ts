@@ -4,6 +4,7 @@ export const snsStudio: Project = {
   slug: 'sns-studio',
   name: 'SNS 스튜디오',
   kicker: '재료 수집부터 승인·게시·측정까지 한 흐름으로',
+  theme: 'editorial',
   summary:
     '재료를 모아 채널별 콘텐츠(카드, 짧은 영상, 글)로 만들고, 사람이 승인 버튼을 누른 것만 게시하는 콘텐츠 파이프라인입니다. 대기열 항목, 승인, 영수증까지 모든 단계가 기록으로 남습니다.',
   problem:
@@ -40,6 +41,8 @@ export const snsStudio: Project = {
         image: '/media/sns-studio/video-thumbnail.png',
         imageAlt:
           '우주 데이터센터 영상 썸네일. 어두운 배경에 태양 전지판 그림과 479 제곱미터라는 숫자.',
+        imageWidth: 1280,
+        imageHeight: 720,
         caption:
           '실제로 게시된 영상의 썸네일. 영상이 계산한 판 면적(479제곱미터)을 담았습니다. 2026-11-02에 게시됐습니다.',
         source: 'sns-studio: records/youtube/2026-11_ep1-space-datacenter/out/thumbnail.png',
@@ -74,6 +77,8 @@ export const snsStudio: Project = {
         image: '/media/sns-studio/article-published-top.png',
         imageAlt:
           '실제로 게시된 글의 제목 화면. 우주 데이터센터 / 돈이 귀한 고금리 환경에서 시간도 금. 돈도 금. 안 짓고 우주로 가버려.',
+        imageWidth: 750,
+        imageHeight: 118,
         caption:
           '실제로 게시된 글의 제목 부분(게시 화면 캡처). 이 글의 영수증은 result: committed로 기록됐고, 계정 이름과 주소는 가렸습니다.',
         source:

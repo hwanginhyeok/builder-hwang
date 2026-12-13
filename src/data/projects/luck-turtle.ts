@@ -4,6 +4,7 @@ export const luckTurtle: Project = {
   slug: 'luck-turtle',
   name: '행운의 거북이',
   kicker: '도자기 미니 거북이 입양 스토어',
+  theme: 'warm',
   summary:
     '손님이 좌판 사진 위에서 거북이 한 마리를 직접 골라 입양하는 온라인 스토어입니다. 사진 처리, 판매 화면, 운영 자동화를 한 흐름으로 이어 붙였습니다.',
   problem:
@@ -17,6 +18,8 @@ export const luckTurtle: Project = {
       artifact: {
         image: '/media/luck-turtle/stall-photo.png',
         imageAlt: '흰 배경 위에 늘어놓은 도자기 미니 거북이 좌판 사진',
+        imageWidth: 576,
+        imageHeight: 476,
         caption: '실제 좌판 사진. 여기서 개체 하나하나를 찾아냅니다.',
         source: 'app/public/stalls/stall_01.png',
       },
@@ -27,6 +30,8 @@ export const luckTurtle: Project = {
       artifact: {
         image: '/media/luck-turtle/chip.png',
         imageAlt: '배경을 지운 도자기 거북이 한 마리 칩',
+        imageWidth: 320,
+        imageHeight: 320,
         caption: '검출 뒤 잘라 낸 개체 칩. 상품 카드와 그릇 미리보기에 쓰입니다.',
         source: 'app/public/turtles/stall1_13.png',
       },
@@ -37,6 +42,8 @@ export const luckTurtle: Project = {
       artifact: {
         image: '/media/luck-turtle/storefront.jpg',
         imageAlt: '좌판 사진 위에서 거북이를 고르는 스토어 화면',
+        imageWidth: 1600,
+        imageHeight: 1040,
         caption: '좌판 화면. 사진 위 개체를 누르면 카드가 열리고, 그릇에 담을 수 있습니다.',
         source: '02_screens/attachments/stall_6-1280.jpg',
       },
@@ -47,6 +54,8 @@ export const luckTurtle: Project = {
       artifact: {
         image: '/media/luck-turtle/order-checkout.png',
         imageAlt: '배송지 입력과 결제로 이어지는 주문서 화면 시안',
+        imageWidth: 390,
+        imageHeight: 844,
         caption:
           '주문서 화면 시안. 결제는 지금 프로덕션에서 열리지 않아 실제 결제로는 확인하지 못했습니다.',
         source: '06_design/attachments/screen_checkout.png',

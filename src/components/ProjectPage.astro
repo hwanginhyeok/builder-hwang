@@ -1,6 +1,6 @@
 ---
 import { url } from '../lib/url';
-import { demoSummaryText } from '../lib/demo';
+import { demoCounts, demoSummaryText } from '../lib/demo';
 import type { DemoState, Project } from '../data/types';
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 
 const { project } = Astro.props;
 const demoSummary = demoSummaryText(project.demo);
+const counts = demoCounts(project.demo);
 
 const stateLabel: Record<DemoState, string> = {
   done: '오늘 됨',
@@ -16,115 +17,171 @@ const stateLabel: Record<DemoState, string> = {
   notdone: '아직 안 됨',
   unknown: '확인 못 함',
 };
+const stateOrder: DemoState[] = ['done', 'partial', 'notdone', 'unknown'];
+
+const railSections = [
+  { id: 'problem', label: '문제' },
+  { id: 'system', label: '시스템' },
+  { id: 'flow', label: '흐름' },
+  { id: 'demo', label: '시연 상태' },
+  { id: 'reuse', label: '다시 쓸 수 있는 것' },
+];
 ---
 
-<article>
+<article class="proj">
+  <nav class="bh-rail" aria-label="페이지 구간">
+    {
+      railSections.map((section) => (
+        <a class="bh-rail-link" href={`#${section.id}`} data-rail-link={section.id}>
+          <span class="bh-rail-dot" aria-hidden="true" />
+          <span class="bh-rail-label">{section.label}</span>
+        </a>
+      ))
+    }
+  </nav>
+  <div class="bh-rail-bar" aria-hidden="true">
+    <span class="bh-rail-bar-fill" data-rail-bar />
+  </div>
+
   <header class="project-head">
-    <div class="wrap">
-      <p class="kicker">{project.kicker}</p>
-      <h1 transition:name={`bh-title-${project.slug}`}>{project.name}</h1>
-      <p class="summary">{project.summary}</p>
-      <p class="demo-summary-top">
-        <a href="#demo">{project.demoChecked} 확인 · {demoSummary} · 시연 상태로 이동</a>
-      </p>
-      <div class="actions">
-        {
-          project.links.map((link, i) => (
-            <a class:list={['btn', i === 0 ? 'primary' : 'ghost']} href={link.href}>
-              {link.label}
-            </a>
-          ))
-        }
-        <a class="btn ghost" href={url('/#projects')}>다른 프로젝트 보기</a>
+    <div class="wrap bh-head-grid">
+      <div class="bh-head-text">
+        <p class="kicker">{project.kicker}</p>
+        <h1 transition:name={`bh-title-${project.slug}`}>{project.name}</h1>
+        <p class="summary">{project.summary}</p>
+        <p class="demo-summary-top">
+          <a href="#demo">{project.demoChecked} 확인 · {demoSummary} · 시연 상태로 이동</a>
+        </p>
+        <div class="actions">
+          {
+            project.links.map((link, i) => (
+              <a class:list={['btn', i === 0 ? 'primary' : 'ghost']} href={link.href}>
+                {link.label}
+              </a>
+            ))
+          }
+          <a class="btn ghost" href={url('/#projects')}>다른 프로젝트 보기</a>
+        </div>
       </div>
+      <aside class="bh-header-visual">
+        <slot name="header-visual" />
+      </aside>
     </div>
   </header>
 
-  <section class="section">
+  <section class="section" id="problem">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>문제</h2>
         <span class="section-tag">1 / 5</span>
       </div>
-      <p class="problem-text">{project.problem}</p>
+      <p class="problem-text" data-reveal style="--reveal-delay: 90ms">{project.problem}</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="system">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>시스템</h2>
         <span class="section-tag">2 / 5</span>
       </div>
-      <div class="diagram">
+      <div class="diagram" data-reveal style="--reveal-delay: 90ms">
         <slot name="diagram" />
       </div>
-      <p class="caption">{project.systemCaption}</p>
+      <p class="caption" data-reveal style="--reveal-delay: 180ms">{project.systemCaption}</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="flow">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>흐름</h2>
         <span class="section-tag">3 / 5</span>
       </div>
-      <ol class="flow" style="list-style:none;padding:0;margin:0">
-        {
+      <div class="flow-wrap">
+        <span class="bh-flow-track" data-flow-track aria-hidden="true" />
+        <span class="bh-flow-fill" data-flow-fill aria-hidden="true" />
+        <ol class="flow">
+          {
           project.flow.map((step, i) => (
-            <li class="step">
+            <li class="step" data-reveal style={`--reveal-delay: ${(i * 90) % 360}ms`}>
               <span class="step-num" aria-hidden="true">
                 {i + 1}
               </span>
-              <div class="step-body">
+              <div class="step-text">
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
-                <div class="artifact">
-                  {step.artifact.image && (
-                    <img
-                      src={url(step.artifact.image)}
-                      alt={step.artifact.imageAlt ?? ''}
-                      loading="lazy"
-                    />
-                  )}
-                  {step.artifact.code && <pre>{step.artifact.code}</pre>}
-                  {step.artifact.groups && (
-                    <div class="artifact-groups">
-                      {step.artifact.groups.map((group) => (
-                        <div class="artifact-group">
-                          <h4>{group.heading}</h4>
-                          <ul>
-                            {group.items.map((item) => (
-                              <li>{item}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  <div class="artifact-meta">
-                    <span>{step.artifact.caption}</span>
-                    <span class="src">출처: {step.artifact.source}</span>
+              </div>
+              <div class="artifact">
+                {step.artifact.image && (
+                  <img
+                    src={url(step.artifact.image)}
+                    alt={step.artifact.imageAlt ?? ''}
+                    loading="lazy"
+                    decoding="async"
+                    width={step.artifact.imageWidth}
+                    height={step.artifact.imageHeight}
+                  />
+                )}
+                {step.artifact.code && (
+                  <div class="artifact-code">
+                    <span class="artifact-code-bar" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <pre>{step.artifact.code}</pre>
                   </div>
+                )}
+                {step.artifact.groups && (
+                  <div class="artifact-groups">
+                    {step.artifact.groups.map((group) => (
+                      <div class="artifact-group">
+                        <h4>{group.heading}</h4>
+                        <ul>
+                          {group.items.map((item) => (
+                            <li>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div class="artifact-meta">
+                  <span>{step.artifact.caption}</span>
+                  <span class="src">출처: {step.artifact.source}</span>
                 </div>
               </div>
             </li>
           ))
         }
-      </ol>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section class="section" id="demo">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>시연 상태</h2>
         <span class="section-tag">4 / 5 · {project.demoChecked} 확인</span>
       </div>
+      <div class="demo-tiles" data-reveal style="--reveal-delay: 90ms">
+        {
+          stateOrder.map((state) => (
+            <div class="demo-tile">
+              <span class:list={['demo-tile-num', state]} data-count-up={counts[state]}>
+                {counts[state]}
+              </span>
+              <span class="demo-tile-label">{stateLabel[state]}</span>
+            </div>
+          ))
+        }
+      </div>
       <ul class="demo-list">
         {
-          project.demo.map((item) => (
-            <li>
+          project.demo.map((item, i) => (
+            <li data-reveal style={`--reveal-delay: ${(i * 90) % 360}ms`}>
               <span class="demo-item">{item.item}</span>
               <span class:list={['badge', item.state]}>{stateLabel[item.state]}</span>
               <span class="demo-checked">{item.checked}</span>
@@ -132,22 +189,22 @@ const stateLabel: Record<DemoState, string> = {
           ))
         }
       </ul>
-      <p class="caption">
+      <p class="caption" data-reveal style="--reveal-delay: 90ms">
         오늘 직접 실행해서 본 항목만 "오늘 됨"으로 적었습니다. 확인하지 못한 항목은 이유를 함께 적었습니다.
       </p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="reuse">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>다시 쓸 수 있는 것</h2>
         <span class="section-tag">5 / 5</span>
       </div>
       <div class="reuse-grid">
         {
-          project.reusable.map((item) => (
-            <div class="reuse">
+          project.reusable.map((item, i) => (
+            <div class="reuse" data-reveal style={`--reveal-delay: ${(i * 90) % 360}ms`}>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
             </div>
