@@ -1,5 +1,8 @@
 ---
 // Hand-authored, build-time SVG. No client-side diagram library or CDN.
+// The conveyor below is the animated companion of this diagram: same stages,
+// same order, one import — the SVG itself stays readable.
+import SnsStudioConveyor from './sns-studio/SnsStudioConveyor.astro';
 ---
 
 <svg
@@ -22,13 +25,13 @@
     <text x="140" y="78" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">수집</text>
     <text x="140" y="102" text-anchor="middle" font-size="13.5" class="dg-sub">출처·재료 모으기</text>
 
-    <line x1="250" y1="83" x2="296" y2="83" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow)" />
+    <line x1="250" y1="83" x2="296" y2="83" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow)" />
 
     <rect x="300" y="40" width="220" height="86" rx="12" class="dg-box-soft" />
     <text x="410" y="78" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">정리·판단</text>
     <text x="410" y="102" text-anchor="middle" font-size="13.5" class="dg-sub">출처 표시 · 독립 검수</text>
 
-    <line x1="520" y1="83" x2="566" y2="83" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow)" />
+    <line x1="520" y1="83" x2="566" y2="83" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow)" />
 
     <rect x="570" y="40" width="220" height="86" rx="12" class="dg-box" />
     <text x="680" y="78" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">카드·영상</text>
@@ -36,7 +39,7 @@
   </g>
 
   <!-- 카드·영상 down to 대기열 -->
-  <line x1="680" y1="126" x2="680" y2="206" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow)" />
+  <line x1="680" y1="126" x2="680" y2="206" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow)" />
 
   <!-- Row 2 (right to left): 대기열 -> 승인 (사람) -> 게시 -->
   <g>
@@ -44,13 +47,14 @@
     <text x="680" y="248" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">대기열</text>
     <text x="680" y="272" text-anchor="middle" font-size="13.5" class="dg-sub">초안 대기 · 승인 카드 발송</text>
 
-    <line x1="566" y1="253" x2="524" y2="253" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow)" />
+    <line x1="566" y1="253" x2="524" y2="253" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow)" />
 
-    <rect x="300" y="210" width="220" height="86" rx="12" class="dg-box-soft" stroke-width="1.8" />
+    <rect x="300" y="210" width="220" height="86" rx="12" class="dg-box-soft sns-gate-box" stroke-width="1.8" />
+    <rect x="291" y="201" width="238" height="104" rx="19" class="sns-gate-ring sns-gate-pulse" />
     <text x="410" y="248" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">승인 (사람)</text>
     <text x="410" y="272" text-anchor="middle" font-size="13.5" class="dg-sub">버튼: 게시 · 다시 쓰기 · 스킵</text>
 
-    <line x1="296" y1="253" x2="254" y2="253" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow)" />
+    <line x1="296" y1="253" x2="254" y2="253" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow)" />
     <text x="275" y="243" text-anchor="middle" font-size="12" class="dg-note">통과분만</text>
 
     <rect x="30" y="210" width="220" height="86" rx="12" class="dg-box" />
@@ -59,7 +63,7 @@
   </g>
 
   <!-- 게시 down to 기록·측정 -->
-  <line x1="140" y1="296" x2="140" y2="318" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow)" />
+  <line x1="140" y1="296" x2="140" y2="318" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow)" />
 
   <!-- 기록·측정 -->
   <g>
@@ -117,7 +121,7 @@
   <text x="72" y="41" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">1</text>
   <text x="176" y="51" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">수집</text>
   <text x="176" y="69" text-anchor="middle" font-size="12" class="dg-sub">출처·재료 모으기</text>
-  <line x1="170" y1="78" x2="170" y2="94" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow-m)" />
+  <line x1="170" y1="78" x2="170" y2="94" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow-m)" />
 
   <!-- 2 정리·판단 -->
   <rect x="50" y="96" width="240" height="60" rx="12" class="dg-box-soft" />
@@ -125,7 +129,7 @@
   <text x="72" y="121" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">2</text>
   <text x="176" y="131" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">정리·판단</text>
   <text x="176" y="149" text-anchor="middle" font-size="12" class="dg-sub">출처 표시 · 독립 검수</text>
-  <line x1="170" y1="158" x2="170" y2="174" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow-m)" />
+  <line x1="170" y1="158" x2="170" y2="174" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow-m)" />
 
   <!-- 3 카드·영상 -->
   <rect x="50" y="176" width="240" height="60" rx="12" class="dg-box" />
@@ -133,7 +137,7 @@
   <text x="72" y="201" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">3</text>
   <text x="176" y="211" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">카드·영상</text>
   <text x="176" y="229" text-anchor="middle" font-size="12" class="dg-sub">채널 형태로 만들기</text>
-  <line x1="170" y1="238" x2="170" y2="254" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow-m)" />
+  <line x1="170" y1="238" x2="170" y2="254" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow-m)" />
 
   <!-- 4 대기열 -->
   <rect x="50" y="256" width="240" height="60" rx="12" class="dg-box" />
@@ -141,15 +145,16 @@
   <text x="72" y="281" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">4</text>
   <text x="176" y="291" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">대기열</text>
   <text x="176" y="309" text-anchor="middle" font-size="12" class="dg-sub">초안 대기 · 승인 카드 발송</text>
-  <line x1="170" y1="318" x2="170" y2="334" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow-m)" />
+  <line x1="170" y1="318" x2="170" y2="334" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow-m)" />
 
   <!-- 5 승인 (사람) -->
-  <rect x="50" y="336" width="240" height="60" rx="12" class="dg-box-soft" stroke-width="1.8" />
+  <rect x="50" y="336" width="240" height="60" rx="12" class="dg-box-soft sns-gate-box" stroke-width="1.8" />
+  <rect x="42" y="328" width="256" height="76" rx="17" class="sns-gate-ring sns-gate-pulse" />
   <circle cx="72" cy="356" r="10" class="dg-num" />
   <text x="72" y="361" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">5</text>
   <text x="176" y="371" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">승인 (사람)</text>
   <text x="176" y="389" text-anchor="middle" font-size="12" class="dg-sub">게시 · 다시 쓰기 · 스킵</text>
-  <line x1="170" y1="398" x2="170" y2="414" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow-m)" />
+  <line x1="170" y1="398" x2="170" y2="414" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow-m)" />
 
   <!-- 6 게시 -->
   <rect x="50" y="416" width="240" height="60" rx="12" class="dg-box" />
@@ -157,7 +162,7 @@
   <text x="72" y="441" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">6</text>
   <text x="176" y="451" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">게시</text>
   <text x="176" y="469" text-anchor="middle" font-size="12" class="dg-sub">승인된 것만 채널 발행</text>
-  <line x1="170" y1="478" x2="170" y2="494" class="dg-flow" stroke-width="1.6" marker-end="url(#sss-arrow-m)" />
+  <line x1="170" y1="478" x2="170" y2="494" class="dg-flow" stroke-width="1.6" pathLength="100" marker-end="url(#sss-arrow-m)" />
 
   <!-- 7 기록·측정 -->
   <rect x="50" y="496" width="240" height="60" rx="12" class="dg-box" />
@@ -174,3 +179,119 @@
   <text x="170" y="654" text-anchor="middle" font-size="12" class="dg-sub">승인 토큰이 있을 때만 게시한다</text>
   <text x="170" y="676" text-anchor="middle" font-size="12" class="dg-sub">영수증을 검사한다</text>
 </svg>
+
+<SnsStudioConveyor />
+
+<style>
+  /* Soft accent ring on the human gate (승인 (사람)): it is the one box a
+     person must press, so it stays highlighted on both SVG layouts. */
+  .sns-gate-box {
+    stroke-width: 2.2;
+  }
+
+  .sns-gate-ring {
+    fill: none;
+    stroke: var(--dg-accent);
+    stroke-opacity: 0.42;
+  }
+
+  .sns-gate-pulse {
+    animation: sns-gate-pulse 3.4s ease-in-out infinite;
+  }
+
+  @keyframes sns-gate-pulse {
+    0%,
+    100% {
+      stroke-opacity: 0.3;
+    }
+    50% {
+      stroke-opacity: 0.6;
+    }
+  }
+
+  /* Lines draw in on view (kit: svg-draw). Pre-hiding is CSS under .bh-js so
+     there is no flash and nothing hides without JavaScript; pathLength="100"
+     on every flow line makes one constant work for all lengths. The .diagram
+     wrapper belongs to ProjectPage, hence :global for that one link. */
+  :global(.bh-js .diagram) svg:not(.sns-drawn) .dg-flow {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+
+  svg.sns-drawn .dg-flow {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.65s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sns-gate-pulse {
+      animation: none;
+    }
+
+    :global(.bh-js .diagram) svg:not(.sns-drawn) .dg-flow {
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+    }
+
+    svg.sns-drawn .dg-flow {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Add .sns-drawn to each SVG when it enters the view; the stagger comes
+  // from per-line transition delays. Nothing hides when reduced motion is
+  // requested (the CSS above keeps the lines fully drawn) or when
+  // IntersectionObserver is missing.
+  function initDiagramDraw(): void {
+    const svgs = Array.from(
+      document.querySelectorAll<SVGSVGElement>('svg.dg-desktop, svg.dg-mobile'),
+    ).filter((svg) => svg.querySelector('.dg-flow'));
+    if (!svgs.length) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+      svgs.forEach((svg) => svg.classList.add('sns-drawn'));
+      return;
+    }
+
+    for (const svg of svgs) {
+      if (svg.dataset.snsDrawReady) continue;
+      svg.dataset.snsDrawReady = 'true';
+
+      const lines = Array.from(svg.querySelectorAll<SVGLineElement>('.dg-flow'));
+      lines.forEach((line, i) => {
+        line.style.transitionDelay = `${(i * 0.12).toFixed(2)}s`;
+      });
+
+      const draw = () => {
+        svg.classList.add('sns-drawn');
+        // Clear the delays afterwards so later repaints are instant.
+        window.setTimeout(
+          () => lines.forEach((line) => (line.style.transitionDelay = '0s')),
+          lines.length * 120 + 800,
+        );
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            draw();
+            io.disconnect();
+          }
+        },
+        { threshold: 0.3 },
+      );
+      io.observe(svg);
+    }
+  }
+
+  const bound = window as unknown as { __snsDrawBound?: boolean };
+  if (!bound.__snsDrawBound) {
+    bound.__snsDrawBound = true;
+    document.addEventListener('astro:page-load', initDiagramDraw);
+  }
+  initDiagramDraw();
+</script>

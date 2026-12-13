@@ -1,0 +1,617 @@
+---
+// SNS studio signature: pipeline conveyor (t780 step 5).
+// Sits inside the diagram slot, under the diagram SVG and above the section
+// caption. It illustrates the ORDER of the pipeline only — no counts and no
+// post titles. Labels are copied verbatim from SnsStudioDiagram (not renamed),
+// and the chips carry icon shapes, not text (kit: marquee loop + motion-path
+// travel, re-implemented with anchors measured from the DOM).
+const stages = [
+  '수집',
+  '정리·판단',
+  '카드·영상',
+  '대기열',
+  '승인 (사람)',
+  '게시',
+  '기록·측정',
+];
+const APPROVAL = 4; // index of 승인 (사람): chips stop here for the tick
+---
+
+<div class="sns-conveyor" data-sns-conveyor aria-hidden="true">
+  <span class="sns-cv-rail" data-sns-rail></span>
+  <ol class="sns-cv-stages" data-sns-stages>
+    {
+      stages.map((label, i) => (
+        <li class="sns-cv-stage" data-sns-stage={i}>
+          <span class="sns-cv-dot" data-sns-dot />
+          {i === APPROVAL && (
+            <span class="sns-cv-tick" data-sns-tick>
+              <svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true">
+                <path
+                  d="M4 10.5 L8.5 15 L16 6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          )}
+          <span class="sns-cv-label">{label}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="sns-cv-chips" data-sns-chips>
+    <span class="sns-cv-chip" data-sns-chip>
+      <svg viewBox="0 0 22 22" width="14" height="14" aria-hidden="true">
+        <rect
+          x="3.2"
+          y="4.2"
+          width="15.6"
+          height="13.6"
+          rx="2.4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+        <path
+          d="M6.6 8.4 h5.4 M6.6 11.6 h8.8"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+      </svg>
+    </span>
+    <span class="sns-cv-chip" data-sns-chip>
+      <svg viewBox="0 0 22 22" width="14" height="14" aria-hidden="true">
+        <circle
+          cx="11"
+          cy="11"
+          r="7.9"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+        <path d="M9.4 8.2 L14.6 11 L9.4 13.8 Z" fill="currentColor" />
+      </svg>
+    </span>
+    <span class="sns-cv-chip" data-sns-chip>
+      <svg viewBox="0 0 22 22" width="14" height="14" aria-hidden="true">
+        <rect
+          x="3.2"
+          y="4.2"
+          width="15.6"
+          height="13.6"
+          rx="2.4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+        <circle cx="8.4" cy="9.2" r="1.5" fill="currentColor" />
+        <path
+          d="M5.4 15.4 L9.8 11.4 L12.6 13.8 L15 11.6 L17 13.4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+  </div>
+</div>
+
+<style>
+  .sns-conveyor {
+    position: relative;
+    margin-top: 16px;
+    padding: 22px 10px 4px;
+    border-top: 1px dashed var(--dg-dash);
+  }
+
+  /* The rail connecting the first and last stage dot. JS aligns it exactly;
+     this inset is the no-JS fallback. */
+  .sns-cv-rail {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 27px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--dg-line);
+  }
+
+  .sns-cv-stages {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sns-cv-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .sns-cv-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--dg-accent);
+    background: var(--surface);
+    transition:
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .sns-cv-stage.is-lit .sns-cv-dot {
+    background: var(--dg-accent);
+    box-shadow: 0 0 0 4px var(--dg-surface-soft);
+  }
+
+  .sns-cv-label {
+    font-size: 12.5px;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: var(--dg-muted);
+    transition: color 0.25s ease;
+  }
+
+  .sns-cv-stage.is-lit .sns-cv-label {
+    color: var(--dg-accent);
+    font-weight: 700;
+  }
+
+  /* Approval tick: hidden while JS drives it, shown while a chip waits at
+     승인 (사람). Without JavaScript it stays visible (the human gate is part
+     of the message). */
+  .sns-cv-tick {
+    position: absolute;
+    top: -21px;
+    left: 50%;
+    margin-left: -10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--dg-accent);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    transition:
+      opacity 0.28s ease,
+      scale 0.28s ease;
+  }
+
+  .bh-js .sns-cv-tick:not(.is-on) {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  .sns-cv-chips {
+    position: absolute;
+    inset: 22px 10px 4px;
+    pointer-events: none;
+  }
+
+  .sns-cv-chip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1.5px solid var(--dg-accent);
+    color: var(--dg-accent);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 18px -10px rgba(22, 19, 31, 0.35);
+    will-change: transform;
+  }
+
+  /* No-JS fallback positions along the rail (chips sit on stages 1 / 4 / 6).
+     JS replaces them with measured transforms. */
+  .sns-cv-chip:nth-child(1) {
+    left: 6%;
+  }
+  .sns-cv-chip:nth-child(2) {
+    left: 44%;
+  }
+  .sns-cv-chip:nth-child(3) {
+    left: 79%;
+  }
+  .sns-cv-chip {
+    top: -8px;
+  }
+
+  /* Phone: the track turns vertical inside its own box — no page overflow. */
+  @media (max-width: 640px) {
+    .sns-conveyor {
+      padding: 18px 12px 8px;
+    }
+
+    .sns-cv-rail {
+      left: 16px;
+      right: auto;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      height: auto;
+    }
+
+    .sns-cv-stages {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 13px;
+      padding-left: 12px;
+    }
+
+    .sns-cv-stage {
+      flex-direction: row;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .sns-cv-tick {
+      top: 50%;
+      left: -25px;
+      margin-left: 0;
+      margin-top: -10px;
+    }
+
+    .sns-cv-chips {
+      inset: 18px 12px 8px;
+    }
+
+    .sns-cv-chip:nth-child(1) {
+      left: auto;
+      top: 4%;
+    }
+    .sns-cv-chip:nth-child(2) {
+      left: auto;
+      top: 44%;
+    }
+    .sns-cv-chip:nth-child(3) {
+      left: auto;
+      top: 78%;
+    }
+    .sns-cv-chip {
+      left: -8px;
+    }
+  }
+
+  /* Reduced motion: static final state, no transitions at all. JS parks the
+     chips and turns the tick on, then adds this class. */
+  .sns-conveyor.is-static .sns-cv-tick,
+  .sns-conveyor.is-static .sns-cv-tick:not(.is-on) {
+    opacity: 1;
+    scale: 1;
+    transition: none;
+  }
+
+  .sns-conveyor.is-static .sns-cv-dot,
+  .sns-conveyor.is-static .sns-cv-label {
+    transition: none;
+  }
+</style>
+
+<script>
+  // One rAF loop drives every chip. The loop runs only while the conveyor is
+  // on screen and the tab is visible, and it is never started under
+  // prefers-reduced-motion (a static final state is laid out instead).
+  const SPEED = 95; // px per second along the rail
+  const WAIT = 1.5; // seconds a chip holds at 승인 (사람)
+  const CHIP = 26; // chip size in px
+  const APPROVAL = 4; // index of 승인 (사람) in the stage list
+
+  type Anchor = { x: number; y: number };
+
+  type CvState = {
+    root: HTMLElement | null;
+    chips: HTMLElement[];
+    dots: HTMLElement[];
+    stages: HTMLElement[];
+    tick: HTMLElement | null;
+    rail: HTMLElement | null;
+    anchors: Anchor[];
+    total: number;
+    approvalDist: number;
+    cycle: number;
+    acc: number;
+    raf: number;
+    last: number;
+    inView: boolean;
+    tickOn: boolean;
+    io: IntersectionObserver | null;
+    ro: ResizeObserver | null;
+  };
+
+  const store = window as unknown as { __snsCv?: CvState };
+
+  function state(): CvState {
+    if (!store.__snsCv) {
+      store.__snsCv = {
+        root: null,
+        chips: [],
+        dots: [],
+        stages: [],
+        tick: null,
+        rail: null,
+        anchors: [],
+        total: 0,
+        approvalDist: 0,
+        cycle: 0,
+        acc: 0,
+        raf: 0,
+        last: 0,
+        inView: false,
+        tickOn: false,
+        io: null,
+        ro: null,
+      };
+    }
+    return store.__snsCv;
+  }
+
+  function measure(s: CvState): void {
+    const { root } = s;
+    if (!root) return;
+    const layer = root.querySelector<HTMLElement>('[data-sns-chips]');
+    if (!layer) return;
+    const layerRect = layer.getBoundingClientRect();
+    s.anchors = s.dots.map((dot) => {
+      const r = dot.getBoundingClientRect();
+      return {
+        x: r.left - layerRect.left + r.width / 2,
+        y: r.top - layerRect.top + r.height / 2,
+      };
+    });
+    if (s.anchors.length < 2) return;
+
+    let total = 0;
+    const segs: number[] = [];
+    for (let i = 1; i < s.anchors.length; i += 1) {
+      const dx = s.anchors[i].x - s.anchors[i - 1].x;
+      const dy = s.anchors[i].y - s.anchors[i - 1].y;
+      const len = Math.hypot(dx, dy);
+      segs.push(len);
+      total += len;
+    }
+    s.total = total;
+    s.approvalDist = segs
+      .slice(0, 4)
+      .reduce((sum, len) => sum + len, 0);
+    s.cycle = total / SPEED + WAIT;
+
+    // Align the rail exactly through the first and last dot centers.
+    if (s.rail) {
+      const a = s.anchors[0];
+      const b = s.anchors[s.anchors.length - 1];
+      const vertical = Math.abs(b.y - a.y) > Math.abs(b.x - a.x);
+      if (vertical) {
+        s.rail.style.left = `${(a.x - 1).toFixed(1)}px`;
+        s.rail.style.right = 'auto';
+        s.rail.style.top = `${a.y.toFixed(1)}px`;
+        s.rail.style.height = `${(b.y - a.y).toFixed(1)}px`;
+        s.rail.style.width = '2px';
+      } else {
+        s.rail.style.top = `${(a.y - 1).toFixed(1)}px`;
+        s.rail.style.left = `${a.x.toFixed(1)}px`;
+        s.rail.style.width = `${(b.x - a.x).toFixed(1)}px`;
+        s.rail.style.height = '2px';
+        s.rail.style.right = 'auto';
+        s.rail.style.bottom = 'auto';
+      }
+    }
+  }
+
+  // Distance -> point on the anchor polyline.
+  function posAt(s: CvState, dist: number): Anchor {
+    const a = s.anchors;
+    let rest = dist;
+    for (let i = 1; i < a.length; i += 1) {
+      const dx = a[i].x - a[i - 1].x;
+      const dy = a[i].y - a[i - 1].y;
+      const len = Math.hypot(dx, dy);
+      if (rest <= len || i === a.length - 1) {
+        const t = len === 0 ? 0 : Math.min(1, rest / len);
+        return {
+          x: a[i - 1].x + dx * t,
+          y: a[i - 1].y + dy * t,
+        };
+      }
+      rest -= len;
+    }
+    return a[a.length - 1];
+  }
+
+  // Schedule of one chip over one cycle: travel, hold at the human gate,
+  // travel to the end. Chips share this schedule with a fixed offset, so
+  // they can never collide.
+  function chipDist(s: CvState, t: number): number {
+    const tGate = s.approvalDist / SPEED;
+    if (t < tGate) return t * SPEED;
+    if (t < tGate + WAIT) return s.approvalDist;
+    return Math.min(s.total, s.approvalDist + (t - tGate - WAIT) * SPEED);
+  }
+
+  function placeChip(chip: HTMLElement, p: Anchor): void {
+    chip.style.transform = `translate3d(${(p.x - CHIP / 2).toFixed(1)}px, ${(
+      p.y -
+      CHIP / 2
+    ).toFixed(1)}px, 0)`;
+  }
+
+  function update(s: CvState): void {
+    const lit = new Set<number>();
+    let gateWaiting = false;
+
+    s.chips.forEach((chip, i) => {
+      const t = (s.acc + (s.cycle * i) / s.chips.length) % s.cycle;
+      const dist = chipDist(s, t);
+      const p = posAt(s, dist);
+      placeChip(chip, p);
+
+      // Fade in at the first stage, out at the very end.
+      const fadeIn = Math.min(1, t / 0.5);
+      const fadeOut = Math.min(1, (s.cycle - t) / 0.6);
+      chip.style.opacity = `${Math.min(fadeIn, fadeOut).toFixed(2)}`;
+
+      // Nearest anchor lights up while the chip is close to it.
+      let nearest = 0;
+      let best = Infinity;
+      s.anchors.forEach((a, j) => {
+        const d = Math.hypot(a.x - p.x, a.y - p.y);
+        if (d < best) {
+          best = d;
+          nearest = j;
+        }
+      });
+      if (best < 42) lit.add(nearest);
+
+      const tGate = s.approvalDist / SPEED;
+      if (t >= tGate && t < tGate + WAIT) gateWaiting = true;
+    });
+
+    s.stages.forEach((stage, j) => {
+      stage.classList.toggle('is-lit', lit.has(j) || (j === APPROVAL && gateWaiting));
+    });
+
+    if (s.tick && gateWaiting !== s.tickOn) {
+      s.tickOn = gateWaiting;
+      s.tick.classList.toggle('is-on', gateWaiting);
+    }
+  }
+
+  function frame(s: CvState, now: number): void {
+    s.raf = 0;
+    if (document.hidden || !s.inView || !s.root) return;
+    const dt = Math.min(0.05, (now - s.last) / 1000);
+    s.last = now;
+    s.acc += dt;
+    update(s);
+    s.raf = requestAnimationFrame((next) => frame(s, next));
+  }
+
+  function start(s: CvState): void {
+    if (s.raf || !s.inView || document.hidden) return;
+    s.last = performance.now();
+    s.raf = requestAnimationFrame((now) => frame(s, now));
+  }
+
+  function pause(s: CvState): void {
+    if (s.raf) {
+      cancelAnimationFrame(s.raf);
+      s.raf = 0;
+    }
+  }
+
+  function initConveyor(): void {
+    const s = state();
+    const root = document.querySelector<HTMLElement>('[data-sns-conveyor]');
+    if (!root) {
+      cleanup(s);
+      return;
+    }
+    if (root === s.root && s.root.dataset.snsCvReady) return;
+    cleanup(s);
+
+    s.root = root;
+    root.dataset.snsCvReady = 'true';
+    s.chips = Array.from(root.querySelectorAll<HTMLElement>('[data-sns-chip]'));
+    s.dots = Array.from(root.querySelectorAll<HTMLElement>('[data-sns-dot]'));
+    s.stages = Array.from(root.querySelectorAll<HTMLElement>('[data-sns-stage]'));
+    s.tick = root.querySelector<HTMLElement>('[data-sns-tick]');
+    s.rail = root.querySelector<HTMLElement>('[data-sns-rail]');
+    // From here on JS positions chips by transform: clear the CSS fallback
+    // offsets so transforms anchor at the chip-layer origin.
+    s.chips.forEach((chip) => {
+      chip.style.left = '0px';
+      chip.style.top = '0px';
+    });
+    s.acc = 0;
+    s.inView = false;
+    s.tickOn = false;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Static final state: chips parked, tick shown, no loop, no transitions.
+      root.classList.add('is-static');
+      measure(s);
+      const stops = [0, 2, 4];
+      s.chips.forEach((chip, i) => {
+        const anchor = s.anchors[stops[i] ?? 0];
+        if (anchor) placeChip(chip, anchor);
+        chip.style.opacity = '1';
+      });
+      if (s.tick) {
+        s.tickOn = true;
+        s.tick.classList.add('is-on');
+      }
+      // Light the human gate in the static state.
+      s.stages.forEach((stage, j) =>
+        stage.classList.toggle('is-lit', j === 4),
+      );
+      return;
+    }
+    root.classList.remove('is-static');
+
+    measure(s);
+
+    if ('ResizeObserver' in window) {
+      s.ro = new ResizeObserver(() => measure(s));
+      s.ro.observe(root);
+    }
+
+    s.io = new IntersectionObserver(
+      (entries) => {
+        s.inView = entries.some((entry) => entry.isIntersecting);
+        if (s.inView) start(s);
+        else pause(s);
+      },
+      { threshold: 0.15 },
+    );
+    s.io.observe(root);
+  }
+
+  function cleanup(s: CvState): void {
+    pause(s);
+    if (s.io) {
+      s.io.disconnect();
+      s.io = null;
+    }
+    if (s.ro) {
+      s.ro.disconnect();
+      s.ro = null;
+    }
+    s.root = null;
+    s.chips = [];
+    s.dots = [];
+    s.stages = [];
+    s.tick = null;
+    s.rail = null;
+    s.inView = false;
+    s.acc = 0;
+    s.tickOn = false;
+  }
+
+  const bound = window as unknown as { __snsCvBound?: boolean };
+  if (!bound.__snsCvBound) {
+    bound.__snsCvBound = true;
+    document.addEventListener('astro:page-load', initConveyor);
+    document.addEventListener('astro:before-swap', () => cleanup(state()));
+    document.addEventListener('visibilitychange', () => {
+      const s = state();
+      if (document.hidden) pause(s);
+      else start(s);
+    });
+  }
+  initConveyor();
+</script>
