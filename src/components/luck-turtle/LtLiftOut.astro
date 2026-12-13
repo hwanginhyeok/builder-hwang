@@ -1,0 +1,480 @@
+---
+// Flow connector for the luck-turtle page (t780 step 5), inserted by script
+// between flow steps 1 (좌판 사진 한 장) and 2 (검출과 누끼). Both real
+// artifacts stay untouched; this block re-renders the same real stall photo
+// with a drawn ring around the turtle that chip.png was cut from (the
+// taegeuk-marked turtle, center at 180,170 in the 576x476 photo), then the
+// cutout lifts out of that spot (clip-path circle) and flies into a ghost
+// product frame that hands off to the next step's real artifact.
+// Scroll-linked via one rAF-throttled update (kit: `clip-path-reveal`,
+// `scroll-timeline` idea); gated by IntersectionObserver so nothing runs
+// off-screen. Phone: the ring draws once and the cutout simply fades up.
+// The whole block is decorative (aria-hidden) and only ever shown with
+// JavaScript on (the host stays `hidden` otherwise).
+import { url } from '../../lib/url';
+---
+
+<div class="lt-lo-host" data-lt-lo hidden>
+  <li class="lt-lo" aria-hidden="true">
+    <div class="lt-lo-stage" data-lt-lo-stage>
+      <figure class="lt-lo-photo">
+        <img
+          src={url('/media/luck-turtle/stall-photo.png')}
+          width="576"
+          height="476"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <svg class="lt-lo-ring" viewBox="0 0 576 476" aria-hidden="true" focusable="false">
+          <circle class="lt-lo-ring-pulse" cx="180" cy="170" r="34" />
+          <circle class="lt-lo-ring-line" cx="180" cy="170" r="34" />
+        </svg>
+      </figure>
+      <span class="lt-lo-lane" aria-hidden="true"></span>
+      <span class="lt-lo-frame" data-lt-lo-frame aria-hidden="true"></span>
+      <img
+        class="lt-lo-chip"
+        data-lt-lo-chip
+        src={url('/media/luck-turtle/chip.png')}
+        width="320"
+        height="320"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </li>
+</div>
+
+<style>
+  .lt-lo {
+    position: relative;
+    list-style: none;
+  }
+
+  .lt-lo-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 0 30px;
+  }
+
+  .lt-lo-photo {
+    position: relative;
+    margin: 0;
+    width: min(44%, 300px);
+    flex: none;
+  }
+
+  .lt-lo-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: var(--img-bg);
+  }
+
+  .lt-lo-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .lt-lo-ring-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3.4;
+    stroke-linecap: round;
+  }
+
+  .lt-lo-ring-pulse {
+    fill: color-mix(in srgb, var(--accent) 16%, transparent);
+    stroke: none;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .lt-lo-live .lt-lo-ring-pulse {
+    animation: lt-lo-pulse 1.7s ease-out infinite;
+  }
+
+  @keyframes lt-lo-pulse {
+    0% {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    75%,
+    100% {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+
+  /* Dotted flight lane that draws while the cutout travels. */
+  .lt-lo-lane {
+    flex: 1 1 auto;
+    height: 2px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent) 45%, transparent) 0 6px,
+      transparent 6px 14px
+    );
+    transform: scaleX(var(--lt-lo-lane, 0));
+    transform-origin: left center;
+    opacity: calc(var(--lt-lo-lane, 0) * 1.5);
+  }
+
+  /* Ghost of the next step's artifact frame; the cutout settles here and the
+     real artifact card follows right below. */
+  .lt-lo-frame {
+    position: relative;
+    flex: none;
+    width: clamp(120px, 14vw, 164px);
+    aspect-ratio: 1;
+    border-radius: 16px;
+    border: 1.5px dashed color-mix(in srgb, var(--accent) 52%, transparent);
+    background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  }
+
+  .lt-lo-chip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    width: clamp(104px, 12.5vw, 140px);
+    height: auto;
+    pointer-events: none;
+    will-change: transform, clip-path;
+    filter: drop-shadow(0 9px 9px color-mix(in srgb, var(--ink) 20%, transparent));
+    transform: translate3d(var(--lt-lo-x, 0px), var(--lt-lo-y, 0px), 0)
+      scale(var(--lt-lo-s, 1));
+    clip-path: circle(calc(var(--lt-lo-clip, 0) * 1%) at 50% 50%);
+  }
+
+  @media (max-width: 720px) {
+    .lt-lo-stage {
+      flex-direction: column;
+      gap: 18px;
+      padding: 16px 0 22px;
+    }
+    .lt-lo-photo {
+      width: min(82%, 250px);
+    }
+    .lt-lo-lane {
+      display: none;
+    }
+    .lt-lo-frame {
+      width: 124px;
+    }
+    /* Phone: the ring draws once and the cutout fades up into the frame. */
+    .lt-lo-ring-line {
+      transition: stroke-dashoffset 0.7s ease 0.1s;
+    }
+    .lt-lo-chip {
+      transition: opacity 0.55s ease, translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .lt-lo:not(.lt-lo-in) .lt-lo-chip {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lt-lo-live .lt-lo-ring-pulse {
+      animation: none;
+    }
+    .lt-lo-ring-line {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Turtle ring position in the native 576x476 stall photo (the taegeuk
+  // turtle the shipped chip.png was cut from), plus its width fraction.
+  const RING_CX = 180;
+  const RING_CY = 170;
+  const RING_R = 34;
+  const TURTLE_W_FRAC = 46 / 576;
+  const CLIP_MAX = 36; // clip-path circle % that uncovers the whole cutout
+  const PHONE_QUERY = '(max-width: 720px)';
+
+  type LiftMode = 'desktop' | 'phone';
+
+  type LiftState = {
+    bound: boolean;
+    li: HTMLLIElement | null;
+    stage: HTMLElement | null;
+    chip: HTMLElement | null;
+    ringLine: SVGCircleElement | null;
+    ringLen: number;
+    chipW: number;
+    io: IntersectionObserver | null;
+    active: boolean;
+    done: boolean;
+    mode: LiftMode;
+    ticking: boolean;
+  };
+
+  const store = window as unknown as { __ltLiftFx?: LiftState };
+  const state: LiftState =
+    store.__ltLiftFx ??
+    (store.__ltLiftFx = {
+      bound: false,
+      li: null,
+      stage: null,
+      chip: null,
+      ringLine: null,
+      ringLen: 2 * Math.PI * RING_R,
+      chipW: 0,
+      io: null,
+      active: false,
+      done: false,
+      mode: 'desktop',
+      ticking: false,
+    });
+
+  function clamp01(v: number): number {
+    return Math.min(1, Math.max(0, v));
+  }
+
+  function easeOutCubic(t: number): number {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function easeInOutCubic(t: number): number {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function smoothstep(t: number): number {
+    const x = clamp01(t);
+    return x * x * (3 - 2 * x);
+  }
+
+  function reduced(): boolean {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  // Insert the connector <li> into the flow list between steps 1 and 2.
+  function insert(): boolean {
+    if (state.li && state.li.isConnected) return true;
+    const host = document.querySelector<HTMLElement>('[data-lt-lo]');
+    const flow = document.querySelector<HTMLElement>('.proj .flow');
+    if (!host || !flow) return false;
+    const li = host.querySelector<HTMLLIElement>('li');
+    if (!li) return false;
+    const steps = flow.querySelectorAll(':scope > .step');
+    if (steps.length < 2) return false;
+    steps[1].insertAdjacentElement('beforebegin', li);
+    state.li = li;
+    state.stage = li.querySelector<HTMLElement>('[data-lt-lo-stage]');
+    state.chip = li.querySelector<HTMLElement>('[data-lt-lo-chip]');
+    state.ringLine = li.querySelector<SVGCircleElement>('.lt-lo-ring-line');
+    host.remove();
+    if (!state.stage || !state.chip || !state.ringLine) return false;
+    // Layout width is measured untransformed (no vars set yet).
+    state.chipW = state.chip.getBoundingClientRect().width;
+    const len = state.ringLine.getTotalLength?.();
+    if (typeof len === 'number' && len > 0) state.ringLen = len;
+    state.ringLine.style.strokeDasharray = `${state.ringLen}`;
+    return true;
+  }
+
+  // Scroll progress 0..1 across the connector block while it travels from
+  // the lower viewport toward the upper third.
+  function progress(): number {
+    if (!state.stage) return 0;
+    const rect = state.stage.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    return clamp01((vh * 0.86 - rect.top) / (vh * 0.56));
+  }
+
+  // Geometry of the flight, relative to the stage box.
+  function geometry(): {
+    sx: number;
+    sy: number;
+    dx: number;
+    dy: number;
+    startScale: number;
+    endScale: number;
+  } | null {
+    if (!state.stage || !state.chip) return null;
+    const stageRect = state.stage.getBoundingClientRect();
+    const photo = state.stage.querySelector<HTMLElement>('.lt-lo-photo');
+    const frame = state.stage.querySelector<HTMLElement>('[data-lt-lo-frame]');
+    if (!photo || !frame) return null;
+    const photoRect = photo.getBoundingClientRect();
+    const frameRect = frame.getBoundingClientRect();
+    const sx = photoRect.left - stageRect.left + RING_CX * (photoRect.width / 576);
+    const sy = photoRect.top - stageRect.top + RING_CY * (photoRect.height / 476);
+    const dx =
+      frameRect.left + frameRect.width / 2 - (stageRect.left + sx);
+    const dy =
+      frameRect.top + frameRect.height / 2 - (stageRect.top + sy);
+    const chipW = state.chipW || 1;
+    const startScale = (TURTLE_W_FRAC * photoRect.width) / chipW;
+    const endScale = (frameRect.width * 0.8) / chipW;
+    return { sx, sy, dx, dy, startScale, endScale };
+  }
+
+  // Final, settled state (end of the sequence / reduced motion / phone).
+  function applyFinal(): void {
+    const geo = geometry();
+    const chip = state.chip;
+    const stage = state.stage;
+    if (!geo || !chip || !stage) return;
+    chip.style.left = `${(geo.sx - state.chipW / 2).toFixed(1)}px`;
+    chip.style.top = `${(geo.sy - (state.chipW || 1) / 2).toFixed(1)}px`;
+    chip.style.setProperty('--lt-lo-x', `${geo.dx.toFixed(1)}px`);
+    chip.style.setProperty('--lt-lo-y', `${geo.dy.toFixed(1)}px`);
+    chip.style.setProperty('--lt-lo-s', geo.endScale.toFixed(3));
+    chip.style.setProperty('--lt-lo-clip', `${CLIP_MAX}`);
+    stage.style.setProperty('--lt-lo-lane', '1');
+    stage.classList.remove('lt-lo-live');
+    if (state.ringLine) state.ringLine.style.strokeDashoffset = '0';
+  }
+
+  // Scroll-linked frame: ring draws, cutout emerges (clip-path circle), then
+  // flies along a slight arc into the ghost frame.
+  function update(): void {
+    state.ticking = false;
+    if (!state.li || !state.li.isConnected || document.hidden) return;
+    if (state.mode === 'phone' || reduced()) {
+      applyFinal();
+      return;
+    }
+    const geo = geometry();
+    const chip = state.chip;
+    const stage = state.stage;
+    if (!geo || !chip || !stage) return;
+
+    chip.style.left = `${(geo.sx - state.chipW / 2).toFixed(1)}px`;
+    chip.style.top = `${(geo.sy - (state.chipW || 1) / 2).toFixed(1)}px`;
+
+    const p = progress();
+    const ringT = easeOutCubic(clamp01(p / 0.24));
+    const emergeT = smoothstep((p - 0.1) / 0.2);
+    const flyT = easeInOutCubic(clamp01((p - 0.3) / 0.58));
+
+    if (state.ringLine) {
+      state.ringLine.style.strokeDashoffset = `${(state.ringLen * (1 - ringT)).toFixed(1)}`;
+    }
+
+    const midScale = geo.startScale * 1.55;
+    const scale =
+      (geo.startScale + (midScale - geo.startScale) * emergeT) *
+      (1 + (geo.endScale / (midScale || 1) - 1) * flyT);
+    const x = geo.dx * flyT;
+    const y =
+      geo.dy * flyT -
+      26 * emergeT * (1 - flyT) -
+      18 * Math.sin(Math.PI * flyT);
+    const clip = CLIP_MAX * emergeT;
+
+    chip.style.setProperty('--lt-lo-x', `${x.toFixed(1)}px`);
+    chip.style.setProperty('--lt-lo-y', `${y.toFixed(1)}px`);
+    chip.style.setProperty('--lt-lo-s', scale.toFixed(3));
+    chip.style.setProperty('--lt-lo-clip', `${clip.toFixed(1)}`);
+    stage.style.setProperty('--lt-lo-lane', flyT.toFixed(3));
+    stage.classList.toggle('lt-lo-live', p > 0.02 && p < 0.6);
+  }
+
+  function requestUpdate(): void {
+    if (state.ticking || !state.active) return;
+    state.ticking = true;
+    requestAnimationFrame(update);
+  }
+
+  function detectMode(): LiftMode {
+    return window.matchMedia(PHONE_QUERY).matches ? 'phone' : 'desktop';
+  }
+
+  function initLiftOut(): void {
+    if (!insert()) return;
+    const li = state.li;
+    const stage = state.stage;
+    if (!li || !stage) return;
+    state.mode = detectMode();
+    state.done = false;
+    state.active = true;
+
+    if (!state.bound) {
+      state.bound = true;
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener(
+        'resize',
+        () => {
+          const next = detectMode();
+          if (next !== state.mode) {
+            state.mode = next;
+            applyFinal();
+            update();
+          }
+          requestUpdate();
+        },
+        { passive: true },
+      );
+    }
+
+    if (state.io) state.io.disconnect();
+    state.io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (state.mode === 'phone' || reduced()) {
+            // One-shot: draw the ring and fade the cutout up.
+            if (entry.isIntersecting && !state.done) {
+              state.done = true;
+              li.classList.add('lt-lo-in');
+              applyFinal();
+              if (state.io) state.io.disconnect();
+            }
+          } else {
+            state.active = entry.isIntersecting;
+            if (state.active) requestUpdate();
+          }
+        }
+      },
+      { threshold: 0.18 },
+    );
+    state.io.observe(stage);
+
+    if (reduced()) {
+      // Reduced motion: settled final state immediately, nothing animated.
+      state.done = true;
+      li.classList.add('lt-lo-in');
+      applyFinal();
+    } else if (state.mode === 'phone') {
+      // Phone: pre-position the cutout settled in the frame, hide the ring
+      // and the cutout; the IO callback then draws the ring and plays the
+      // one-shot fade-up on first view.
+      applyFinal();
+      if (state.ringLine) {
+        state.ringLine.style.strokeDashoffset = `${state.ringLen}`;
+      }
+    } else {
+      update();
+    }
+  }
+
+  initLiftOut();
+  document.addEventListener('astro:page-load', initLiftOut);
+  document.addEventListener('astro:before-swap', () => {
+    if (state.io) {
+      state.io.disconnect();
+      state.io = null;
+    }
+    state.li = null;
+    state.stage = null;
+    state.chip = null;
+    state.ringLine = null;
+    state.active = false;
+    state.ticking = false;
+  });
+</script>

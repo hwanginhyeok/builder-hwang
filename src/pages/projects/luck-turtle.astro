@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectPage from '../../components/ProjectPage.astro';
 import LuckTurtleDiagram from '../../components/LuckTurtleDiagram.astro';
+import LtHeaderVisual from '../../components/luck-turtle/LtHeaderVisual.astro';
+import LtLiftOut from '../../components/luck-turtle/LtLiftOut.astro';
 import { luckTurtle } from '../../data/projects/luck-turtle';
 ---
 
@@ -12,5 +14,7 @@ import { luckTurtle } from '../../data/projects/luck-turtle';
 >
   <ProjectPage project={luckTurtle}>
     <LuckTurtleDiagram slot="diagram" />
+    <LtHeaderVisual slot="header-visual" />
   </ProjectPage>
+  <LtLiftOut />
 </BaseLayout>

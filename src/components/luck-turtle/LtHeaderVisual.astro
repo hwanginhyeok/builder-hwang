@@ -1,0 +1,277 @@
+---
+// Signature header visual for the luck-turtle page (t780 step 5).
+// The real turtle cutout (chip.png) floats in the warm panel: a slow 6 s bob,
+// a soft ground shadow that shrinks as the turtle rises, pointer parallax and
+// a small tilt (max 8 deg) on pointer devices, and a warm radial light behind.
+// Kit snippets: `parallax`, `tilt-card`.
+import { url } from '../../lib/url';
+---
+
+<div class="lt-hv" data-lt-hv>
+  <div class="lt-hv-scene">
+    <span class="lt-hv-light" aria-hidden="true"></span>
+    <div class="lt-hv-tilt">
+      <div class="lt-hv-float">
+        <span class="lt-hv-shadow" aria-hidden="true"></span>
+        <div class="lt-hv-bob">
+          <img
+            class="lt-hv-chip"
+            src={url('/media/luck-turtle/chip.png')}
+            width="320"
+            height="320"
+            alt="배경을 지운 도자기 거북이 개체 칩"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lt-hv {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lt-hv-scene {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding-bottom: 14px;
+    perspective: 950px;
+    overflow: hidden;
+  }
+
+  /* Warm radial light behind the turtle (theme tokens only). */
+  .lt-hv-light {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: min(76%, 360px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--accent) 22%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--surface) 85%, transparent),
+        transparent 58%
+      );
+    transform: translate(-50%, -50%)
+      translate3d(
+        calc(var(--lt-hv-px, 0px) * -0.45),
+        calc(var(--lt-hv-py, 0px) * -0.45),
+        0
+      );
+    transition: transform 0.25s ease-out;
+    animation: lt-hv-breathe 9s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .lt-hv-tilt {
+    transform: rotateX(var(--lt-hv-rx, 0deg)) rotateY(var(--lt-hv-ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out;
+    will-change: transform;
+  }
+
+  /* Pointer parallax layer; the bob runs on a child so both compose. */
+  .lt-hv-float {
+    position: relative;
+    transform: translate3d(var(--lt-hv-px, 0px), var(--lt-hv-py, 0px), 0);
+    transition: transform 0.18s ease-out;
+    will-change: transform;
+  }
+
+  .lt-hv-bob {
+    animation: lt-hv-bob 6s ease-in-out infinite alternate;
+  }
+
+  .lt-hv-chip {
+    display: block;
+    width: clamp(150px, 16vw, 208px);
+    height: auto;
+  }
+
+  /* Ground shadow sits under the visible turtle bottom (82% of the image)
+     and does not bob; it shrinks and fades while the turtle is up. Same 6 s
+     alternate timing as the bob keeps the two locked in phase. */
+  .lt-hv-shadow {
+    position: absolute;
+    left: 50%;
+    top: 86%;
+    width: 58%;
+    height: clamp(12px, 2vw, 18px);
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--ink) 24%, transparent),
+      transparent 78%
+    );
+    transform: translate(-50%, -50%) scale(var(--lt-hv-ss, 1));
+    opacity: var(--lt-hv-so, 0.9);
+    animation: lt-hv-shadow 6s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes lt-hv-bob {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes lt-hv-shadow {
+    from {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.9;
+    }
+    to {
+      transform: translate(-50%, -50%) scale(0.68);
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes lt-hv-breathe {
+    from {
+      opacity: 0.85;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .lt-hv-chip {
+      width: clamp(118px, 30vw, 150px);
+    }
+    .lt-hv-light {
+      width: min(88%, 280px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lt-hv-bob,
+    .lt-hv-shadow,
+    .lt-hv-light {
+      animation: none;
+    }
+    .lt-hv-float,
+    .lt-hv-light,
+    .lt-hv-tilt {
+      transition: none;
+    }
+    .lt-hv-shadow {
+      transform: translate(-50%, -50%) scale(0.9);
+      opacity: 0.8;
+    }
+  }
+</style>
+
+<script>
+  // Pointer parallax + tilt for the floating turtle. Pointer devices only,
+  // never under reduced motion. Event-driven (rAF-throttled), so nothing runs
+  // while the tab is hidden or the pointer is idle.
+  const REDUCED = '(prefers-reduced-motion: reduce)';
+  const POINTER = '(hover: hover) and (pointer: fine)';
+
+  type HvState = {
+    bound: boolean;
+    raf: number;
+    nx: number;
+    ny: number;
+    target: HTMLElement | null;
+  };
+
+  const store = window as unknown as { __ltHvFx?: HvState };
+  const state: HvState =
+    store.__ltHvFx ??
+    (store.__ltHvFx = { bound: false, raf: 0, nx: 0, ny: 0, target: null });
+
+  // nx/ny are normalized -0.5..0.5 pointer offsets inside the panel.
+  // Parallax: max +-10 px / +-7 px. Tilt: max +-8 deg on both axes.
+  function apply(el: HTMLElement): void {
+    state.raf = 0;
+    if (document.hidden) return;
+    el.style.setProperty('--lt-hv-px', `${(state.nx * 20).toFixed(1)}px`);
+    el.style.setProperty('--lt-hv-py', `${(state.ny * 14).toFixed(1)}px`);
+    const tilt = el.querySelector<HTMLElement>('.lt-hv-tilt');
+    if (tilt) {
+      tilt.style.setProperty('--lt-hv-rx', `${(state.ny * -16).toFixed(2)}deg`);
+      tilt.style.setProperty('--lt-hv-ry', `${(state.nx * 16).toFixed(2)}deg`);
+    }
+  }
+
+  function initHeaderVisual(): void {
+    const root = document.querySelector<HTMLElement>('[data-lt-hv]');
+    if (!root || root.hasAttribute('data-lt-hv-ready')) return;
+    if (
+      window.matchMedia(REDUCED).matches ||
+      !window.matchMedia(POINTER).matches
+    ) {
+      return;
+    }
+    root.setAttribute('data-lt-hv-ready', '');
+    state.target = root;
+
+    if (!state.bound) {
+      state.bound = true;
+      window.addEventListener(
+        'pointermove',
+        (event: PointerEvent) => {
+          const el = state.target;
+          if (!el || event.pointerType === 'touch') return;
+          const rect = el.getBoundingClientRect();
+          if (
+            rect.bottom < 0 ||
+            rect.top > window.innerHeight ||
+            document.hidden
+          ) {
+            return;
+          }
+          const nx = (event.clientX - rect.left) / (rect.width || 1) - 0.5;
+          const ny = (event.clientY - rect.top) / (rect.height || 1) - 0.5;
+          state.nx = Math.max(-0.5, Math.min(0.5, nx));
+          state.ny = Math.max(-0.5, Math.min(0.5, ny));
+          if (!state.raf) {
+            state.raf = requestAnimationFrame(() => apply(el));
+          }
+        },
+        { passive: true },
+      );
+      window.addEventListener(
+        'pointerleave',
+        () => {
+          const el = state.target;
+          if (!el) return;
+          state.nx = 0;
+          state.ny = 0;
+          if (!state.raf) {
+            state.raf = requestAnimationFrame(() => apply(el));
+          }
+        },
+        { passive: true },
+      );
+    }
+  }
+
+  // Astro hoists this as a module script, so the DOM is parsed when it runs;
+  // astro:page-load re-inits after every view-transition navigation.
+  initHeaderVisual();
+  document.addEventListener('astro:page-load', initHeaderVisual);
+  document.addEventListener('astro:before-swap', () => {
+    state.target = null;
+    if (state.raf) {
+      cancelAnimationFrame(state.raf);
+      state.raf = 0;
+    }
+  });
+</script>

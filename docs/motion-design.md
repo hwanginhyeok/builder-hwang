@@ -141,3 +141,39 @@ Run against `npm run preview` with headless Chromium (swiftshader) on
 and a reduced-motion pass. Screenshots live in `records/t780-screens/`
 (`home-top-*`, `home-pin-*-1440`, `home-pin-*-1024`, `home-reduced-1440`,
 `home-390`).
+
+## Project pages: luck-turtle signature effects (t780 step 5)
+
+Reference feel: an Apple AirPods-style product page — warm, light, tactile.
+Everything reads theme tokens; the five sections and their copy are
+unchanged. Worker: t780-sig-luck-turtle, branch `hih/t780-sig-luck-turtle`.
+
+| Area | Experience | Source (kit) |
+| --- | --- | --- |
+| Header `header-visual` slot | The real cutout (`chip.png`) floats in the panel: 6 s bob, ground shadow that shrinks/fades in phase as it rises, pointer parallax (±10 px) and tilt (max 8°) on pointer devices, warm radial light breathing behind | `parallax`, `tilt-card` |
+| Flow 1 → 2 connector | Between steps 1 and 2 the same real stall photo re-renders smaller; a ring draws in around the taegeuk turtle the chip was cut from, then the cutout lifts out of that spot (clip-path circle + scale + slight arc) and settles into a ghost of the next step's frame, handing off to the real step-2 artifact. Scroll-linked progress (one rAF-throttled update, IO-gated, paused off-screen/hidden tab); phone: ring draws once and the cutout fades up | `clip-path-reveal`, `scroll-timeline` idea (JS-driven: the flight needs measured cross-element geometry) |
+| Diagram | Connector lines draw in with real measured lengths (`stroke-dasharray`, arrowheads parked on a hidden marker until each line finishes), boxes fade/rise in numbered order (130 ms steps) when the diagram enters the view | `svg-draw` |
+
+Files: `src/components/luck-turtle/LtHeaderVisual.astro`,
+`src/components/luck-turtle/LtLiftOut.astro` (renders hidden; script inserts
+the decorative `aria-hidden` connector `<li>` between flow steps 1 and 2, so
+`ProjectPage.astro` stays untouched and nothing shows without JavaScript),
+`LuckTurtleDiagram.astro` (wrap + per-box/link groups with `data-lt-order`),
+route `src/pages/projects/luck-turtle.astro`.
+
+Guards (verified 2026-12-13, commands in
+`records/t780-signature-luck-turtle-check.md`):
+
+- `chip.png` has no white fringe on the warm cream: alpha edges are a soft
+  falloff, 0 whitish semi-transparent pixels (PIL scan + composite render).
+- Reduced motion: `document.getAnimations()` running count 0; the connector
+  shows the settled state (ring drawn, cutout in the frame) with no animation.
+- JavaScript off: the connector is absent (host `hidden`), the diagram is
+  fully drawn, the header turtle is static-visible; h2 order and all
+  artifacts intact.
+- Phone 390: no horizontal overflow, no console errors, no broken images; the
+  connector stacks (photo, ring, fade-up cutout) with no pointer-only
+  behavior.
+- The flying cutout never covers an artifact caption (in-flow connector
+  block; intersection check returns 0 on 1440 and 390).
+- No `blocks` chunk request, no canvas/three.js/CDN/external request added.
