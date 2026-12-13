@@ -141,3 +141,59 @@ Run against `npm run preview` with headless Chromium (swiftshader) on
 and a reduced-motion pass. Screenshots live in `records/t780-screens/`
 (`home-top-*`, `home-pin-*-1440`, `home-pin-*-1024`, `home-reduced-1440`,
 `home-390`).
+
+## SNS 스튜디오 signature effects (t780 step 5)
+
+Appended for the `sns-studio` page only (theme `editorial`, prefix `sns-`).
+Files: `src/components/sns-studio/SnsStudioHeaderCards.astro` and
+`SnsStudioConveyor.astro` (new), `src/components/SnsStudioDiagram.astro`, and
+the `header-visual` slot in `src/pages/projects/sns-studio.astro`. Adapts kit
+`parallax`, `tilt-card`, `marquee`, `motion-path`, `svg-draw` and
+`gradient-mesh`; ids and classes carry the `sns-` prefix.
+
+### Header visual
+
+Two real artifacts already on the page (`video-thumbnail.png`,
+`article-published-top.png`) form a small fanned stack over the editorial
+gradient mesh + grain: slight rotation, soft shadow, a slow float (CSS
+keyframes), and pointer parallax between the two layers (a CSS transition, so
+no extra rAF loop). Only those two files exist in `public/media/sns-studio/`,
+so the stack is two cards; no media is invented.
+
+### Pipeline conveyor (시스템 section)
+
+Sits inside the diagram frame, under the SVG and above the section caption. Its
+seven labels are copied verbatim from the diagram (수집, 정리·판단, 카드·영상,
+대기열, 승인 (사람), 게시, 기록·측정) and are never renamed. Three icon-only
+chips (a card, a play, an image — no text) travel the rail in a loop, hold at
+승인 (사람) for 1.5 s while a check tick appears, then continue to 게시; the
+nearest stage is highlighted. Anchors are measured from the DOM, so one code
+path lays out the desktop row and the phone column. It illustrates order only:
+no counts and no fake titles. One rAF loop, paused off-screen and when the tab
+is hidden, disposed on `astro:before-swap`, re-initialised on `astro:page-load`.
+
+### Diagram
+
+Flow lines draw in when the SVG enters the view (`stroke-dasharray` /
+`stroke-dashoffset`, kit `svg-draw`; every line carries `pathLength="100"` so
+one stagger works for all lengths). The 승인 (사람) box keeps a soft accent ring
+that pulses slowly, so the human gate stands out on both SVG layouts.
+
+### Guards
+
+- Reduced motion: float, header-border gradient shift and gate pulse stop; the
+  conveyor parks its chips with the tick on and starts no loop; diagram lines
+  are shown fully drawn. Running animations: 0.
+- JavaScript off: chips take their CSS fallback positions, the tick and gate
+  ring stay visible, and lines are only pre-hidden under `html.bh-js`, so
+  everything stays readable.
+- Phone (390): the track becomes a vertical column inside the diagram box; no
+  page overflow (`scrollWidth == innerWidth`).
+- One rAF loop only (the conveyor); no canvas, no three.js, no CDN and no
+  network call on the page.
+
+Checks (2026-12-13, Playwright 1.63.0 headless Chromium against
+`npm run preview`): build and `astro check` clean; no console error; no
+`blocks` chunk request; five `h2` in order; no broken image; reduced-motion
+running animations 0; screenshots under
+`records/t780-screens/signature-sns-studio/`.

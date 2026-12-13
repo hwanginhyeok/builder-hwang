@@ -443,7 +443,7 @@ const APPROVAL = 4; // index of 승인 (사람): chips stop here for the tick
     return Math.min(s.total, s.approvalDist + (t - tGate - WAIT) * SPEED);
   }
 
-  function placeChip(s: CvState, chip: HTMLElement, p: Anchor): void {
+  function placeChip(chip: HTMLElement, p: Anchor): void {
     chip.style.transform = `translate3d(${(p.x - CHIP / 2).toFixed(1)}px, ${(
       p.y -
       CHIP / 2
@@ -458,7 +458,7 @@ const APPROVAL = 4; // index of 승인 (사람): chips stop here for the tick
       const t = (s.acc + (s.cycle * i) / s.chips.length) % s.cycle;
       const dist = chipDist(s, t);
       const p = posAt(s, dist);
-      placeChip(s, chip, p);
+      placeChip(chip, p);
 
       // Fade in at the first stage, out at the very end.
       const fadeIn = Math.min(1, t / 0.5);
@@ -548,7 +548,7 @@ const APPROVAL = 4; // index of 승인 (사람): chips stop here for the tick
       const stops = [0, 2, 4];
       s.chips.forEach((chip, i) => {
         const anchor = s.anchors[stops[i] ?? 0];
-        if (anchor) placeChip(s, chip, anchor);
+        if (anchor) placeChip(chip, anchor);
         chip.style.opacity = '1';
       });
       if (s.tick) {
