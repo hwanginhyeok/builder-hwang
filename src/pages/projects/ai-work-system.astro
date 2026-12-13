@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectPage from '../../components/ProjectPage.astro';
 import AiWorkSystemDiagram from '../../components/AiWorkSystemDiagram.astro';
+import HeaderGraph from '../../components/ai-work-system/HeaderGraph.astro';
+import PageEffects from '../../components/ai-work-system/PageEffects.astro';
 import { aiWorkSystem } from '../../data/projects/ai-work-system';
 ---
 
@@ -12,5 +14,7 @@ import { aiWorkSystem } from '../../data/projects/ai-work-system';
 >
   <ProjectPage project={aiWorkSystem}>
     <AiWorkSystemDiagram slot="diagram" />
+    <HeaderGraph slot="header-visual" />
   </ProjectPage>
+  <PageEffects />
 </BaseLayout>

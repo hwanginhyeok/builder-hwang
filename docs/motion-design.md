@@ -141,3 +141,52 @@ Run against `npm run preview` with headless Chromium (swiftshader) on
 and a reduced-motion pass. Screenshots live in `records/t780-screens/`
 (`home-top-*`, `home-pin-*-1440`, `home-pin-*-1024`, `home-reduced-1440`,
 `home-390`).
+
+## AI 작업 시스템 signature effects (t780 step 5)
+
+The ai-work-system page (tech-dark) gets four signature effects on top of the
+shared layer. Everything is driven from one source: `src/components/ai-work-system/graph.ts`
+holds the node list, the edges, the real order of work (pulses) and the pulse
+timing; `AiWorkSystemDiagram.astro` (desktop + mobile SVGs), and
+`ai-work-system/HeaderGraph.astro` (compact header visual) all render from it,
+so the header can never drift into a second hand-drawn copy. `build-time`
+`assertLayoutValid()` fails the build if a layout references an unknown node or
+a pulse edge without a window.
+
+| Area | Experience | Source (kit) |
+| --- | --- | --- |
+| System diagram | Lines draw in when the diagram enters the view (staggered in work order, 1 s each); then light pulses travel the arrows in the real order of work (운영자 → PM AI → 계획 카드 → 워커 AI 1/2/3 → 검토·합치기 → 작업 보드) on a 6 s loop; the box a pulse reaches glows briefly. Hover or keyboard focus on a box highlights its incoming and outgoing lines and dims the rest | `svg-draw`, SMIL `<animateMotion>` (`motion-path`) |
+| Header visual | The same graph as nodes and pulses only, no small text, over the tech-dark grid + glow backdrop | same graph module, `<animateMotion>` |
+| Headings | Page h1 and the five section h2 settle with a ~520 ms text scramble once when first seen; Hangul scrambles among Hangul syllables so the width never jumps, Latin/digits stay fixed; the final text is in the HTML from the start and `aria-label` carries it while scrambling | `text-scramble` |
+| Terminal frames | A blinking caret after the last line of each code artifact; tech-dark code blocks wrap long lines (`pre-wrap`) so the caret and the content are always visible without horizontal scrolling; no typing effect, text never hidden | CSS keyframes |
+
+Files: `src/components/AiWorkSystemDiagram.astro` (diagram + draw-in + hover/focus
+highlight script), `src/components/ai-work-system/` (`graph.ts` one source,
+`GraphSvg.astro` shared renderer, `graphFx.ts` SMIL pause controller,
+`HeaderGraph.astro`, `PageEffects.astro` scramble + caret), route
+`src/pages/projects/ai-work-system.astro`. Screenshots:
+`records/t780-screens/signature-ai-work-system/`.
+
+### Guards (verified 2026-12-13)
+
+- Pulses and glows are declarative SMIL (no rAF loop at all for effect 1-2);
+  `graphFx.ts` pauses each SVG's SMIL clock off-screen, when the tab is hidden
+  and under reduced motion, and resumes it when the graph is visible again.
+- `prefers-reduced-motion: reduce`: SMIL paused, pulses and glows
+  `display: none`, edges shown fully drawn (no draw-in), caret steady (no
+  blink), scramble skipped; `document.getAnimations()` running count 0 (check
+  below). The graph is fully readable as a static diagram.
+- JavaScript off: the draw-in hidden state is gated on `html.bh-js`, so the
+  full graph is visible at once; scramble and hover highlight simply do not
+  run; the final text is in the HTML from the start.
+- One source: the diagram and the header visual share `graph.ts`; the mobile
+  diagram collapses the three workers into one node via a declared `collapse`
+  map and reuses the same pulse windows (`pulseOf`).
+- No canvas, no CDN, no external request; the three.js `blocks` chunk is never
+  requested on the page (check below). Diagram colors come only from `dg-*` /
+  `--dg-*` tokens; the header variant carries the same token mapping because
+  the global `.diagram` rules do not reach the header slot.
+- No horizontal overflow at 1440 and 390; the header graph scales with the
+  panel (width 100 %); hover highlight is pointer-independent (focus works too)
+  and hides no content.
+

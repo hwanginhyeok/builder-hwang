@@ -1,0 +1,162 @@
+---
+// Page-level signature effects for ai-work-system (card t780, step 5).
+//
+// 1. Heading scramble (kit: text-scramble): the page h1 and the five section
+//    h2 settle with a short scramble, once, when first seen. The final text
+//    is in the HTML from the start (no-JS and screen readers read it); while
+//    scrambling, aria-label carries the real text. Hangul glyphs scramble
+//    among Hangul syllables so the width never jumps; Latin, digits and
+//    punctuation stay fixed.
+// 2. Terminal caret: a blinking caret after the last line of each code
+//    artifact. It targets the shared ProjectPage artifact markup, so this
+//    one style is global; no typing effect ever hides the text.
+---
+
+<div class="aws-effects-marker" data-aws-effects hidden aria-hidden="true"></div>
+
+<style is:global>
+  /* Terminal frames on this page wrap long lines instead of scrolling them
+     out of view, so the caret after the last line is always visible (and code
+     reads without horizontal scrolling on phone). */
+  [data-theme='tech-dark'] .artifact-code pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  [data-theme='tech-dark'] .artifact-code pre::after {
+    content: '';
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    margin-left: 4px;
+    vertical-align: -0.18em;
+    background: var(--dg-accent);
+    animation: aws-caret-blink 1.15s linear infinite;
+  }
+
+  @keyframes aws-caret-blink {
+    0%,
+    54% {
+      opacity: 1;
+    }
+    55%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-theme='tech-dark'] .artifact-code pre::after {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  const SETTLE_MS = 520;
+
+  // Composed common Hangul syllables: same script, same advance width.
+  const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+  const JONG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+
+  function isHangul(ch: string): boolean {
+    const c = ch.codePointAt(0) ?? 0;
+    return (
+      (c >= 0xac00 && c <= 0xd7a3) ||
+      (c >= 0x1100 && c <= 0x11ff) ||
+      (c >= 0x3130 && c <= 0x318f)
+    );
+  }
+
+  function randomSyllable(): string {
+    const cho = Math.floor(Math.random() * CHO.length);
+    const jung = Math.floor(Math.random() * JUNG.length);
+    const jong = Math.floor(Math.random() * JONG.length);
+    return String.fromCharCode(0xac00 + cho * 21 * 28 + jung * 28 + jong);
+  }
+
+  interface Run {
+    el: HTMLElement;
+    chars: string[];
+    t0: number;
+  }
+
+  const runs = new Set<Run>();
+  let raf = 0;
+
+  // One rAF loop for the whole effect.
+  function step(now: number): void {
+    for (const run of [...runs]) {
+      const t = now - run.t0;
+      let out = '';
+      let done = true;
+      for (let i = 0; i < run.chars.length; i++) {
+        const ch = run.chars[i];
+        if (!isHangul(ch) || t >= (SETTLE_MS * (i + 1)) / run.chars.length) {
+          out += ch;
+        } else {
+          out += randomSyllable();
+          done = false;
+        }
+      }
+      if (done || t > SETTLE_MS + 200) {
+        run.el.textContent = run.chars.join('');
+        run.el.removeAttribute('aria-label');
+        runs.delete(run);
+      } else {
+        run.el.textContent = out;
+      }
+    }
+    raf = runs.size ? requestAnimationFrame(step) : 0;
+  }
+
+  function scramble(el: HTMLElement): void {
+    if (el.dataset.awsScrambled) return;
+    el.dataset.awsScrambled = '1';
+    const text = el.textContent ?? '';
+    if (!text) return;
+    el.setAttribute('aria-label', text);
+    runs.add({ el, chars: Array.from(text), t0: performance.now() });
+    if (!raf) raf = requestAnimationFrame(step);
+  }
+
+  function initScramble(): (() => void) | null {
+    if (!document.querySelector('[data-aws-effects]')) return null;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+    const targets = document.querySelectorAll<HTMLElement>(
+      '.project-head h1, .proj .section-head h2',
+    );
+    if (!targets.length) return null;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          io.unobserve(entry.target);
+          scramble(entry.target as HTMLElement);
+        }
+      },
+      { threshold: 0.4 },
+    );
+    targets.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }
+
+  let dispose: (() => void) | null = null;
+
+  function boot(): void {
+    dispose?.();
+    dispose = null;
+    dispose = initScramble();
+  }
+
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', () => {
+    dispose?.();
+    dispose = null;
+  });
+  if (document.readyState !== 'loading') boot();
+  else document.addEventListener('DOMContentLoaded', boot, { once: true });
+</script>
