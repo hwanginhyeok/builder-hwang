@@ -1,180 +1,379 @@
 ---
 // Hand-authored, build-time SVG. No client-side diagram library or CDN.
+// t780 step 5: connector lines draw in (stroke-dasharray, kit `svg-draw`) and
+// boxes fade in following the numbered order when the diagram enters the
+// view. Hiding is gated on `html.bh-js` + no reduced motion, so the diagram
+// is fully visible with JavaScript off and under prefers-reduced-motion.
 ---
 
-<svg
-  class="dg-desktop"
-  viewBox="0 0 820 470"
-  xmlns="http://www.w3.org/2000/svg"
-  role="img"
-  aria-label="행운의 거북이 시스템 구조: 사진 처리 워커가 사진에서 개체 칩을 만들고, 웹 화면에서 고르기와 주문과 발송으로 이어지며, 예약 작업이 운영을 자동으로 돌린다."
-  font-family="inherit"
->
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" class="dg-arrow-head" />
-    </marker>
-  </defs>
+<div class="lt-dg-wrap" data-lt-dg>
+  <svg
+    class="dg-desktop"
+    viewBox="0 0 820 470"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="행운의 거북이 시스템 구조: 사진 처리 워커가 사진에서 개체 칩을 만들고, 웹 화면에서 고르기와 주문과 발송으로 이어지며, 예약 작업이 운영을 자동으로 돌린다."
+    font-family="inherit"
+  >
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="dg-arrow-head" />
+      </marker>
+      <!-- Hidden twin: JS parks arrowheads here while their line draws in
+           (markers ignore dashoffset), then swaps each back at draw time. -->
+      <marker id="arrow-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="dg-arrow-head" opacity="0" />
+      </marker>
+    </defs>
 
-  <!-- Top lane: photo pipeline -->
-  <g>
-    <rect x="30" y="40" width="180" height="86" rx="12" class="dg-box" />
-    <text x="120" y="76" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">좌판 사진</text>
-    <text x="120" y="100" text-anchor="middle" font-size="14" class="dg-sub">한 장</text>
+    <!-- 1 · 좌판 사진 -->
+    <g class="lt-dg-box" data-lt-order="1">
+      <rect x="30" y="40" width="180" height="86" rx="12" class="dg-box" />
+      <text x="120" y="76" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">좌판 사진</text>
+      <text x="120" y="100" text-anchor="middle" font-size="14" class="dg-sub">한 장</text>
+      <circle cx="46" cy="56" r="12" class="dg-num" />
+      <text x="46" y="61" text-anchor="middle" font-size="13" font-weight="700" class="dg-num-text">1</text>
+    </g>
 
-    <line x1="210" y1="83" x2="266" y2="83" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    <g class="lt-dg-link" data-lt-order="1.8">
+      <line x1="210" y1="83" x2="266" y2="83" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    </g>
 
-    <rect x="270" y="40" width="250" height="86" rx="12" class="dg-box" />
-    <text x="395" y="72" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">사진 처리 워커</text>
-    <text x="395" y="97" text-anchor="middle" font-size="14" class="dg-sub">검출 · 누끼 · 개체 칩</text>
+    <!-- 2 · 사진 처리 워커 -->
+    <g class="lt-dg-box" data-lt-order="2">
+      <rect x="270" y="40" width="250" height="86" rx="12" class="dg-box" />
+      <text x="395" y="72" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">사진 처리 워커</text>
+      <text x="395" y="97" text-anchor="middle" font-size="14" class="dg-sub">검출 · 누끼 · 개체 칩</text>
+      <circle cx="286" cy="56" r="12" class="dg-num" />
+      <text x="286" y="61" text-anchor="middle" font-size="13" font-weight="700" class="dg-num-text">2</text>
+    </g>
 
-    <line x1="520" y1="83" x2="576" y2="83" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    <g class="lt-dg-link" data-lt-order="2.8">
+      <line x1="520" y1="83" x2="576" y2="83" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    </g>
 
-    <rect x="580" y="40" width="210" height="86" rx="12" class="dg-box" />
-    <text x="685" y="72" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">개체 칩</text>
-    <text x="685" y="97" text-anchor="middle" font-size="14" class="dg-sub">상품 이미지</text>
-  </g>
+    <!-- 3 · 개체 칩 -->
+    <g class="lt-dg-box" data-lt-order="3">
+      <rect x="580" y="40" width="210" height="86" rx="12" class="dg-box" />
+      <text x="685" y="72" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">개체 칩</text>
+      <text x="685" y="97" text-anchor="middle" font-size="14" class="dg-sub">상품 이미지</text>
+      <circle cx="596" cy="56" r="12" class="dg-num" />
+      <text x="596" y="61" text-anchor="middle" font-size="13" font-weight="700" class="dg-num-text">3</text>
+    </g>
 
-  <!-- Connector from chip into the storefront -->
-  <polyline points="685,126 685,158 115,158 115,204" fill="none" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    <!-- Connector from chip into the storefront -->
+    <g class="lt-dg-link" data-lt-order="3.8">
+      <polyline points="685,126 685,158 115,158 115,204" fill="none" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    </g>
 
-  <!-- Bottom lane: storefront and fulfillment -->
-  <g>
-    <rect x="30" y="210" width="170" height="96" rx="12" class="dg-box-soft" />
-    <text x="115" y="252" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">좌판 화면</text>
-    <text x="115" y="275" text-anchor="middle" font-size="14" class="dg-sub">사진 위에서 고르기</text>
+    <!-- 4 · 좌판 화면 -->
+    <g class="lt-dg-box" data-lt-order="4">
+      <rect x="30" y="210" width="170" height="96" rx="12" class="dg-box-soft" />
+      <text x="115" y="252" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">좌판 화면</text>
+      <text x="115" y="275" text-anchor="middle" font-size="14" class="dg-sub">사진 위에서 고르기</text>
+      <circle cx="46" cy="226" r="12" class="dg-num" />
+      <text x="46" y="231" text-anchor="middle" font-size="13" font-weight="700" class="dg-num-text">4</text>
+    </g>
 
-    <line x1="200" y1="258" x2="236" y2="258" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    <g class="lt-dg-link" data-lt-order="4.7">
+      <line x1="200" y1="258" x2="236" y2="258" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    </g>
 
-    <rect x="240" y="210" width="130" height="96" rx="12" class="dg-box" />
-    <text x="305" y="252" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">그릇</text>
-    <text x="305" y="275" text-anchor="middle" font-size="14" class="dg-sub">담기</text>
+    <!-- 그릇 (unnumbered, between 4 and 5) -->
+    <g class="lt-dg-box" data-lt-order="4.5">
+      <rect x="240" y="210" width="130" height="96" rx="12" class="dg-box" />
+      <text x="305" y="252" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">그릇</text>
+      <text x="305" y="275" text-anchor="middle" font-size="14" class="dg-sub">담기</text>
+    </g>
 
-    <line x1="370" y1="258" x2="406" y2="258" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    <g class="lt-dg-link" data-lt-order="4.9">
+      <line x1="370" y1="258" x2="406" y2="258" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    </g>
 
-    <rect x="410" y="210" width="160" height="96" rx="12" class="dg-box" />
-    <text x="490" y="252" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">주문 · 결제</text>
-    <text x="490" y="275" text-anchor="middle" font-size="14" class="dg-sub">배송지 · 결제</text>
+    <!-- 5 · 주문 · 결제 -->
+    <g class="lt-dg-box" data-lt-order="5">
+      <rect x="410" y="210" width="160" height="96" rx="12" class="dg-box" />
+      <text x="490" y="252" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">주문 · 결제</text>
+      <text x="490" y="275" text-anchor="middle" font-size="14" class="dg-sub">배송지 · 결제</text>
+      <circle cx="426" cy="226" r="12" class="dg-num" />
+      <text x="426" y="231" text-anchor="middle" font-size="13" font-weight="700" class="dg-num-text">5</text>
+    </g>
 
-    <line x1="570" y1="258" x2="606" y2="258" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    <g class="lt-dg-link" data-lt-order="5.8">
+      <line x1="570" y1="258" x2="606" y2="258" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow)" />
+    </g>
 
-    <rect x="610" y="210" width="180" height="96" rx="12" class="dg-box" />
-    <text x="700" y="246" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">발송 · 정산</text>
-    <text x="700" y="269" text-anchor="middle" font-size="14" class="dg-sub">발송 기록</text>
-    <text x="700" y="289" text-anchor="middle" font-size="14" class="dg-sub">정산 집계</text>
-  </g>
+    <!-- 6 · 발송 · 정산 -->
+    <g class="lt-dg-box" data-lt-order="6">
+      <rect x="610" y="210" width="180" height="96" rx="12" class="dg-box" />
+      <text x="700" y="246" text-anchor="middle" font-size="17" font-weight="700" class="dg-title">발송 · 정산</text>
+      <text x="700" y="269" text-anchor="middle" font-size="14" class="dg-sub">발송 기록</text>
+      <text x="700" y="289" text-anchor="middle" font-size="14" class="dg-sub">정산 집계</text>
+      <circle cx="626" cy="226" r="12" class="dg-num" />
+      <text x="626" y="231" text-anchor="middle" font-size="13" font-weight="700" class="dg-num-text">6</text>
+    </g>
 
-  <!-- Shared database bus -->
-  <g>
-    <line x1="115" y1="306" x2="115" y2="334" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
-    <line x1="700" y1="306" x2="700" y2="334" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
-    <line x1="115" y1="334" x2="700" y2="334" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
-    <line x1="115" y1="334" x2="115" y2="360" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
-    <line x1="700" y1="334" x2="700" y2="360" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
-    <rect x="352" y="322" width="124" height="24" rx="6" class="dg-box-note" />
-    <text x="414" y="339" text-anchor="middle" font-size="13" font-weight="600" class="dg-note">데이터베이스</text>
-  </g>
+    <!-- Shared database bus -->
+    <g class="lt-dg-box" data-lt-order="6.5">
+      <line x1="115" y1="306" x2="115" y2="334" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
+      <line x1="700" y1="306" x2="700" y2="334" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
+      <line x1="115" y1="334" x2="700" y2="334" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
+      <line x1="115" y1="334" x2="115" y2="360" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
+      <line x1="700" y1="334" x2="700" y2="360" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
+      <rect x="352" y="322" width="124" height="24" rx="6" class="dg-box-note" />
+      <text x="414" y="339" text-anchor="middle" font-size="13" font-weight="600" class="dg-note">데이터베이스</text>
+    </g>
 
-  <!-- Operations loop -->
-  <g>
-    <rect x="30" y="360" width="760" height="70" rx="12" class="dg-box" />
-    <text x="50" y="390" font-size="17" font-weight="700" class="dg-title">운영 자동화</text>
-    <text x="50" y="414" font-size="14" class="dg-sub">5분 모니터 · 아침 요약 · 노션 동기화 · 인스타 일정</text>
-  </g>
+    <!-- Operations loop -->
+    <g class="lt-dg-box" data-lt-order="7">
+      <rect x="30" y="360" width="760" height="70" rx="12" class="dg-box" />
+      <text x="50" y="390" font-size="17" font-weight="700" class="dg-title">운영 자동화</text>
+      <text x="50" y="414" font-size="14" class="dg-sub">5분 모니터 · 아침 요약 · 노션 동기화 · 인스타 일정</text>
+    </g>
+  </svg>
 
-  <!-- Step numbers -->
-  <g font-size="13" font-weight="700" class="dg-num-text">
-    <circle cx="46" cy="56" r="12" class="dg-num" />
-    <text x="46" y="61" text-anchor="middle">1</text>
-    <circle cx="286" cy="56" r="12" class="dg-num" />
-    <text x="286" y="61" text-anchor="middle">2</text>
-    <circle cx="596" cy="56" r="12" class="dg-num" />
-    <text x="596" y="61" text-anchor="middle">3</text>
-    <circle cx="46" cy="226" r="12" class="dg-num" />
-    <text x="46" y="231" text-anchor="middle">4</text>
-    <circle cx="426" cy="226" r="12" class="dg-num" />
-    <text x="426" y="231" text-anchor="middle">5</text>
-    <circle cx="626" cy="226" r="12" class="dg-num" />
-    <text x="626" y="231" text-anchor="middle">6</text>
-  </g>
-</svg>
+  <!-- Vertical layout for narrow screens (<= 640px). -->
+  <svg
+    class="dg-mobile"
+    viewBox="0 0 340 700"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="행운의 거북이 시스템 구조를 위에서 아래로 본 그림: 좌판 사진, 사진 처리 워커, 개체 칩, 좌판 화면, 그릇, 주문과 결제, 발송과 정산이 차례로 이어지고, 맨 아래 운영 자동화가 데이터베이스로 연결된다."
+    font-family="inherit"
+  >
+    <defs>
+      <marker id="arrow-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="dg-arrow-head" />
+      </marker>
+      <marker id="arrow-m-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="dg-arrow-head" opacity="0" />
+      </marker>
+    </defs>
 
-<!-- Vertical layout for narrow screens (<= 640px). -->
-<svg
-  class="dg-mobile"
-  viewBox="0 0 340 700"
-  xmlns="http://www.w3.org/2000/svg"
-  role="img"
-  aria-label="행운의 거북이 시스템 구조를 위에서 아래로 본 그림: 좌판 사진, 사진 처리 워커, 개체 칩, 좌판 화면, 그릇, 주문과 결제, 발송과 정산이 차례로 이어지고, 맨 아래 운영 자동화가 데이터베이스로 연결된다."
-  font-family="inherit"
->
-  <defs>
-    <marker id="arrow-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" class="dg-arrow-head" />
-    </marker>
-  </defs>
+    <!-- 1 -->
+    <g class="lt-dg-box" data-lt-order="1">
+      <rect x="50" y="16" width="240" height="60" rx="12" class="dg-box" />
+      <circle cx="72" cy="36" r="10" class="dg-num" />
+      <text x="72" y="41" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">1</text>
+      <text x="176" y="51" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">좌판 사진 한 장</text>
+    </g>
+    <g class="lt-dg-link" data-lt-order="1.8">
+      <line x1="170" y1="78" x2="170" y2="94" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    </g>
 
-  <!-- 1 -->
-  <rect x="50" y="16" width="240" height="60" rx="12" class="dg-box" />
-  <circle cx="72" cy="36" r="10" class="dg-num" />
-  <text x="72" y="41" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">1</text>
-  <text x="176" y="51" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">좌판 사진 한 장</text>
-  <line x1="170" y1="78" x2="170" y2="94" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    <!-- 2 -->
+    <g class="lt-dg-box" data-lt-order="2">
+      <rect x="50" y="96" width="240" height="60" rx="12" class="dg-box" />
+      <circle cx="72" cy="116" r="10" class="dg-num" />
+      <text x="72" y="121" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">2</text>
+      <text x="176" y="124" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">사진 처리 워커</text>
+      <text x="176" y="144" text-anchor="middle" font-size="12.5" class="dg-sub">검출 · 누끼</text>
+    </g>
+    <g class="lt-dg-link" data-lt-order="2.8">
+      <line x1="170" y1="158" x2="170" y2="174" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    </g>
 
-  <!-- 2 -->
-  <rect x="50" y="96" width="240" height="60" rx="12" class="dg-box" />
-  <circle cx="72" cy="116" r="10" class="dg-num" />
-  <text x="72" y="121" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">2</text>
-  <text x="176" y="124" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">사진 처리 워커</text>
-  <text x="176" y="144" text-anchor="middle" font-size="12.5" class="dg-sub">검출 · 누끼</text>
-  <line x1="170" y1="158" x2="170" y2="174" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    <!-- 3 -->
+    <g class="lt-dg-box" data-lt-order="3">
+      <rect x="50" y="176" width="240" height="60" rx="12" class="dg-box" />
+      <circle cx="72" cy="196" r="10" class="dg-num" />
+      <text x="72" y="201" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">3</text>
+      <text x="176" y="204" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">개체 칩</text>
+      <text x="176" y="224" text-anchor="middle" font-size="12.5" class="dg-sub">상품 이미지</text>
+    </g>
+    <g class="lt-dg-link" data-lt-order="3.8">
+      <line x1="170" y1="238" x2="170" y2="254" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    </g>
 
-  <!-- 3 -->
-  <rect x="50" y="176" width="240" height="60" rx="12" class="dg-box" />
-  <circle cx="72" cy="196" r="10" class="dg-num" />
-  <text x="72" y="201" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">3</text>
-  <text x="176" y="204" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">개체 칩</text>
-  <text x="176" y="224" text-anchor="middle" font-size="12.5" class="dg-sub">상품 이미지</text>
-  <line x1="170" y1="238" x2="170" y2="254" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    <!-- 4 -->
+    <g class="lt-dg-box" data-lt-order="4">
+      <rect x="50" y="256" width="240" height="60" rx="12" class="dg-box-soft" />
+      <circle cx="72" cy="276" r="10" class="dg-num" />
+      <text x="72" y="281" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">4</text>
+      <text x="176" y="284" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">좌판 화면</text>
+      <text x="176" y="304" text-anchor="middle" font-size="12.5" class="dg-sub">사진 위에서 고르기</text>
+    </g>
+    <g class="lt-dg-link" data-lt-order="4.8">
+      <line x1="170" y1="318" x2="170" y2="334" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    </g>
 
-  <!-- 4 -->
-  <rect x="50" y="256" width="240" height="60" rx="12" class="dg-box-soft" />
-  <circle cx="72" cy="276" r="10" class="dg-num" />
-  <text x="72" y="281" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">4</text>
-  <text x="176" y="284" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">좌판 화면</text>
-  <text x="176" y="304" text-anchor="middle" font-size="12.5" class="dg-sub">사진 위에서 고르기</text>
-  <line x1="170" y1="318" x2="170" y2="334" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    <!-- 5 -->
+    <g class="lt-dg-box" data-lt-order="5">
+      <rect x="50" y="336" width="240" height="60" rx="12" class="dg-box" />
+      <circle cx="72" cy="356" r="10" class="dg-num" />
+      <text x="72" y="361" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">5</text>
+      <text x="176" y="371" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">그릇에 담기</text>
+    </g>
+    <g class="lt-dg-link" data-lt-order="5.8">
+      <line x1="170" y1="398" x2="170" y2="414" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    </g>
 
-  <!-- 5 -->
-  <rect x="50" y="336" width="240" height="60" rx="12" class="dg-box" />
-  <circle cx="72" cy="356" r="10" class="dg-num" />
-  <text x="72" y="361" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">5</text>
-  <text x="176" y="371" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">그릇에 담기</text>
-  <line x1="170" y1="398" x2="170" y2="414" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    <!-- 6 -->
+    <g class="lt-dg-box" data-lt-order="6">
+      <rect x="50" y="416" width="240" height="60" rx="12" class="dg-box" />
+      <circle cx="72" cy="436" r="10" class="dg-num" />
+      <text x="72" y="441" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">6</text>
+      <text x="176" y="444" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">주문 · 결제</text>
+      <text x="176" y="464" text-anchor="middle" font-size="12.5" class="dg-sub">배송지 · 결제</text>
+    </g>
+    <g class="lt-dg-link" data-lt-order="6.8">
+      <line x1="170" y1="478" x2="170" y2="494" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    </g>
 
-  <!-- 6 -->
-  <rect x="50" y="416" width="240" height="60" rx="12" class="dg-box" />
-  <circle cx="72" cy="436" r="10" class="dg-num" />
-  <text x="72" y="441" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">6</text>
-  <text x="176" y="444" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">주문 · 결제</text>
-  <text x="176" y="464" text-anchor="middle" font-size="12.5" class="dg-sub">배송지 · 결제</text>
-  <line x1="170" y1="478" x2="170" y2="494" class="dg-flow" stroke-width="1.6" marker-end="url(#arrow-m)" />
+    <!-- 7 -->
+    <g class="lt-dg-box" data-lt-order="7">
+      <rect x="50" y="496" width="240" height="60" rx="12" class="dg-box" />
+      <circle cx="72" cy="516" r="10" class="dg-num" />
+      <text x="72" y="521" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">7</text>
+      <text x="176" y="524" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">발송 · 정산</text>
+      <text x="176" y="544" text-anchor="middle" font-size="12.5" class="dg-sub">발송 기록 · 정산 집계</text>
+    </g>
 
-  <!-- 7 -->
-  <rect x="50" y="496" width="240" height="60" rx="12" class="dg-box" />
-  <circle cx="72" cy="516" r="10" class="dg-num" />
-  <text x="72" y="521" text-anchor="middle" font-size="12" font-weight="700" class="dg-num-text">7</text>
-  <text x="176" y="524" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">발송 · 정산</text>
-  <text x="176" y="544" text-anchor="middle" font-size="12.5" class="dg-sub">발송 기록 · 정산 집계</text>
+    <!-- shared database and operations -->
+    <g class="lt-dg-box" data-lt-order="7.5">
+      <line x1="170" y1="558" x2="170" y2="574" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
+      <rect x="112" y="570" width="116" height="22" rx="6" class="dg-box-note" />
+      <text x="170" y="586" text-anchor="middle" font-size="12" font-weight="600" class="dg-note">데이터베이스</text>
+      <line x1="170" y1="592" x2="170" y2="600" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
+    </g>
 
-  <!-- shared database and operations -->
-  <line x1="170" y1="558" x2="170" y2="574" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
-  <rect x="112" y="570" width="116" height="22" rx="6" class="dg-box-note" />
-  <text x="170" y="586" text-anchor="middle" font-size="12" font-weight="600" class="dg-note">데이터베이스</text>
-  <line x1="170" y1="592" x2="170" y2="600" class="dg-dash" stroke-width="1.4" stroke-dasharray="4 4" />
+    <g class="lt-dg-box" data-lt-order="8">
+      <rect x="50" y="600" width="240" height="84" rx="12" class="dg-box" />
+      <text x="170" y="630" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">운영 자동화</text>
+      <text x="170" y="652" text-anchor="middle" font-size="12.5" class="dg-sub">5분 모니터 · 아침 요약</text>
+      <text x="170" y="672" text-anchor="middle" font-size="12.5" class="dg-sub">노션 동기화 · 인스타 일정</text>
+    </g>
+  </svg>
+</div>
 
-  <rect x="50" y="600" width="240" height="84" rx="12" class="dg-box" />
-  <text x="170" y="630" text-anchor="middle" font-size="15" font-weight="700" class="dg-title">운영 자동화</text>
-  <text x="170" y="652" text-anchor="middle" font-size="12.5" class="dg-sub">5분 모니터 · 아침 요약</text>
-  <text x="170" y="672" text-anchor="middle" font-size="12.5" class="dg-sub">노션 동기화 · 인스타 일정</text>
-</svg>
+<style>
+  /* Animation states. Pre-hidden only when the inline head script set
+     html.bh-js and motion is allowed; JS then hides the link strokes with an
+     inline dashoffset (and parks their arrowheads on the hidden marker), and
+     the IO callback flips .lt-dg-in to draw lines and fade boxes in numbered
+     order. With JavaScript off and under prefers-reduced-motion the diagram
+     is fully visible: no CSS here hides anything on its own. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.bh-js) .lt-dg-wrap .lt-dg-box {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    :global(html.bh-js) .lt-dg-wrap.lt-dg-drawn .lt-dg-link line,
+    :global(html.bh-js) .lt-dg-wrap.lt-dg-drawn .lt-dg-link polyline {
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    :global(html.bh-js) .lt-dg-wrap.lt-dg-in .lt-dg-box {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // Draw-in + ordered fade for the luck-turtle diagram. Runs once per page
+  // load; re-inits on astro:page-load after view transitions.
+  const BOX_STEP_MS = 130;
+
+  type DgState = {
+    io: IntersectionObserver | null;
+  };
+
+  const store = window as unknown as { __ltDgFx?: DgState };
+  const state: DgState = store.__ltDgFx ?? (store.__ltDgFx = { io: null });
+
+  function orderOf(el: Element): number {
+    const raw = el.getAttribute('data-lt-order');
+    const n = raw ? Number.parseFloat(raw) : 1;
+    return Number.isFinite(n) ? n : 1;
+  }
+
+  function initDiagram(): void {
+    const wrap = document.querySelector<HTMLElement>('[data-lt-dg]');
+    if (!wrap || wrap.hasAttribute('data-lt-dg-ready')) return;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) {
+      return;
+    }
+    wrap.setAttribute('data-lt-dg-ready', '');
+
+    wrap.querySelectorAll<SVGGElement>('.lt-dg-box').forEach((g) => {
+      const delay = (orderOf(g) - 1) * BOX_STEP_MS;
+      g.style.transitionDelay = `${delay.toFixed(0)}ms`;
+    });
+
+    // Hide each link stroke with its real length and park its arrowhead on
+    // the hidden marker twin (markers ignore dashoffset, so they need their
+    // own hide). Both are restored when the IO flips .lt-dg-in.
+    wrap.querySelectorAll<SVGGElement>('.lt-dg-link').forEach((g) => {
+      const delay = (orderOf(g) - 1) * BOX_STEP_MS;
+      let maxLen = 0;
+      g.querySelectorAll<SVGGeometryElement>('line, polyline').forEach((el) => {
+        const len =
+          typeof el.getTotalLength === 'function' ? el.getTotalLength() : 0;
+        if (len > maxLen) maxLen = len;
+        el.dataset.ltMarker = el.getAttribute('marker-end') ?? '';
+        if (el.dataset.ltMarker) {
+          el.setAttribute(
+            'marker-end',
+            el.dataset.ltMarker.replace(')', '-h)'),
+          );
+        }
+        if (maxLen > 0) {
+          el.style.strokeDasharray = `${maxLen}`;
+          el.style.strokeDashoffset = `${maxLen}`;
+          el.style.transitionDelay = `${(delay + 60).toFixed(0)}ms`;
+        }
+      });
+    });
+
+    wrap.classList.add('lt-dg-drawn');
+
+    if (state.io) state.io.disconnect();
+    state.io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          wrap.classList.add('lt-dg-in');
+          wrap
+            .querySelectorAll<SVGGElement>('.lt-dg-link')
+            .forEach((g) => {
+              const delay = (orderOf(g) - 1) * BOX_STEP_MS;
+              g
+                .querySelectorAll<SVGGeometryElement>('line, polyline')
+                .forEach((el) => {
+                  el.style.strokeDashoffset = '0';
+                  const visible = el.dataset.ltMarker;
+                  if (visible) {
+                    // Arrowhead returns as its line is about to finish.
+                    window.setTimeout(() => {
+                      el.setAttribute('marker-end', visible);
+                    }, delay + 740);
+                  }
+                });
+            });
+          state.io?.disconnect();
+          state.io = null;
+          break;
+        }
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -6% 0px' },
+    );
+    state.io.observe(wrap);
+  }
+
+  // Astro hoists this as a module script, so the DOM is parsed when it runs;
+  // astro:page-load re-inits after every view-transition navigation.
+  initDiagram();
+  document.addEventListener('astro:page-load', initDiagram);
+  document.addEventListener('astro:before-swap', () => {
+    if (state.io) {
+      state.io.disconnect();
+      state.io = null;
+    }
+  });
+</script>
