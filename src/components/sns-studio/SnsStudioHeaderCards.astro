@@ -1,0 +1,236 @@
+---
+// SNS studio signature: header-visual slot (t780 step 5).
+// A small fanned stack of the page's real artifacts over the editorial
+// gradient mesh: slight rotation, soft shadow, slow float, pointer parallax
+// between the layers (kit: parallax, tilt-card flavor). Only the two real
+// files in public/media/sns-studio/ are used — no invented media.
+import { url } from '../../lib/url';
+---
+
+<div class="sns-head-cards" data-sns-head-cards>
+  <div class="sns-hc-layer sns-hc-back" data-sns-depth="-18">
+    <figure class="sns-hc-card sns-hc-card-video">
+      <img
+        src={url('/media/sns-studio/video-thumbnail.png')}
+        alt="실제로 게시된 영상의 썸네일. 어두운 배경에 태양 전지판 그림과 479 제곱미터라는 숫자."
+        width="1280"
+        height="720"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  </div>
+  <div class="sns-hc-layer sns-hc-front" data-sns-depth="14">
+    <figure class="sns-hc-card sns-hc-card-article">
+      <img
+        src={url('/media/sns-studio/article-published-top.png')}
+        alt="실제로 게시된 글의 제목 화면. 우주 데이터센터 / 돈이 귀한 고금리 환경에서 시간도 금. 돈도 금. 안 짓고 우주로 가버려."
+        width="750"
+        height="118"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</div>
+
+<style>
+  /* The stack fills the whole header-visual panel; the animated gradient mesh
+     and grain of the panel stay visible underneath (kit: gradient-mesh). */
+  .sns-head-cards {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .sns-hc-layer {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.3s ease-out;
+    will-change: transform;
+  }
+
+  .sns-hc-card {
+    margin: 0;
+    position: absolute;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 7px;
+    box-shadow:
+      0 24px 48px -24px rgba(22, 19, 31, 0.4),
+      0 6px 16px -10px rgba(22, 19, 31, 0.25);
+  }
+
+  .sns-hc-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: var(--img-bg);
+  }
+
+  /* Back card: the real video thumbnail, tilted left, floating on its own
+     phase. Front card: the published-article title strip, tilted right. */
+  .sns-hc-back .sns-hc-card {
+    width: 72%;
+    left: 12%;
+    top: 14%;
+    transform: rotate(-6deg);
+    animation: sns-hc-float-a 7.5s ease-in-out infinite alternate;
+  }
+
+  .sns-hc-front .sns-hc-card {
+    width: 78%;
+    left: 16%;
+    top: 52%;
+    transform: rotate(3.5deg);
+    animation: sns-hc-float-b 9s ease-in-out 0.8s infinite alternate;
+  }
+
+  @keyframes sns-hc-float-a {
+    from {
+      translate: 0 -5px;
+    }
+    to {
+      translate: 0 6px;
+    }
+  }
+
+  @keyframes sns-hc-float-b {
+    from {
+      translate: 0 5px;
+    }
+    to {
+      translate: 0 -6px;
+    }
+  }
+
+  /* Slow gradient shift on the header visual border only (editorial stops are
+     decorative); static fallback without @property-free animation support. */
+  :global([data-theme='editorial'] .bh-header-visual) {
+    border-color: transparent;
+    background-image:
+      linear-gradient(var(--surface), var(--surface)),
+      linear-gradient(
+        115deg,
+        rgba(224, 69, 123, 0.85),
+        rgba(107, 75, 255, 0.85),
+        rgba(224, 69, 123, 0.85)
+      );
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    background-size:
+      100% 100%,
+      300% 300%;
+    animation: sns-hc-border-shift 16s ease-in-out infinite alternate;
+  }
+
+  @keyframes sns-hc-border-shift {
+    from {
+      background-position:
+        0 0,
+        0% 0%;
+    }
+    to {
+      background-position:
+        0 0,
+        100% 100%;
+    }
+  }
+
+  /* Phone: a lighter fan — smaller cards, tighter overlap, same readability.
+     Float keeps running (it is not pointer-only); no parallax (no pointer). */
+  @media (max-width: 640px) {
+    .sns-hc-back .sns-hc-card {
+      width: 64%;
+      left: 8%;
+      top: 8%;
+    }
+
+    .sns-hc-front .sns-hc-card {
+      width: 74%;
+      left: 16%;
+      top: 44%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sns-hc-layer {
+      transition: none;
+      transform: none !important;
+    }
+
+    .sns-hc-back .sns-hc-card,
+    .sns-hc-front .sns-hc-card {
+      animation: none;
+    }
+
+    :global([data-theme='editorial'] .bh-header-visual) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Pointer parallax between the layers (kit: parallax). Pointer devices
+  // only; smoothing is a CSS transition, so there is no rAF loop here.
+  const REDUCED = '(prefers-reduced-motion: reduce)';
+  const POINTER = '(hover: hover) and (pointer: fine)';
+
+  function initHeaderCards(): void {
+    const root = document.querySelector<HTMLElement>('[data-sns-head-cards]');
+    if (!root || root.dataset.snsHcReady) return;
+    root.dataset.snsHcReady = 'true';
+
+    if (
+      window.matchMedia(REDUCED).matches ||
+      !window.matchMedia(POINTER).matches
+    )
+      return;
+
+    const layers = Array.from(
+      root.querySelectorAll<HTMLElement>('[data-sns-depth]'),
+    );
+    if (!layers.length) return;
+
+    // The stack itself is pointer-events: none, so the pointer target is the
+    // panel around it (the gradient-mesh backdrop).
+    const zone =
+      root.closest<HTMLElement>('.bh-header-visual') ?? root;
+
+    zone.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const rect = zone.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / (rect.width || 1) - 0.5;
+        const ny = (event.clientY - rect.top) / (rect.height || 1) - 0.5;
+        for (const layer of layers) {
+          const depth = Number.parseFloat(layer.dataset.snsDepth ?? '0');
+          layer.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(
+            ny * depth
+          ).toFixed(1)}px, 0)`;
+        }
+      },
+      { passive: true },
+    );
+
+    zone.addEventListener(
+      'pointerleave',
+      () => {
+        for (const layer of layers) layer.style.transform = 'translate3d(0, 0, 0)';
+      },
+      { passive: true },
+    );
+  }
+
+  const store = window as unknown as { __snsHcBound?: boolean };
+  if (!store.__snsHcBound) {
+    store.__snsHcBound = true;
+    // astro:page-load fires on first load too (ClientRouter).
+    document.addEventListener('astro:page-load', initHeaderCards);
+  }
+  initHeaderCards();
+</script>
