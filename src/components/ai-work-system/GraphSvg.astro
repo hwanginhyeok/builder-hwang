@@ -1,0 +1,398 @@
+---
+// Renders one AI work system graph SVG from the shared graph module
+// (src/components/ai-work-system/graph.ts). Used by the system diagram
+// (desktop + mobile) and the compact header visual, so all three come from
+// one node list and one pulse timing.
+//
+// Motion: declarative SMIL only — <animateMotion> pulses along the drawn edge
+// paths (kit: motion-path) and a brief glow on the box a pulse reaches. The
+// clock is paused/resumed by graphFx (off-screen, hidden tab, reduced motion).
+// The diagram variant also draws its flow lines in on first view (kit:
+// svg-draw) and highlights connected lines on box hover/focus.
+import {
+  awsNodes,
+  awsEdges,
+  pulseWindow,
+  assertLayoutValid,
+  AWS_CYCLE_MS,
+  AWS_PULSE_DELAY_S,
+  type AwsLayout,
+  type AwsNodeLayout,
+} from './graph';
+
+interface NumStyle {
+  r: number;
+  fontSize: number;
+  pos: (l: AwsNodeLayout) => { cx: number; cy: number; ty: number };
+}
+
+interface Props {
+  layout: AwsLayout;
+  /** Unique id prefix for this svg instance (d / m / h). */
+  svgKey: string;
+  markerId: string;
+  variant: 'diagram' | 'header';
+  svgClass?: string;
+  ariaLabel?: string;
+  /** Diagram boxes accept keyboard focus to highlight connected lines. */
+  focusable?: boolean;
+  /** Draw the flow lines in on first view (diagram only). */
+  drawIn?: boolean;
+  numStyle?: NumStyle;
+  pulseR?: number;
+}
+
+const {
+  layout,
+  svgKey,
+  markerId,
+  variant,
+  svgClass,
+  ariaLabel,
+  focusable,
+  drawIn,
+  numStyle,
+  pulseR = 3,
+} = Astro.props;
+
+assertLayoutValid(layout, svgKey);
+
+const graphNodeById = new Map(awsNodes.map((n) => [n.id, n]));
+const graphNodeLabel = (id: string): string => graphNodeById.get(id)?.label ?? '';
+const graphNodeSub = (id: string): string => graphNodeById.get(id)?.sub ?? '';
+
+const edgeLabel = new Map(awsEdges.map((e) => [e.id, e.label ?? '']));
+
+const edges = Object.entries(layout.edges).map(([id, e], i) => ({ id, e, i }));
+
+const pulses = layout.pulses.map((id) => {
+  const win = pulseWindow(layout, id);
+  if (!win) throw new Error(`[aws:${svgKey}] pulse "${id}" has no window`);
+  return { id, win };
+});
+
+const durS = `${Math.round(AWS_CYCLE_MS / 1000)}s`;
+const beginS = `${AWS_PULSE_DELAY_S.toFixed(1)}s`;
+const pathId = (edgeId: string) => `aws-p-${svgKey}-${edgeId}`;
+
+const glowKeyTimes = (at: number): string => {
+  const pre = Math.max(0, at - 0.02).toFixed(3);
+  const peak = Math.min(at + 0.05, 1).toFixed(3);
+  const end = Math.min(at + 0.12, 1).toFixed(3);
+  return `0;${pre};${at};${peak};${end};1`;
+};
+
+const fmt = (n: number): string => `${n}`;
+---
+
+<svg
+  class:list={[
+    svgClass,
+    variant === 'diagram' ? 'aws-diagram' : 'aws-header-svg',
+    drawIn ? 'aws-draw' : '',
+  ]}
+  data-aws-anim
+  data-aws-focus={focusable ? '' : undefined}
+  viewBox={layout.viewBox}
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  role={variant === 'diagram' ? 'img' : undefined}
+  aria-label={variant === 'diagram' ? ariaLabel : undefined}
+  aria-hidden={variant === 'header' ? 'true' : undefined}
+  focusable={variant === 'header' ? 'false' : undefined}
+  font-family="inherit"
+>
+  <defs>
+    <marker
+      id={markerId}
+      viewBox="0 0 10 10"
+      refX="8"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 0 L10 5 L0 10 z" class="dg-arrow-head"></path>
+    </marker>
+  </defs>
+
+  <g class="aws-edges">
+    {
+      edges.map(({ id, e, i }) => (
+        <path
+          id={pathId(id)}
+          class={e.dashed ? 'dg-dash aws-dash' : 'dg-flow aws-edge'}
+          d={e.d}
+          data-edge={id}
+          data-from={e.from}
+          data-to={e.to}
+          stroke-width={e.dashed ? 1.4 : 1.6}
+          stroke-dasharray={e.dashed ? '4 4' : undefined}
+          pathLength={drawIn && !e.dashed ? 1 : undefined}
+          style={drawIn && !e.dashed ? `--aws-d: ${i * 70}ms` : undefined}
+          marker-end={e.dashed ? undefined : `url(#${markerId})`}
+        />
+      ))
+    }
+  </g>
+
+  {
+    variant === 'diagram' && (
+      <g class="aws-elabels">
+        {edges.map(({ id, e }) =>
+          e.labelX !== undefined && e.labelY !== undefined ? (
+            <text
+              class="dg-note aws-elabel"
+              data-edge={id}
+              x={e.labelX}
+              y={e.labelY}
+              text-anchor="middle"
+              font-size="12"
+            >
+              {edgeLabel.get(id)}
+            </text>
+          ) : null,
+        )}
+      </g>
+    )
+  }
+
+  <g class="aws-nodes">
+    {
+      Object.entries(layout.nodes).map(([id, l]) => {
+        const num = numStyle && l.num !== undefined ? numStyle.pos(l) : null;
+        return (
+          <g class="aws-node" data-node={id} tabindex={focusable ? 0 : undefined}>
+            <rect
+              class={l.soft ? 'dg-box-soft' : 'dg-box'}
+              x={fmt(l.x)}
+              y={fmt(l.y)}
+              width={fmt(l.w)}
+              height={fmt(l.h)}
+              rx={fmt(l.rx ?? 12)}
+            />
+            {l.glowAt !== undefined && (
+              <rect
+                class="aws-glow"
+                x={fmt(l.x)}
+                y={fmt(l.y)}
+                width={fmt(l.w)}
+                height={fmt(l.h)}
+                rx={fmt(l.rx ?? 12)}
+                opacity="0"
+              >
+                <animate
+                  attributeName="opacity"
+                  dur={durS}
+                  begin={beginS}
+                  repeatCount="indefinite"
+                  values="0;0;1;0;0;0"
+                  keyTimes={glowKeyTimes(l.glowAt)}
+                />
+              </rect>
+            )}
+            {num && (
+              <g>
+                <circle class="dg-num" cx={fmt(num.cx)} cy={fmt(num.cy)} r={fmt(numStyle!.r)} />
+                <text
+                  class="dg-num-text"
+                  x={fmt(num.cx)}
+                  y={fmt(num.ty)}
+                  text-anchor="middle"
+                  font-size={fmt(numStyle!.fontSize)}
+                  font-weight="700"
+                >
+                  {l.num}
+                </text>
+              </g>
+            )}
+            {l.titleY !== undefined && (
+              <text
+                class="dg-title"
+                x={fmt(l.labelX ?? l.x + l.w / 2)}
+                y={fmt(l.titleY)}
+                text-anchor={l.labelAnchor ?? 'middle'}
+                font-size={fmt(l.titleSize ?? 17)}
+                font-weight="700"
+              >
+                {l.label ?? graphNodeLabel(id)}
+              </text>
+            )}
+            {l.subY !== undefined && (l.sub ?? graphNodeSub(id)) && (
+              <text
+                class="dg-sub"
+                x={fmt(l.labelX ?? l.x + l.w / 2)}
+                y={fmt(l.subY)}
+                text-anchor={l.labelAnchor ?? 'middle'}
+                font-size={fmt(l.subSize ?? 14)}
+              >
+                {l.sub ?? graphNodeSub(id)}
+              </text>
+            )}
+            {l.subLines?.map((line, li) => (
+              <text
+                class="dg-sub"
+                x={fmt(l.labelX ?? l.x + l.w / 2)}
+                y={fmt(l.subLineYs?.[li] ?? l.subY ?? l.y + l.h / 2)}
+                text-anchor={l.labelAnchor ?? 'middle'}
+                font-size={fmt(l.subSize ?? 14)}
+              >
+                {line}
+              </text>
+            ))}
+          </g>
+        );
+      })
+    }
+  </g>
+
+  <g class="aws-pulses" aria-hidden="true">
+    {
+      pulses.map(({ id, win }) => (
+        <circle class="aws-pulse" r={fmt(pulseR)} cx="0" cy="0" opacity="0">
+          <animateMotion
+            dur={durS}
+            begin={beginS}
+            repeatCount="indefinite"
+            calcMode="linear"
+            keyPoints="0;0;1;1"
+            keyTimes={`0;${win.start};${win.end};1`}
+          >
+            <mpath href={`#${pathId(id)}`} xlink:href={`#${pathId(id)}`} />
+          </animateMotion>
+          <animate
+            attributeName="opacity"
+            dur={durS}
+            begin={beginS}
+            repeatCount="indefinite"
+            values="0;0;1;1;0;0"
+            keyTimes={`0;${win.start};${win.start};${win.end};${Math.min(win.end + 0.02, 1)};1`}
+          />
+        </circle>
+      ))
+    }
+  </g>
+</svg>
+
+<style>
+  /* Diagram token mapping (same values as the global .diagram rules) so the
+     header variant, which sits outside .diagram, reads the same tokens. */
+  .aws-header-svg .dg-box {
+    fill: var(--dg-surface);
+    stroke: var(--dg-line);
+  }
+
+  .aws-header-svg .dg-box-soft {
+    fill: var(--dg-surface-soft);
+    stroke: var(--dg-accent);
+  }
+
+  .aws-header-svg .dg-flow {
+    stroke: var(--dg-accent);
+  }
+
+  .aws-header-svg .dg-dash {
+    stroke: var(--dg-dash);
+  }
+
+  .aws-header-svg .dg-arrow-head {
+    fill: var(--dg-accent);
+  }
+
+  /* Pulse dots and the brief glow on the box a pulse reaches. */
+  .aws-pulse {
+    fill: var(--dg-accent);
+    filter: drop-shadow(0 0 5px var(--dg-accent));
+    pointer-events: none;
+  }
+
+  .aws-glow {
+    fill: var(--dg-accent);
+    fill-opacity: 0.13;
+    stroke: var(--dg-accent);
+    stroke-opacity: 0.7;
+    pointer-events: none;
+  }
+
+  /* Draw-in (kit: svg-draw). The hidden start state exists only under
+     html.bh-js, so with JavaScript off the full graph is visible at once.
+     The dash pattern is normalized by pathLength="1", so it only applies to
+     draw-in svgs (aws-draw). */
+  .aws-edge {
+    fill: none;
+    transition:
+      stroke-dashoffset 1s cubic-bezier(0.5, 0, 0.2, 1) var(--aws-d, 0ms),
+      opacity 0.22s ease,
+      stroke-width 0.22s ease,
+      filter 0.22s ease;
+  }
+
+  svg.aws-draw .aws-edge {
+    stroke-dasharray: 1.02;
+  }
+
+  .aws-dash {
+    fill: none;
+    transition: opacity 0.22s ease;
+  }
+
+  :global(html.bh-js) svg.aws-draw:not(.is-drawn) .aws-edge {
+    stroke-dashoffset: 1.02;
+  }
+
+  .aws-elabels {
+    transition: opacity 0.5s ease 0.55s;
+  }
+
+  :global(html.bh-js) svg.aws-draw:not(.is-drawn) .aws-elabels {
+    opacity: 0;
+  }
+
+  /* Hover or focus on a box highlights its incoming and outgoing lines. */
+  svg.is-picking .aws-edge,
+  svg.is-picking .aws-dash {
+    opacity: 0.22;
+  }
+
+  svg.is-picking .aws-elabels text {
+    opacity: 0.22;
+  }
+
+  svg.is-picking .aws-edge.is-hl-in,
+  svg.is-picking .aws-edge.is-hl-out {
+    opacity: 1;
+    stroke-width: 2.4;
+    filter: drop-shadow(0 0 5px var(--dg-accent));
+  }
+
+  svg.is-picking .aws-elabels text.is-hl-in,
+  svg.is-picking .aws-elabels text.is-hl-out {
+    opacity: 1;
+  }
+
+  .aws-node {
+    outline: none;
+    cursor: default;
+  }
+
+  .aws-node:focus-visible rect.dg-box,
+  .aws-node:focus-visible rect.dg-box-soft {
+    stroke: var(--dg-accent);
+    stroke-width: 1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aws-edge {
+      stroke-dashoffset: 0 !important;
+      transition: none;
+    }
+    .aws-elabels {
+      opacity: 1 !important;
+      transition: none;
+    }
+    .aws-pulse,
+    .aws-glow {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+// Compact node graph for the ai-work-system header-visual slot (card t780,
+// step 5): the same graph as the system diagram — one operator, one PM, many
+// workers — rendered from the shared graph module as nodes and pulses only,
+// no small text. It sits over the themed grid + glow backdrop and says what
+// the page is about before the first section is read.
+import GraphSvg from './GraphSvg.astro';
+import { AWS_HEADER } from './graph';
+---
+
+<div class="aws-header" data-aws-header-root>
+  <GraphSvg
+    layout={AWS_HEADER}
+    svgKey="h"
+    markerId="aws-arrow-h"
+    variant="header"
+    pulseR={2.5}
+  />
+</div>
+
+<style>
+  .aws-header {
+    width: 100%;
+  }
+
+  .aws-header-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 640px) {
+    .aws-header {
+      max-width: 360px;
+      margin: 0 auto;
+    }
+  }
+</style>
+
+<script>
+  import { initGraphFx } from './graphFx';
+
+  let handle: { dispose(): void } | null = null;
+
+  function boot(): void {
+    handle?.dispose();
+    handle = null;
+    const root = document.querySelector<HTMLElement>('[data-aws-header-root]');
+    if (root) handle = initGraphFx(root);
+  }
+
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', () => {
+    handle?.dispose();
+    handle = null;
+  });
+  if (document.readyState !== 'loading') boot();
+  else document.addEventListener('DOMContentLoaded', boot, { once: true });
+</script>
