@@ -1,0 +1,506 @@
+---
+import PlainPage from '../../layouts/PlainPage.astro';
+import { url } from '../../lib/url';
+import { intakeApiBase } from '../../lib/config';
+---
+
+<PlainPage
+  title="사전 문진표 · AI로 같이 만들기 · 빌더황"
+  description="1:1 수업 AI로 같이 만들기 사전 문진표."
+  noindex
+>
+  <section class="qn wrap" id="qn" data-api-base={intakeApiBase}>
+    <header class="qn-head">
+      <p class="kicker">사전 문진표</p>
+      <h1>3시간 수업을 준비하기 위한 문진표</h1>
+      <p class="lead">
+        간단하게 적어 주시면 됩니다. 필수 표시가 있는 질문은 꼭 적어 주세요.
+      </p>
+    </header>
+
+    <div id="qn-loading" class="qn-state" role="status" aria-live="polite">
+      문진표를 불러오는 중입니다…
+    </div>
+
+    <form id="qn-form" class="qn-form" hidden novalidate>
+      <p id="qn-notice" class="qn-notice" hidden></p>
+      <div id="qn-questions" class="qn-questions"></div>
+
+      <div class="qn-consent">
+        <label class="qn-check" for="qn-consent">
+          <input id="qn-consent" name="consent" type="checkbox" />
+          <span>
+            개인정보 수집·이용 안내를 확인했고 동의합니다.
+            <a href={url('/privacy/')} target="_blank" rel="noopener">개인정보 안내 보기</a>
+          </span>
+        </label>
+      </div>
+
+      <div class="hp-field" aria-hidden="true">
+        <label for="qn-hp">홈페이지</label>
+        <input id="qn-hp" name="hp" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <p id="qn-error" class="qn-error" role="alert" hidden></p>
+      <button id="qn-submit" class="qn-submit" type="submit">문진표 보내기</button>
+    </form>
+
+    <section id="qn-thanks" class="qn-thanks" hidden tabindex="-1">
+      <h2>문진표를 보내 주셨습니다.</h2>
+      <p>확인한 뒤 크몽 메시지로 연락드리겠습니다. 감사합니다.</p>
+    </section>
+
+    <noscript>
+      <p class="qn-error">
+        문진표를 작성하려면 브라우저에서 JavaScript를 켜 주세요. 어렵다면 크몽 메시지로 새 링크를 요청해 주세요.
+      </p>
+    </noscript>
+  </section>
+</PlainPage>
+
+<script>
+  type Question = {
+    id: string;
+    label: string;
+    hint?: string;
+    required?: boolean;
+    max?: number;
+  };
+
+  type FormResponse = {
+    ok?: boolean;
+    questions?: Question[];
+    submitted?: boolean;
+    error?: string;
+  };
+
+  type SubmitResponse = {
+    ok?: boolean;
+    error?: string;
+  };
+
+  const root = document.querySelector<HTMLElement>('#qn');
+
+  if (root) {
+    const apiBase = (root.dataset.apiBase ?? '').replace(/\/+$/, '');
+    const loading = document.getElementById('qn-loading') as HTMLElement;
+    const form = document.getElementById('qn-form') as HTMLFormElement;
+    const questionsEl = document.getElementById('qn-questions') as HTMLElement;
+    const noticeEl = document.getElementById('qn-notice') as HTMLElement;
+    const errorEl = document.getElementById('qn-error') as HTMLElement;
+    const consentEl = document.getElementById('qn-consent') as HTMLInputElement;
+    const hpEl = document.getElementById('qn-hp') as HTMLInputElement;
+    const submitBtn = document.getElementById('qn-submit') as HTMLButtonElement;
+    const thanksEl = document.getElementById('qn-thanks') as HTMLElement;
+
+    const token = (new URLSearchParams(window.location.search).get('t') ?? '').trim();
+
+    const NEW_LINK = '크몽 메시지로 새 링크를 요청해 주세요.';
+    const CONNECTION_ERROR = `서버에 연결하지 못했습니다. 잠시 후 다시 시도하거나 ${NEW_LINK}`;
+
+    const questions: { id: string; required: boolean; max: number }[] = [];
+
+    function showFatal(message: string): void {
+      loading.hidden = false;
+      loading.classList.add('is-error');
+      loading.textContent = message;
+      form.hidden = true;
+      thanksEl.hidden = true;
+    }
+
+    function showError(message: string): void {
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+    }
+
+    function hideError(): void {
+      errorEl.hidden = true;
+      errorEl.textContent = '';
+    }
+
+    function statusMessage(status: number): string {
+      if (status === 404) return `없는 문진표 링크입니다. ${NEW_LINK}`;
+      if (status === 410) return `기간이 지난 문진표 링크입니다. ${NEW_LINK}`;
+      if (status === 409) return '이미 판정이 끝난 문진표는 수정할 수 없습니다. 크몽 메시지로 문의해 주세요.';
+      if (status === 429) return '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.';
+      return '';
+    }
+
+    function renderQuestions(list: Question[]): void {
+      questionsEl.textContent = '';
+      questions.length = 0;
+
+      list.forEach((question, index) => {
+        const number = index + 1;
+        const fieldId = `ans-${number}`;
+        const hintId = `hint-${number}`;
+        const countId = `count-${number}`;
+        const max = typeof question.max === 'number' && question.max > 0 ? question.max : 600;
+        const required = Boolean(question.required);
+
+        const wrap = document.createElement('div');
+        wrap.className = 'qn-q';
+
+        const label = document.createElement('label');
+        label.className = 'qn-label';
+        label.htmlFor = fieldId;
+        label.textContent = `${number}. ${question.label}`;
+        if (required) {
+          const req = document.createElement('span');
+          req.className = 'qn-req';
+          req.textContent = '필수';
+          label.appendChild(req);
+        }
+
+        const hint = document.createElement('p');
+        hint.className = 'qn-hint';
+        hint.id = hintId;
+        hint.textContent = question.hint ?? '';
+        if (!hint.textContent) hint.hidden = true;
+
+        const textarea = document.createElement('textarea');
+        textarea.id = fieldId;
+        textarea.name = question.id;
+        textarea.maxLength = max;
+        textarea.rows = 3;
+        textarea.required = required;
+        textarea.setAttribute('aria-required', required ? 'true' : 'false');
+        textarea.setAttribute('aria-describedby', `${hintId} ${countId}`);
+
+        const count = document.createElement('span');
+        count.className = 'qn-count';
+        count.id = countId;
+        count.textContent = `0/${max}`;
+
+        textarea.addEventListener('input', () => {
+          count.textContent = `${textarea.value.length}/${max}`;
+          if (textarea.value.trim()) textarea.removeAttribute('aria-invalid');
+        });
+
+        wrap.append(label, hint, textarea, count);
+        questionsEl.appendChild(wrap);
+        questions.push({ id: question.id, required, max });
+      });
+    }
+
+    async function loadForm(): Promise<void> {
+      if (!token) {
+        showFatal(`문진표 링크가 올바르지 않습니다. ${NEW_LINK}`);
+        return;
+      }
+      if (!apiBase) {
+        showFatal(`문진표 서버가 설정되지 않았습니다. ${NEW_LINK}`);
+        return;
+      }
+
+      let response: Response;
+      try {
+        response = await fetch(`${apiBase}/lesson-q/api/form/${encodeURIComponent(token)}`, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store',
+        });
+      } catch {
+        showFatal(CONNECTION_ERROR);
+        return;
+      }
+
+      if (!response.ok) {
+        showFatal(
+          statusMessage(response.status) ||
+            `문진표를 불러오지 못했습니다. 잠시 후 다시 시도하거나 ${NEW_LINK}`,
+        );
+        return;
+      }
+
+      let data: FormResponse;
+      try {
+        data = (await response.json()) as FormResponse;
+      } catch {
+        showFatal(`문진표를 불러오지 못했습니다. 잠시 후 다시 시도하거나 ${NEW_LINK}`);
+        return;
+      }
+
+      if (!data.ok || !Array.isArray(data.questions) || data.questions.length === 0) {
+        showFatal(`문진표를 불러오지 못했습니다. 잠시 후 다시 시도하거나 ${NEW_LINK}`);
+        return;
+      }
+
+      renderQuestions(data.questions);
+      if (data.submitted) {
+        noticeEl.hidden = false;
+        noticeEl.textContent =
+          '이미 문진표를 보내셨습니다. 판정 전에 다시 보내면 이전 답변이 새 답변으로 바뀝니다.';
+      }
+      loading.hidden = true;
+      form.hidden = false;
+    }
+
+    async function submitForm(event: SubmitEvent): Promise<void> {
+      event.preventDefault();
+      hideError();
+
+      const answers: Record<string, string> = {};
+      const missing: number[] = [];
+      let firstMissing: HTMLTextAreaElement | null = null;
+
+      questions.forEach((question, index) => {
+        const textarea = document.getElementById(`ans-${index + 1}`) as HTMLTextAreaElement;
+        const value = textarea.value.trim();
+        answers[question.id] = value;
+        if (question.required && !value) {
+          missing.push(index + 1);
+          textarea.setAttribute('aria-invalid', 'true');
+          if (!firstMissing) firstMissing = textarea;
+        }
+      });
+
+      if (missing.length > 0) {
+        showError(`필수 항목(${missing.join(', ')}번)을 입력해 주세요.`);
+        (firstMissing as HTMLTextAreaElement | null)?.focus();
+        return;
+      }
+
+      if (!consentEl.checked) {
+        showError('개인정보 수집·이용 안내에 동의해 주세요.');
+        consentEl.focus();
+        return;
+      }
+
+      const body = {
+        answers,
+        consent: consentEl.checked,
+        hp: hpEl.value,
+      };
+
+      const label = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = '보내는 중…';
+
+      try {
+        const response = await fetch(`${apiBase}/lesson-q/api/submit/${encodeURIComponent(token)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+
+        let payload: SubmitResponse = {};
+        try {
+          payload = (await response.json()) as SubmitResponse;
+        } catch {
+          payload = {};
+        }
+
+        if (response.ok && payload.ok) {
+          form.hidden = true;
+          thanksEl.hidden = false;
+          thanksEl.focus();
+          window.scrollTo({ top: 0 });
+          return;
+        }
+
+        if (response.status === 400) {
+          showError(payload.error || '문진표를 보내지 못했습니다. 입력 내용을 확인해 주세요.');
+        } else if (
+          response.status === 404 ||
+          response.status === 410 ||
+          response.status === 409 ||
+          response.status === 429
+        ) {
+          showError(statusMessage(response.status));
+        } else {
+          showError(`문진표를 보내지 못했습니다. 잠시 후 다시 시도하거나 ${NEW_LINK}`);
+        }
+      } catch {
+        showError(CONNECTION_ERROR);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = label;
+      }
+    }
+
+    form.addEventListener('submit', (event) => {
+      void submitForm(event);
+    });
+
+    void loadForm();
+  }
+</script>
+
+<style is:global>
+  .qn {
+    max-width: 760px;
+    padding-top: 56px;
+    padding-bottom: 24px;
+  }
+  .qn-head h1 {
+    margin-bottom: 16px;
+  }
+  .qn-head .lead {
+    margin-bottom: 0;
+  }
+  .qn [hidden] {
+    display: none !important;
+  }
+  .qn-state {
+    margin-top: 32px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink-soft);
+  }
+  .qn-state.is-error {
+    border-color: #e5b8b3;
+    background: #fdf3f2;
+    color: #8c2f27;
+    font-weight: 600;
+  }
+  .qn-form {
+    margin-top: 32px;
+  }
+  .qn-notice {
+    margin: 0 0 24px;
+    padding: 14px 16px;
+    border: 1px solid #d9e2d3;
+    border-radius: 10px;
+    background: #f4f8f2;
+    color: #294d36;
+    font-size: 14px;
+  }
+  .qn-q {
+    margin-bottom: 28px;
+  }
+  .qn-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .qn-req {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 12px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .qn-hint {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .qn-q textarea {
+    display: block;
+    width: 100%;
+    min-height: 84px;
+    padding: 12px 14px;
+    border: 1px solid #c9c5ba;
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--ink);
+    font: inherit;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .qn-q textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  .qn-q textarea[aria-invalid='true'] {
+    border-color: #a23b32;
+  }
+  .qn-count {
+    display: block;
+    margin-top: 4px;
+    text-align: right;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .qn-consent {
+    margin: 8px 0 12px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  .qn-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .qn-check input {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    accent-color: var(--accent);
+  }
+  .qn-check a {
+    color: var(--accent-ink);
+  }
+  .hp-field {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .qn-error {
+    margin: 0 0 16px;
+    padding: 14px 16px;
+    border: 1px solid #e5b8b3;
+    border-radius: 10px;
+    background: #fdf3f2;
+    color: #8c2f27;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .qn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 22px;
+    border: 1px solid var(--btn-bg);
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .qn-submit:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+  .qn-thanks {
+    margin-top: 32px;
+    padding: 28px 24px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .qn-thanks h2 {
+    margin-bottom: 10px;
+  }
+  .qn-thanks p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 760px) {
+    .qn {
+      padding-top: 36px;
+    }
+  }
+</style>

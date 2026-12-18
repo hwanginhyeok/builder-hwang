@@ -1,0 +1,177 @@
+---
+import PlainPage from '../../../layouts/PlainPage.astro';
+import { url } from '../../../lib/url';
+import { lessonTopics, toolboxTopic } from '../../../data/lesson-topics';
+---
+
+<PlainPage
+  title="수업 주제 11선 · AI로 같이 만들기 · 빌더황"
+  description="1:1 수업 AI로 같이 만들기에서 같이 만들어 볼 수 있는 주제 11가지와 9부 도구 상자. 주제별 한 줄 설명과 단계별 예시 화면."
+>
+  <article class="topics-page">
+    <header class="topics-hero">
+      <div class="wrap">
+        <p class="kicker">AI로 같이 만들기 · 수업 주제</p>
+        <h1>수업에서 같이 만드는 주제 11선</h1>
+        <p class="lead">
+          만들고 싶은 것에 가까운 주제를 골라 수업에서 함께 만듭니다. 각 주제마다 한 줄 설명과 단계별 예시
+          화면을 준비했습니다.
+        </p>
+        <div class="topics-actions">
+          <a class="btn ghost" href={url('/class/')}>수업 소개로 돌아가기</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap topics-body">
+      <section aria-labelledby="topics-11">
+        <h2 id="topics-11" class="section-label">주제 11선</h2>
+        <div class="topics-grid">
+          {
+            lessonTopics.map((topic, i) => (
+              <article class="topic-card">
+                <div class="topic-media">
+                  <img
+                    src={url(topic.image)}
+                    alt={topic.imageAlt}
+                    width="1080"
+                    height="630"
+                    loading={i < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </div>
+                <div class="topic-body">
+                  <span class="topic-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{topic.title}</h3>
+                  <p>{topic.line}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <p class="topics-disclaimer">
+          거래 그룹 두 주제(매매 일지, 모의 매매 봇)는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다. 데이터는
+          전부 가상입니다.
+        </p>
+      </section>
+
+      <section class="toolbox" aria-labelledby="topics-toolbox">
+        <h2 id="topics-toolbox" class="section-label">9부 도구 상자</h2>
+        <article class="topic-card topic-card--wide">
+          <div class="topic-media">
+            <img
+              src={url(toolboxTopic.image)}
+              alt={toolboxTopic.imageAlt}
+              width="1080"
+              height="630"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="topic-body">
+            <h3>{toolboxTopic.title}</h3>
+            <p>{toolboxTopic.line}</p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </article>
+</PlainPage>
+
+<style>
+  .topics-hero {
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .topics-hero .lead {
+    margin-bottom: 0;
+  }
+  .topics-actions {
+    margin-top: 24px;
+  }
+  .topics-body {
+    padding-top: 40px;
+  }
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .topic-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .topic-media {
+    background: var(--img-bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .topic-media img {
+    width: 100%;
+    height: auto;
+  }
+  .topic-body {
+    padding: 18px 20px 20px;
+  }
+  .topic-num {
+    display: block;
+    color: var(--kicker-ink);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .topic-body h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .topic-body p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .topics-disclaimer {
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .toolbox {
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+  }
+  .topic-card--wide {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: stretch;
+  }
+  .topic-card--wide .topic-media {
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .topic-card--wide .topic-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 26px;
+  }
+  @media (max-width: 860px) {
+    .topics-grid {
+      grid-template-columns: 1fr;
+    }
+    .topic-card--wide {
+      grid-template-columns: 1fr;
+    }
+    .topic-card--wide .topic-media {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 760px) {
+    .topics-hero {
+      padding: 44px 0 32px;
+    }
+  }
+</style>

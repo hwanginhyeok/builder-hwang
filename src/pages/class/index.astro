@@ -1,0 +1,444 @@
+---
+import PlainPage from '../../layouts/PlainPage.astro';
+import { url } from '../../lib/url';
+
+const kmongUrl = 'https://kmong.com/gig/906399';
+
+const perks = [
+  '회사 업무(보고서, 통계 정리, 반복 작업)를 AI로 자동화해 보고 싶은 직장인',
+  '홍보용 사이트, 소개 페이지, 블로그 도우미 같은 걸 직접 만들어 두고 싶은 1인 사장님',
+  '배우고 싶은데 뭘 모르는지도 모르는 상태에서 시작하고 싶은 분',
+];
+
+const steps = [
+  {
+    num: '01',
+    title: '문의',
+    body: '크몽 메시지로 만들고 싶은 것에 대해 먼저 이야기를 나눕니다. 모든 안내와 연락은 크몽 메시지로만 드립니다.',
+  },
+  {
+    num: '02',
+    title: '문진표',
+    body: '보내 드린 문진표로 "만들고 싶은 것 하나"와 "어떻게 되면 완성인지"를 정합니다. 답변을 바탕으로 3시간 안에 되는 일인지 판정하고, 세션 전날 구조도와 개념 목록을 보내 드립니다.',
+  },
+  {
+    num: '03',
+    title: '확정',
+    body: '크몽에서 주문한 뒤 메시지로 장소와 시간을 합의합니다. 서울 잠실·강남·왕십리·용산 권역에서 주말(토·일) 중심, 10:00–19:00 안에서 맞춥니다.',
+  },
+  {
+    num: '04',
+    title: '수업',
+    body: '3시간 동안 구조도를 따라가며 꼭 알아야 할 개념을 설명하고, 구매자님 노트북에서 직접 타이핑하며 같이 만듭니다. 도구 설치까지 포함이라 준비도 수업입니다.',
+  },
+  {
+    num: '05',
+    title: '정리',
+    body: '완성 확인, 만든 것을 구매자님 git 저장소에 올리기, 강의용 계정 로그아웃, 혼자 다시 반복하는 방법 안내와 자료 전달로 마무리합니다.',
+  },
+];
+
+const faqs = [
+  {
+    q: '코딩을 전혀 못해도 되나요?',
+    a: '네. 코드를 외우는 게 아니라 AI에게 시키는 법을 배우는 시간입니다. 문진표로 시작 가능한지 먼저 판정합니다.',
+  },
+  {
+    q: '어떤 AI 도구를 쓰나요?',
+    a: '만들려는 것에 따라 ChatGPT(Codex) 또는 Claude(Claude Code)를 씁니다. 수업 중에는 강의용 계정으로 진행하므로 미리 구독하지 않아도 됩니다. 수업이 끝나면 강의용 계정은 로그아웃하고, 혼자 이어가실 때는 본인 구독(월 $20 안팎)으로 git 저장소를 받아 그대로 쓰시면 됩니다.',
+  },
+  {
+    q: '무엇을 만들 수 있나요?',
+    a: '사이트·소개 페이지, 업무 자동화, 간단한 봇, 콘텐츠 파이프라인, 엑셀·문서 자동화 중 "하나"를 고릅니다. 문진표에서 완성 기준까지 같이 정합니다.',
+  },
+  {
+    q: '3시간 안에 안 끝나면요?',
+    a: '합의된 것 하나를 끝내기 위해 최대 1시간 무료 연장합니다. 그래도 남는 일은 다음 단계를 문서로 남겨 드립니다.',
+  },
+  {
+    q: '장소와 시간은 어떻게 정하나요?',
+    a: '주문 후 크몽 메시지로 잠실·강남·왕십리·용산 권역에서 합의합니다. 주말 위주, 시간대는 협의 가능합니다.',
+  },
+  {
+    q: '환불은 되나요?',
+    a: '시작 전 전액 가능. 시작 후 30분 이내 합의 불일치 시 협의 환불을 시작점으로 삼습니다. 아래 "취소 · 환불 · 일정 변경"을 참고해 주세요.',
+  },
+  {
+    q: '수업을 녹화해 주시나요?',
+    a: '기본은 아닙니다. 요청하시면 구매자 화면만 녹화해 24시간 내 크몽 메시지로 보내고 14일 뒤 삭제합니다.',
+  },
+  {
+    q: '끝나고 나면 혼자 할 수 있나요?',
+    a: '만든 것은 수업에서 구매자님 git 저장소에 올려 둡니다. 본인 AI 구독을 하나 만들면 그 저장소를 받아 그대로 이어서 만들 수 있습니다. 구조도, 개념 목록, 다시 반복하는 순서 가이드도 24시간 내 전달합니다.',
+  },
+];
+---
+
+<PlainPage
+  title="AI로 같이 만들기 · 1:1 대면 레슨 · 빌더황"
+  description="만들고 싶은 것 하나를 정해서 3시간 동안 두 사람이 같이 만드는 1:1 대면 레슨. 문의부터 정리까지의 진행 방식, 장소, 준비물 안내."
+>
+  <article class="lesson">
+    <header class="lesson-hero">
+      <div class="wrap">
+        <p class="kicker">1:1 대면 레슨 · 3시간</p>
+        <h1>AI로 같이 만들기</h1>
+        <p class="lead">
+          만들고 싶은 것 하나를 정해서, 3시간 동안 두 사람이 같이 만듭니다.
+          수업 전 문진표로 범위를 정하고, 세션 전날 구조도를 보내 드립니다.
+        </p>
+        <div class="lesson-actions">
+          <a class="btn primary" href={kmongUrl} target="_blank" rel="noopener noreferrer">
+            크몽에서 문의하고 주문하기
+          </a>
+          <a class="btn ghost" href={url('/class/topics/')}>수업 주제 11선 보기</a>
+        </div>
+        <p class="lesson-note">
+          주문과 결제는 크몽 상품 페이지에서만 받습니다. 모든 안내와 연락도 크몽 메시지로 드립니다.
+        </p>
+      </div>
+    </header>
+
+    <div class="wrap lesson-body">
+      <dl class="lesson-facts">
+        <div>
+          <dt>수업 시간</dt>
+          <dd>3시간 대면 1:1<br />필요하면 최대 1시간 무료 연장</dd>
+        </div>
+        <div>
+          <dt>장소</dt>
+          <dd>서울 잠실 · 강남 · 왕십리 · 용산 권역</dd>
+        </div>
+        <div>
+          <dt>진행</dt>
+          <dd>문의 → 문진표 → 확정 → 수업 → 정리</dd>
+        </div>
+        <div>
+          <dt>주문 채널</dt>
+          <dd>크몽 상품 페이지</dd>
+        </div>
+      </dl>
+
+      <section class="lesson-section">
+        <h2>이런 분께 맞습니다</h2>
+        <ul class="lesson-list">
+          {perks.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <section class="lesson-section">
+        <h2>진행 방식</h2>
+        <ol class="lesson-steps">
+          {
+            steps.map((step) => (
+              <li>
+                <span class="lesson-step-num" aria-hidden="true">{step.num}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="lesson-section">
+        <h2>수업에서 다루는 주제</h2>
+        <p>
+          만들고 싶은 것에 가까운 주제를 골라 수업에서 같이 만들 수 있습니다. 콘텐츠·발행·AI 팀·거래·서비스
+          주제 11가지와 9부 도구 상자를 함께 정리해 두었습니다.
+        </p>
+        <p class="lesson-link-row">
+          <a class="btn ghost" href={url('/class/topics/')}>주제와 예시 화면 보기</a>
+        </p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>장소와 시간</h2>
+        <p>
+          장소는 서울(잠실 · 강남 · 왕십리 · 용산 권역)이며, 정확한 장소와 시간은 주문 후 크몽 메시지로
+          합의합니다. 주말(토·일) 중심으로 10:00–19:00 안에서 협의합니다.
+        </p>
+        <p>
+          카페 이용 시 각자 음료 1건을 주문합니다. 스터디룸 대관비가 드는 날은 예약 전에 정확한 금액을 먼저
+          안내하고 실비로만 받습니다. 결제 전 개인 연락처 공유는 크몽 규정상 금지이므로 모든 안내는 크몽
+          메시지로 드립니다.
+        </p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>준비물</h2>
+        <ul class="lesson-list">
+          <li>노트북(Windows 또는 macOS)과 충전기</li>
+          <li>GitHub 계정 (없으면 수업에서 같이 만듭니다)</li>
+          <li>문진표 답변 (주문 후 크몽 메시지로 보내 드립니다)</li>
+          <li>
+            AI 도구 계정은 따로 준비하지 않아도 됩니다. 수업 중에는 강의용 계정으로 진행하고, 수업이 끝나면
+            로그아웃합니다. 수업 뒤 혼자 이어가려면 본인 구독 하나(월 $20 안팎)가 필요합니다.
+          </li>
+        </ul>
+      </section>
+
+      <section class="lesson-section">
+        <h2>가격</h2>
+        <div class="lesson-prices">
+          <div class="lesson-price">
+            <h3>오픈 특가</h3>
+            <p class="lesson-price-num">199,000원</p>
+            <p>3시간 대면 1:1 세션 전체 + 세션 후 자료 전달</p>
+            <p class="lesson-price-note">2026-12-31까지 판매합니다.</p>
+          </div>
+          <div class="lesson-price">
+            <h3>기본</h3>
+            <p class="lesson-price-num">249,000원</p>
+            <p>3시간 대면 1:1 세션 전체 + 세션 후 자료 전달</p>
+            <p class="lesson-price-note">오픈 기간 종료 후 판매하는 패키지입니다.</p>
+          </div>
+        </div>
+        <p>
+          세션은 3시간입니다. 시작 전에 합의한 것 하나를 끝내기 위해 필요하면 최대 1시간 추가 연장합니다(추가
+          요금 없음). 연장해도 끝나지 않는 큰 일은 세션 전에 문진표 단계에서 나눠서 안내합니다.
+        </p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>녹화 안내</h2>
+        <p>
+          기본은 녹화 없이 진행합니다. 원하시면 요청 시점에 말씀해 주세요. 구매자님 화면만 녹화해 24시간 내
+          크몽 메시지로 전달하고, 사본은 14일 뒤 삭제합니다.
+        </p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>취소 · 환불 · 일정 변경</h2>
+        <ul class="lesson-list">
+          <li>세션 시작 전: 전액 취소·환불 가능합니다.</li>
+          <li>
+            시작 후 30분 이내에 "문진표에서 합의한 것과 다르다"고 판단되면 그 시점까지 진행분과 합의 내용을
+            근거로 환불 규모를 협의해 드립니다.
+          </li>
+          <li>세션 시작 24시간 전까지: 일정 변경 1회 무료</li>
+          <li>24시간 이내 취소·노쇼: 재예약 기회 1회 무료 제공 (그 이후는 협의)</li>
+          <li>표시·광고와 다르게 진행된 경우 전자상거래법 기준이 그대로 적용됩니다.</li>
+        </ul>
+      </section>
+
+      <section class="lesson-section">
+        <h2>자주 묻는 질문</h2>
+        <div class="lesson-faq">
+          {
+            faqs.map((faq) => (
+              <details>
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="lesson-cta">
+        <h2>문의하고 주문하기</h2>
+        <p>
+          문의와 주문은 크몽 상품 페이지에서 받습니다. 주문 후 보내 드리는 문진표로 만들고 싶은 것 하나와 완성
+          기준을 정해 주세요.
+        </p>
+        <div class="lesson-actions">
+          <a class="btn primary" href={kmongUrl} target="_blank" rel="noopener noreferrer">
+            크몽 상품 페이지 열기
+          </a>
+          <a class="btn ghost" href={url('/privacy/')}>개인정보 안내</a>
+        </div>
+      </section>
+    </div>
+  </article>
+</PlainPage>
+
+<style>
+  .lesson-hero {
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .lesson-hero h1 {
+    margin-bottom: 20px;
+  }
+  .lesson-hero .lead {
+    margin-bottom: 0;
+  }
+  .lesson-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .lesson-note {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .lesson-body {
+    padding-top: 40px;
+  }
+  .lesson-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 0 0 48px;
+  }
+  .lesson-facts div {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .lesson-facts dt {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .lesson-facts dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .lesson-section {
+    max-width: 760px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+  .lesson-section h2 {
+    margin-bottom: 16px;
+  }
+  .lesson-section p,
+  .lesson-section li {
+    color: var(--ink-soft);
+  }
+  .lesson-list {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+  .lesson-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+  }
+  .lesson-steps li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .lesson-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .lesson-steps h3 {
+    font-size: 18px;
+    margin: 2px 0 4px;
+  }
+  .lesson-steps p {
+    margin: 0;
+    font-size: 15px;
+  }
+  .lesson-link-row {
+    margin-top: 18px;
+  }
+  .lesson-prices {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .lesson-price {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .lesson-price h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .lesson-price p {
+    margin: 0 0 6px;
+    font-size: 14px;
+  }
+  .lesson-price-num {
+    font-size: 24px !important;
+    font-weight: 700;
+    color: var(--ink) !important;
+  }
+  .lesson-price-note {
+    color: var(--muted) !important;
+    margin-bottom: 0 !important;
+  }
+  .lesson-faq {
+    display: grid;
+    gap: 8px;
+  }
+  .lesson-faq details {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 18px;
+    background: var(--surface);
+  }
+  .lesson-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+  .lesson-faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .lesson-faq summary::after {
+    content: '+';
+    float: right;
+    color: var(--muted);
+  }
+  .lesson-faq details[open] summary::after {
+    content: '−';
+  }
+  .lesson-faq p {
+    margin: 12px 0 0;
+    font-size: 15px;
+  }
+  .lesson-cta {
+    max-width: 760px;
+    padding: 36px 0 8px;
+    border-top: 1px solid var(--line);
+  }
+  .lesson-cta h2 {
+    margin-bottom: 12px;
+  }
+  .lesson-cta p {
+    color: var(--ink-soft);
+  }
+  @media (max-width: 760px) {
+    .lesson-hero {
+      padding: 44px 0 32px;
+    }
+    .lesson-facts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .lesson-prices {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 420px) {
+    .lesson-facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
