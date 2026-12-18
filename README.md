@@ -7,3 +7,4 @@ Each project page follows one form: problem -> system -> flow (input, intermedia
 - Plan card: `~/Workspace/project-manager/plans/t768-homepage-project-showcase.md`.
 - Home motion and 3D design, guards and bundle: `docs/motion-design.md`.
 - Private until the operator has reviewed every page. No company or client material, no secrets, no customer data.
+- Lesson pages (`/class/`, `/class/topics/`, `/questionnaire/`, `/privacy/`), API config and the local mock: `docs/lesson-pages.md`.
