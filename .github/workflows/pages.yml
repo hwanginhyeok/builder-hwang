@@ -1,0 +1,52 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Require PUBLIC_INTAKE_API_BASE
+        env:
+          PUBLIC_INTAKE_API_BASE: ${{ vars.PUBLIC_INTAKE_API_BASE }}
+        run: |
+          if [ -z "$PUBLIC_INTAKE_API_BASE" ]; then
+            echo "::error::Repository variable PUBLIC_INTAKE_API_BASE is empty. Set it under Settings > Secrets and variables > Actions > Variables (public intake API origin) before deploying."
+            exit 1
+          fi
+      - run: npm ci
+      - name: Build
+        env:
+          BASE_PATH: /builder-hwang
+          PUBLIC_INTAKE_API_BASE: ${{ vars.PUBLIC_INTAKE_API_BASE }}
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
