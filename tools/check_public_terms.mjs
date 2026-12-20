@@ -26,15 +26,23 @@ function* walk(dir) {
   }
 }
 
-function scan(root, terms) {
+function scan(root, terms, allowedOrigin) {
   const files = [...walk(root)].sort();
   const hits = [];
   let hasHtml = false;
+  let allowedCount = 0;
   for (const file of files) {
     const suffix = path.extname(file).toLowerCase();
     if (suffix === '.html') hasHtml = true;
     if (!TEXT_SUFFIXES.has(suffix)) continue;
-    const text = fs.readFileSync(file, 'utf8');
+    let text = fs.readFileSync(file, 'utf8');
+    if (allowedOrigin) {
+      const parts = text.split(allowedOrigin);
+      if (parts.length > 1) {
+        allowedCount += parts.length - 1;
+        text = parts.join('');
+      }
+    }
     for (const term of terms) {
       const global = new RegExp(term.source, term.flags.includes('g') ? term.flags : `${term.flags}g`);
       for (const match of text.matchAll(global)) {
@@ -47,7 +55,7 @@ function scan(root, terms) {
       }
     }
   }
-  return { hits, hasHtml };
+  return { hits, hasHtml, allowedCount };
 }
 
 function main(argv) {
@@ -57,7 +65,11 @@ function main(argv) {
     console.log(`public-terms gate: ${dist} does not exist; build first`);
     return 2;
   }
-  const { hits, hasHtml } = scan(dist, loadTerms(termsFile));
+  const allowedOrigin = process.env.PUBLIC_INTAKE_API_BASE || '';
+  const { hits, hasHtml, allowedCount } = scan(dist, loadTerms(termsFile), allowedOrigin);
+  if (allowedOrigin) {
+    console.log(`allowed: PUBLIC_INTAKE_API_BASE origin (${allowedCount} occurrence(s))`);
+  }
   if (!hasHtml) {
     console.log(`public-terms gate: no built HTML under ${dist}; build first`);
     return 2;

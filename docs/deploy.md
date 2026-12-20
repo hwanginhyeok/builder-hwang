@@ -63,4 +63,7 @@ node tools/check_public_terms.mjs dist
 Exit `0` means clean, `1` prints each hit with its file and 40-character
 context, and `2` means `dist/` has no built HTML yet. Add a new line to
 `tools/forbidden-terms.txt` (one case-insensitive regex, `#` comments allowed)
-when a new internal term must be blocked.
+when a new internal term must be blocked. When `PUBLIC_INTAKE_API_BASE` is set,
+the gate exempts exact occurrences of that origin (the questionnaire reads it at
+runtime) and prints the allowed occurrence count without the value; any other
+`.ts.net` or `tailnet` hit still fails.
