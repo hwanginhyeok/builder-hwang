@@ -37,6 +37,8 @@ jobs:
           BASE_PATH: /builder-hwang
           PUBLIC_INTAKE_API_BASE: ${{ vars.PUBLIC_INTAKE_API_BASE }}
         run: npm run build
+      - name: Check public terms
+        run: node tools/check_public_terms.mjs dist
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

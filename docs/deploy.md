@@ -39,3 +39,28 @@ BASE_PATH=/builder-hwang PUBLIC_INTAKE_API_BASE=https://example.invalid npm run 
 
 Then check that every root-relative `href` and `src` in `dist/**/*.html`
 starts with `/builder-hwang/`.
+
+## Public-terms gate
+
+The workflow runs `node tools/check_public_terms.mjs dist` after the build and
+before uploading the Pages artifact, so a hit fails the deploy. The gate scans
+text files in `dist/` (`.html`, `.xml`, `.txt`, `.json`, `.js`, `.mjs`, `.css`,
+`.svg`) case-insensitively against `tools/forbidden-terms.txt`: internal repo
+names and paths (`project-manager:`, `sns-studio:`, `plans/`, `records/`,
+`app/public`, `01_content`, `02_screens`, `06_design`, `01_system`), internal
+task ids (`t768`, `t474`), tool names (`launchctl`, `lt_ops_monitor`), pasted
+plan-card markers (`## Goal`, `Accept gates`, `Must not appear`,
+`plan_approved_note`, `운영자 요청 원문`), local paths (`/Users/`,
+`~/Workspace`), internal hosts (`tailnet`, `.ts.net`) and company names
+(`companyhih2`, `GINT`).
+
+Run it locally after a build:
+
+```sh
+node tools/check_public_terms.mjs dist
+```
+
+Exit `0` means clean, `1` prints each hit with its file and 40-character
+context, and `2` means `dist/` has no built HTML yet. Add a new line to
+`tools/forbidden-terms.txt` (one case-insensitive regex, `#` comments allowed)
+when a new internal term must be blocked.

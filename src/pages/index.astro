@@ -77,11 +77,21 @@ const demoSummaries: Record<string, string> = {
         <p class="section-label">프로젝트</p>
         <div class="bh-project-grid">
           {
-            projectCards.map((card, i) =>
-              card.slug ? (
+            projectCards.map((card, i) => {
+              const href = card.slug
+                ? url(`/projects/${card.slug}/`)
+                : card.href
+                  ? url(card.href)
+                  : null;
+              const summary = card.slug ? demoSummaries[card.slug] : undefined;
+              return href ? (
                 <a
-                  class:list={['card', 'bh-card', { 'bh-card--wide': i === 0 }]}
-                  href={url(`/projects/${card.slug}/`)}
+                  class:list={[
+                    'card',
+                    'bh-card',
+                    { 'bh-card--wide': i === 0, 'bh-card--lesson': !card.cardMedia },
+                  ]}
+                  href={href}
                   data-tilt
                   data-reveal
                 >
@@ -96,13 +106,18 @@ const demoSummaries: Record<string, string> = {
                     </span>
                   )}
                   <span class="bh-card-body">
-                    <span class="name" transition:name={`bh-title-${card.slug}`}>
+                    <span
+                      class="name"
+                      transition:name={card.slug ? `bh-title-${card.slug}` : undefined}
+                    >
                       {card.name}
                     </span>
                     <p class="tagline">{card.tagline}</p>
-                    <span class="card-foot">
-                      <span class="badge summary">{demoSummaries[card.slug] ?? ''}</span>
-                    </span>
+                    {summary && (
+                      <span class="card-foot">
+                        <span class="badge summary">{summary}</span>
+                      </span>
+                    )}
                   </span>
                   <span class="bh-card-glow" aria-hidden="true" />
                 </a>
@@ -113,8 +128,8 @@ const demoSummaries: Record<string, string> = {
                     <span class="badge unknown">준비 중</span>
                   </span>
                 </div>
-              ),
-            )
+              );
+            })
           }
         </div>
       </div>

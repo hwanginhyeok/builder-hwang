@@ -16,22 +16,22 @@ export const snsStudio: Project = {
       title: '재료 수집',
       body: '주제를 정하면 먼저 재료를 모읍니다. 이 주제(우주 데이터센터)는 숫자 하나하나를 출처 문서에서 직접 확인했고, 확인한 것과 못 한 것을 구분해 표시했습니다.',
       artifact: {
-        code: '# t474 dc-critic: independent critique of the space-DC thermal and power constants\nSource tags: **[opened]** = I opened the document and read the number; **[snippet]** = seen only in a search\nresult, not opened (treat as unverified); **[calc]** = my own derivation, equations in the script.',
+        code: '# dc-critic: independent critique of the space-DC thermal and power constants\nSource tags: **[opened]** = I opened the document and read the number; **[snippet]** = seen only in a search\nresult, not opened (treat as unverified); **[calc]** = my own derivation, equations in the script.',
         codeLang: 'markdown',
         caption:
           '재료 조사 기록의 머리말. 문서를 직접 연 경우와 검색 결과로만 본 경우를 구분하고, 못 연 문서의 숫자는 미검증으로 취급합니다.',
-        source: 'sns-studio: 01_content/11_x-articles/attachments/7_space-dc-critique.md',
+        source: '내부 작업 기록(발췌)',
       },
     },
     {
       title: '정리·판단',
       body: '모은 숫자가 글 한 편으로 정리됩니다. 모든 숫자는 계산 프로그램 출력값만 쓰고, 출처 표시 규칙을 붙입니다. 다른 워커가 같은 계산을 다시 해 검증했고, 제목은 운영자가 직접 정했습니다.',
       artifact: {
-        code: '# 우주 데이터센터 / 돈이 귀한 고금리 환경에서 시간도 금. 돈도 금. 안 짓고 우주로 가버려\n\n> 초안 v7 (t474, 2026-10-31). 제목 운영자 확정. 문제·단위가 바뀌면 줄을 바꿈.\n> v7: 공학 상수와 온도 변수를 다른 워커가 독립 검증한 결과(`attachments/7_space-dc-critique.md`)를 반영. 발사비는 머스크 목표 kg당 $100~200으로 고정.\n> 본문은 핵심식만, 공학 분석 전체는 유첨. 숫자는 모두 `attachments/7_space-dc-model.py` 출력값, 차트는 `attachments/7_space-dc-charts.py`.\n> [표준] 물리 상수 · [확인] 1차 출처 본문 열람 · [발췌] 1차 출처 검색 발췌 · [2차] 보도·판매처 · [가정] 우리가 정한 값 · [계산] 직접 계산\n\n## 1. 이슈\n## 2. 풀어야 할 문제 - 해결책\n## 3. 왜 중요한가\n## 4. 해결\n## 5. 판정',
+        code: '# 우주 데이터센터 / 돈이 귀한 고금리 환경에서 시간도 금. 돈도 금. 안 짓고 우주로 가버려\n\n> 초안 v7 (2026-10-31). 제목 운영자 확정. 문제·단위가 바뀌면 줄을 바꿈.\n> v7: 공학 상수와 온도 변수를 다른 워커가 독립 검증한 결과를 반영. 발사비는 머스크 목표 kg당 $100~200으로 고정.\n> 본문은 핵심식만, 공학 분석 전체는 유첨. 숫자는 모두 계산 프로그램 출력값, 차트는 차트 프로그램 출력값.\n> [표준] 물리 상수 · [확인] 1차 출처 본문 열람 · [발췌] 1차 출처 검색 발췌 · [2차] 보도·판매처 · [가정] 우리가 정한 값 · [계산] 직접 계산\n\n## 1. 이슈\n## 2. 풀어야 할 문제 - 해결책\n## 3. 왜 중요한가\n## 4. 해결\n## 5. 판정',
         codeLang: 'markdown',
         caption:
           '만들어진 글의 머리말과 목차. 출처 표시 규칙(여섯 종류)과 숫자의 출처(계산 프로그램)가 글 맨 위에 적힙니다.',
-        source: 'sns-studio: 01_content/11_x-articles/7_space-datacenter-article.md',
+        source: '내부 작업 기록(발췌)',
       },
     },
     {
@@ -45,7 +45,7 @@ export const snsStudio: Project = {
         imageHeight: 720,
         caption:
           '실제로 게시된 영상의 썸네일. 영상이 계산한 판 면적(479제곱미터)을 담았습니다. 2026-11-02에 게시됐습니다.',
-        source: 'sns-studio: records/youtube/2026-11_ep1-space-datacenter/out/thumbnail.png',
+        source: '발행 기록(발췌)',
       },
     },
     {
@@ -56,7 +56,7 @@ export const snsStudio: Project = {
         codeLang: 'json',
         caption:
           '대기열의 실제 항목 하나(필드 발췌, 초 단위 이하 생략). 초안이 만들어진 뒤 승인 카드가 발송되고(notified_at), 사람이 판정하기 전까지 상태가 대기로 남습니다. 이 항목은 26분 뒤 사람이 승인해 게시됐습니다. 항목의 제목·본문·번호는 비공개라 가렸습니다.',
-        source: 'sns-studio: 대기열 저장소의 실제 초안 레코드 (비공개 값 가림)',
+        source: '실제 운영 기록(발췌, 비공개 값 가림)',
       },
     },
     {
@@ -67,7 +67,7 @@ export const snsStudio: Project = {
         codeLang: 'python',
         caption:
           '승인 카드를 만드는 실제 코드 발췌. 승인 토큰은 발급된 것만 쓸 수 있고, 지금까지 승인 토큰 2,577개가 발급돼 2,515개가 사용됐습니다(2026-12-12 실측).',
-        source: 'sns-studio: bot/sns_bot.py (승인 카드 버튼 발췌)',
+        source: '실제 운영 코드(발췌)',
       },
     },
     {
@@ -81,8 +81,7 @@ export const snsStudio: Project = {
         imageHeight: 118,
         caption:
           '실제로 게시된 글의 제목 부분(게시 화면 캡처). 이 글의 영수증은 result: committed로 기록됐고, 계정 이름과 주소는 가렸습니다.',
-        source:
-          'sns-studio: records/x-articles/7_space-dc-published.png (상단 발췌, 계정 행 잘라냄)',
+        source: '발행 기록(발췌, 계정 행 잘라냄)',
       },
     },
     {
@@ -110,8 +109,7 @@ export const snsStudio: Project = {
         ],
         caption:
           '게시 장부와 측정 기록 저장소의 실제 개수. 승인 없이 나간 게시물을 찾으려면 승인 토큰 발급 수와 사용 수를 비교하면 됩니다.',
-        source:
-          'sns-studio: records/publish-ledger/ledger.jsonl (1,412행)과 측정 기록 저장소 (2026-12-12 실측)',
+        source: '발행 기록(발췌) · 측정 기록(2026-12-12 실측)',
       },
     },
   ],

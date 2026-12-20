@@ -12,7 +12,12 @@ writing that file and copying real artifacts into the repo.
    short caption telling how the parts are split and how they connect.
 3. **흐름 (Flow)**: input -> intermediate artifacts -> output. Each step shows a
    real artifact (an image or an excerpt of a real file) and a one-line plain
-   explanation. Every step names its source file.
+   explanation. The source is a neutral Korean label such as
+   `내부 작업 기록(발췌)`, `실제 운영 로그(발췌)`, `발행 기록(발췌)` or
+   `수업용 예시 화면`; never an internal repo name, file path, task id or pasted
+   plan-card text (`## Goal`, `Accept gates`, `Must not appear`,
+   `plan_approved_note`, `운영자 요청 원문`). Keep real artifact images and
+   honest demo states, and keep failure details plain without tool names.
 4. **시연 상태 (Demo state)**: one row per item. The state is one of
    `오늘 됨 / 일부 됨 / 아직 안 됨 / 확인 못 함`, with the date checked and how
    it was checked. Write `오늘 됨` only for something observed that day.
@@ -135,8 +140,10 @@ jumps; no canvas, no three.js and no network calls on project pages.
    `.dg-num`, `.dg-num-text`), which read the `--dg-*` theme tokens — never
    fixed light colors, or the diagram breaks on dark themes.
 6. **Add the home card** in `src/data/projects/index.ts` with a `slug` (so it
-   links to the page). Projects that are not ready stay as name-only `준비 중`
-   cards with no `slug` and no invented description.
+   links to the page). A non-project link card (such as the live lesson card
+   linking to `/class/`) uses `href` and a one-line `tagline`; name-only `준비 중`
+   cards with no `slug` stay supported but none is shown now (the old `잘자요`
+   card was removed).
 7. **Build and check**: `npm run build` and `npx astro check` must pass. Screenshot
    the built page at 1440 and 390 px, confirm no horizontal overflow
    (`scrollWidth <= innerWidth`) and no broken images, and save the shots under
@@ -151,5 +158,9 @@ jumps; no canvas, no three.js and no network calls on project pages.
 - Keep internal links and asset paths through `src/lib/url.ts` (`url()`) so the
   same build works at `/` and under `/builder-hwang/`.
 - Never publish secrets, internal hostnames, database project ids or URLs,
-  customer data, or company/client material. Run the forbidden-string grep over
-  `dist/` before reporting.
+  customer data, or company/client material. Run `node tools/check_public_terms.mjs
+  dist` after the build; the same gate runs in the Pages workflow and fails the
+  deploy on a hit (rules and patterns: `docs/deploy.md`).
+- Every project page ends with the bottom CTA "이런 시스템을 3시간에 같이
+  만듭니다 → 수업 보기" to `/class/`. Every page footer links to `/class/`, the
+  Kmong gig and the portfolio site.
