@@ -39,7 +39,7 @@ export const awsEdges: AwsEdge[] = [
   { id: 'worker2-review', from: 'worker2', to: 'review' },
   { id: 'worker3-review', from: 'worker3', to: 'review' },
   { id: 'review-board', from: 'review', to: 'board' },
-  // Dashed support lines into the rules/records/jobs lane (no pulses).
+  // Dashed support lines into the rules, records and jobs lane (no pulses).
   { id: 'review-lane', from: 'review', to: 'lane' },
   { id: 'board-lane', from: 'board', to: 'lane' },
 ];

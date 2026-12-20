@@ -11,7 +11,7 @@ export interface Artifact {
   codeLang?: string;
   groups?: { heading: string; items: string[] }[];
   caption: string;
-  // Where the artifact comes from in the source project.
+  // Neutral Korean source label (no internal path, repo name or task id).
   source: string;
 }
 
@@ -54,4 +54,6 @@ export interface ProjectCard {
   state?: DemoState;
   // A real image under /public/media/<slug>/ shown on the home card.
   cardMedia?: string;
+  // Internal target for a non-project card (for example the lesson page).
+  href?: string;
 }

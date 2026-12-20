@@ -1,0 +1,26 @@
+# Release gate for the public site (t851). One case-insensitive regex per line; '#' lines are comments.
+# Checked by tools/check_public_terms.mjs over dist/.
+project-manager:
+sns-studio:
+plans/
+records/
+app/public
+01_content
+02_screens
+06_design
+01_system
+t768
+t474
+launchctl
+lt_ops_monitor
+\x23\x23\s*Goal
+Accept gates
+Must not appear
+plan_approved_note
+운영자 요청 원문
+/Users/
+~/Workspace
+tailnet
+\.ts\.net
+companyhih2
+\bgint\b

@@ -347,6 +347,13 @@ main {
   color: var(--accent-ink);
 }
 
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 10px 0 0;
+}
+
 .kicker {
   font-size: 13px;
   letter-spacing: 0.14em;
@@ -504,6 +511,16 @@ a.card:hover {
 }
 
 /* Project page */
+.project-cta {
+  padding: 56px 0;
+  border-top: 1px solid var(--line);
+}
+
+.project-cta .wrap {
+  display: flex;
+  justify-content: center;
+}
+
 .project-head {
   padding: 64px 0 56px;
   border-bottom: 1px solid var(--line);
@@ -1608,6 +1625,20 @@ a.card:hover {
 
 .bh-home .bh-card:hover .bh-card-glow {
   opacity: 1;
+}
+
+.bh-home .bh-card--lesson {
+  justify-content: center;
+}
+
+.bh-home .bh-card--lesson .bh-card-body {
+  flex: 1;
+  justify-content: center;
+  padding: 34px 36px;
+}
+
+.bh-home .bh-card--lesson .name {
+  font-size: clamp(24px, 2.8vw, 32px);
 }
 
 .bh-home .bh-card.dim {

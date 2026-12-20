@@ -21,7 +21,7 @@ export const luckTurtle: Project = {
         imageWidth: 576,
         imageHeight: 476,
         caption: '실제 좌판 사진. 여기서 개체 하나하나를 찾아냅니다.',
-        source: 'app/public/stalls/stall_01.png',
+        source: '실제 좌판 사진',
       },
     },
     {
@@ -33,7 +33,7 @@ export const luckTurtle: Project = {
         imageWidth: 320,
         imageHeight: 320,
         caption: '검출 뒤 잘라 낸 개체 칩. 상품 카드와 그릇 미리보기에 쓰입니다.',
-        source: 'app/public/turtles/stall1_13.png',
+        source: '실제 개체 칩(발췌)',
       },
     },
     {
@@ -45,7 +45,7 @@ export const luckTurtle: Project = {
         imageWidth: 1600,
         imageHeight: 1040,
         caption: '좌판 화면. 사진 위 개체를 누르면 카드가 열리고, 그릇에 담을 수 있습니다.',
-        source: '02_screens/attachments/stall_6-1280.jpg',
+        source: '실제 스토어 화면',
       },
     },
     {
@@ -58,7 +58,7 @@ export const luckTurtle: Project = {
         imageHeight: 844,
         caption:
           '주문서 화면 시안. 결제는 지금 프로덕션에서 열리지 않아 실제 결제로는 확인하지 못했습니다.',
-        source: '06_design/attachments/screen_checkout.png',
+        source: '주문서 화면 시안',
       },
     },
     {
@@ -77,17 +77,17 @@ export const luckTurtle: Project = {
         ],
         caption:
           '설계 문서에서 가져온 발송·정산 블록의 역할입니다. 지금까지 유료 주문이 0건이라 실제 거래로는 확인하지 못했습니다.',
-        source: '01_system/07_shipping-settlement.md §2',
+        source: '내부 작업 기록(발췌)',
       },
     },
     {
       title: '운영 루프',
       body: '예약 작업이 5분마다 상태를 보고, 아침마다 요약과 스냅샷을 남기고, 노션 사본을 맞춥니다.',
       artifact: {
-        code: '[2026-12-10 22:35:00] INFO === lt_ops_monitor 완료 ===\n[2026-12-10 09:15:06] INFO 일일 요약 발송 완료\n[2026-12-10 08:05:03] INFO 스냅샷 저장 완료: 2026-12-09\n2026-12-10 08:31:16 no changes',
+        code: '[2026-12-10 22:35:00] INFO === 운영 점검 완료 ===\n[2026-12-10 09:15:06] INFO 일일 요약 발송 완료\n[2026-12-10 08:05:03] INFO 스냅샷 저장 완료: 2026-12-09\n2026-12-10 08:31:16 no changes',
         codeLang: 'text',
-        caption: '오늘 실제로 남은 예약 작업 로그.',
-        source: '예약 작업 로그 (2026-12-10 실행분)',
+        caption: '오늘 실제로 남은 예약 작업 로그. 작업 이름은 가렸습니다.',
+        source: '실제 운영 로그(발췌)',
       },
     },
   ],
@@ -96,7 +96,7 @@ export const luckTurtle: Project = {
     {
       item: '공개 페이지 접속 (홈, 좌판 목록, 일정)',
       state: 'done',
-      checked: '2026-12-10 · headless Chromium으로 열어 HTTP 200과 스크린샷 확인',
+      checked: '2026-12-10 · 브라우저로 열어 HTTP 200과 화면 확인',
     },
     {
       item: '좌판 입장 대기 화면',
@@ -112,8 +112,7 @@ export const luckTurtle: Project = {
     {
       item: '담기, 주문, 결제',
       state: 'unknown',
-      checked:
-        '2026-12-10 · 결제 시작 금지와 프로덕션 결제 위젯 이슈(2026-08-13 빌드)로 오늘 확인 못 함',
+      checked: '2026-12-10 · 결제 기능이 아직 열리지 않아 오늘 확인 못 함',
     },
     {
       item: '이미지 검출 워커',
@@ -144,8 +143,7 @@ export const luckTurtle: Project = {
     {
       item: '인스타 일정 수집',
       state: 'notdone',
-      checked:
-        '2026-12-10 · launchctl에 로드되지 않았고 마지막 실행(2026-11-29)이 로그인 실패로 끝남. /schedule 갱신이 멈춤',
+      checked: '2026-12-10 · 아직 안 됨: 자동 일정 수집이 멈춰 새 일정이 갱신되지 않음',
     },
     {
       item: '발송과 정산',

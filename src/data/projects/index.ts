@@ -22,8 +22,11 @@ export const projectCards: ProjectCard[] = [
     tagline: snsStudio.kicker,
     cardMedia: '/media/sns-studio/video-thumbnail.png',
   },
-  { name: 'AI로 같이 만들기', tagline: '' },
-  { name: '잘자요', tagline: '' },
+  {
+    name: 'AI로 같이 만들기',
+    tagline: '3시간 1:1 대면 레슨 · 199,000원',
+    href: '/class/',
+  },
 ];
 
 export const projects = { 'luck-turtle': luckTurtle, 'ai-work-system': aiWorkSystem, 'sns-studio': snsStudio };

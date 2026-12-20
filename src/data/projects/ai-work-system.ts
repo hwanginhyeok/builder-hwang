@@ -16,43 +16,36 @@ export const aiWorkSystem: Project = {
       title: '한 문장 요청',
       body: '모든 일은 운영자의 요청 한 문장에서 시작합니다. 이 사이트도 한 문장으로 시작했습니다.',
       artifact: {
-        code: '"우리 홈페이지 만들고 각 프로젝트 소개하는것도 만들자. 우선 하나하나 프로젝트 단위로 구성하고 하나하나 같이 검토하고 제대로 만들고 시연가능한 상태인지 보고 이걸 가시적으로 잘 표현하고. 결과물과 중간 생성물을 토대로 플로우를 제대로 설명해보자."',
-        codeLang: 'text',
-        caption: '2026-12-10 운영자 요청 원문. 지시서와 기록에 그대로 남습니다.',
-        source: 'project-manager: plans/t768-homepage-project-showcase.md',
+        caption:
+          '2026-12-10 운영자의 요청 한 문장에서 시작했습니다. 요청 내용은 비공개라 옮기지 않았습니다.',
+        source: '내부 작업 기록(발췌)',
       },
     },
     {
       title: '계획 카드',
       body: 'PM AI가 요청을 목표와 방법, 다섯 단계가 적힌 계획 카드로 정리합니다. 운영자가 계획을 승인하면 일이 시작됩니다.',
       artifact: {
-        code: '## Goal\nOne home page plus one page per project. Each project page is built one at a time,\nreviewed with the operator, checked for whether it can be demonstrated today, and\nexplains the flow from real outputs and intermediate artifacts.\n\n1. [x] PM: inventory of candidate projects (what it is, runs today?, artifacts available, public or private) and a proposed order; operator picks the list and order | 프로젝트 목록·순서 정하기\n2. [x] Worker: page form and new home draft, plus the pilot project page with a verified demo check | 양식·홈 초안·첫 프로젝트 페이지\n3. [x] Operator reviews the pilot page and the form | 첫 페이지 검토 | operator\n4. [ ] Workers: remaining project pages one by one, each reviewed by the operator before the next | 나머지 프로젝트 페이지\n5. [ ] PM: publish, read back at desktop and phone width, link from the Kmong profile where allowed | 공개·확인',
-        codeLang: 'markdown',
         caption:
-          '계획 카드의 목표와 다섯 단계. 체크 표시는 지금까지 끝난 단계를 나타냅니다.',
-        source: 'project-manager: plans/t768-homepage-project-showcase.md',
+          '계획 카드에는 목표와 다섯 단계, 단계마다 맡을 사람과 할 일이 적힙니다. 원문은 비공개라 옮기지 않았습니다.',
+        source: '내부 작업 기록(발췌)',
       },
     },
     {
       title: '후보 조사와 순서 정하기',
       body: '어떤 프로젝트를 소개할지 PM이 조사하고 순서를 제안하면, 운영자가 순서를 직접 골랐습니다. 파일럿은 행운의 거북이, 그다음이 이 페이지입니다. 조사 목록은 비공개 항목이 섞여 있어 내용을 보여 주지 않습니다.',
       artifact: {
-        code: 'plan_approved_note: operator replied "ㄱㄱ" (2026-12-10) to the PM message listing the candidate projects, the recommended order (luck-turtle pilot first) and the plan approval request for t768.',
-        codeLang: 'text',
         caption:
-          '운영자가 순서를 고르고 계획을 승인한 기록. 조사 목록 자체는 비공개라 보여 주지 않습니다.',
-        source: 'project-manager: plans/t768-homepage-project-showcase.md',
+          '운영자가 순서를 고르고 계획을 승인한 기록이 남습니다. 조사 목록과 승인 메시지 원문은 비공개라 옮기지 않았습니다.',
+        source: '내부 작업 기록(발췌)',
       },
     },
     {
       title: '워커 작업 지시',
       body: 'PM이 워커 AI에게 일을 나눠 줍니다. 지시서에는 무엇을 만들지, 무엇을 통과해야 하는지, 절대 나와서는 안 되는 것이 함께 적힙니다.',
       artifact: {
-        code: '## Accept gates (run and paste real output in your done report)\n- npm run build exits 0; astro check clean.\n- Screenshots of the built site at 1440 and 390 px; no horizontal overflow,\n  every image loads.\n- Every flow step names its source file.\n- The grep for forbidden strings over dist/ returns nothing.\n- Commit on your branch. Do not merge, do not change repo visibility.\n\n## Must not appear on any page or in the repo\nSecrets, tokens, internal hostnames, admin screens with real orders, customer\nnames, company or client material, the operator\'s real name, phone, email or\nhome area. Before copying an image, open it and check it for personal data;\nskip it and note it if unsure.',
-        codeLang: 'markdown',
         caption:
-          '지시서의 검수 기준과 금지 목록 부분을 발췌해 옮겼습니다. 비공개 이름과 주소는 일반 단어로 바꿨습니다.',
-        source: 'project-manager: records/t768/task-pilot-luck-turtle.md 발췌',
+          '작업 지시서에는 만들 것, 통과해야 하는 검수 기준, 나오면 안 되는 것이 함께 적힙니다. 원문은 비공개라 옮기지 않았습니다.',
+        source: '내부 작업 기록(발췌)',
       },
     },
     {
@@ -63,7 +56,7 @@ export const aiWorkSystem: Project = {
         codeLang: 'text',
         caption:
           '이 저장소의 실제 커밋 목록. 첫 실행에서 사이트와 파일럿 페이지가 만들어졌고, 검토 뒤 수정이 하나 더 붙었습니다.',
-        source: '이 저장소 git log',
+        source: '실제 커밋 기록(발췌)',
       },
     },
     {
@@ -77,7 +70,7 @@ export const aiWorkSystem: Project = {
         imageHeight: 1412,
         caption:
           '검토에서 고친 대표 사례. 왼쪽은 폰 폭에서 구조도 오른쪽이 잘려 보이던 모습이고, 오른쪽은 세로 배치로 전체가 보이게 고친 뒤 모습입니다.',
-        source: '이 저장소 records/t768-screens/diagram-390.png (008b23a 커밋 이전과 이후)',
+        source: '내부 작업 기록(발췌)',
       },
     },
     {
@@ -91,7 +84,7 @@ export const aiWorkSystem: Project = {
         imageHeight: 1800,
         caption:
           '지금까지 합쳐진 결과물. 홈과 파일럿 프로젝트 페이지(행운의 거북이)를 데스크톱과 폰 폭으로 담았습니다.',
-        source: '이 저장소 records/t768-screens/',
+        source: '내부 작업 기록(발췌)',
       },
     },
   ],
