@@ -43,6 +43,13 @@ export const lessonTopics: LessonTopic[] = [
     imageAlt: '승인된 글과 미승인 글의 처리 결과를 보여 주는 예약 발행 예시 화면',
   },
   {
+    slug: 'naver-blog-automation',
+    title: '네이버 블로그 자동화 — 페르소나·글·댓글·노출',
+    line: '공개 키트를 수업용으로 줄인 오프라인 버전에서 수집·페르소나·글 초안·검증·승인·발행·댓글·노출 흐름을 연습합니다.',
+    image: '/media/class/topics/naver-blog-automation.png',
+    imageAlt: '댓글 분류와 게시·차단·건너뜀 판정 결과를 보여 주는 네이버 블로그 자동화 예시 화면',
+  },
+  {
     slug: 'agent-team',
     title: '매니저 AI + 워커 AI 팀',
     line: '목표를 넣으면 매니저 AI가 일을 쪼개 워커 AI에 배정하고 실행 증거가 있는 결과만 통과시킵니다.',
