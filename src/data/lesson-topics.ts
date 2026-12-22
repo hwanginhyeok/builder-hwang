@@ -44,8 +44,8 @@ export const lessonTopics: LessonTopic[] = [
   },
   {
     slug: 'naver-blog-automation',
-    title: '네이버 블로그 자동화 — 페르소나·글·댓글·노출',
-    line: '공개 키트를 수업용으로 줄인 오프라인 버전에서 수집·페르소나·글 초안·검증·승인·발행·댓글·노출 흐름을 연습합니다.',
+    title: '네이버 블로그 자동화',
+    line: '블로그 글감·댓글·검색 결과·성장 지표를 작은 오프라인 데모로 넣으면 공개 키트의 승인 게이트와 상한 규칙대로 판정 결과를 만듭니다.',
     image: '/media/class/topics/naver-blog-automation.png',
     imageAlt: '댓글 분류와 게시·차단·건너뜀 판정 결과를 보여 주는 네이버 블로그 자동화 예시 화면',
   },
@@ -90,6 +90,13 @@ export const lessonTopics: LessonTopic[] = [
     line: '내 자산·모델·업무 카드를 넣으면 AI 워커 배정과 진행 상태를 한 화면 업무판으로 보여 줍니다.',
     image: '/media/class/topics/my-ai-workboard.png',
     imageAlt: '업무 카드의 상태와 배정 워커를 보여 주는 AI 업무판 예시 화면',
+  },
+  {
+    slug: 'job-hunt',
+    title: 'AI 취업 준비 시스템',
+    line: '가상 지원자의 경력과 공개 공고를 넣으면 수집→정리→제출→면접→합격→달력 6단계 산출물이 한 번에 나옵니다.',
+    image: '/media/class/topics/job-hunt.png',
+    imageAlt: '오퍼 A와 B의 2년 누적 기대 보상·주간 통근 시간·가중 점수 비교와 합격 추천을 보여 주는 취업 준비 예시 화면',
   },
 ];
 
