@@ -5,14 +5,14 @@ import { lessonTopics, toolboxTopic } from '../../../data/lesson-topics';
 ---
 
 <PlainPage
-  title="수업 주제 12선 · AI로 같이 만들기 · 빌더황"
-  description="1:1 수업 AI로 같이 만들기에서 같이 만들어 볼 수 있는 주제 12가지와 9부 도구 상자. 주제별 한 줄 설명과 단계별 예시 화면."
+  title={`수업 주제 ${lessonTopics.length}선 · AI로 같이 만들기 · 빌더황`}
+  description={`1:1 수업 AI로 같이 만들기에서 같이 만들어 볼 수 있는 주제 ${lessonTopics.length}가지와 9부 도구 상자. 주제별 한 줄 설명과 단계별 예시 화면.`}
 >
   <article class="topics-page">
     <header class="topics-hero">
       <div class="wrap">
         <p class="kicker">AI로 같이 만들기 · 수업 주제</p>
-        <h1>수업에서 같이 만드는 주제 12선</h1>
+        <h1>수업에서 같이 만드는 주제 {lessonTopics.length}선</h1>
         <p class="lead">
           만들고 싶은 것에 가까운 주제를 골라 수업에서 함께 만듭니다. 각 주제마다 한 줄 설명과 단계별 예시
           화면을 준비했습니다.
@@ -24,8 +24,8 @@ import { lessonTopics, toolboxTopic } from '../../../data/lesson-topics';
     </header>
 
     <div class="wrap topics-body">
-      <section aria-labelledby="topics-12">
-        <h2 id="topics-12" class="section-label">주제 12선</h2>
+      <section aria-labelledby="topics-lessons">
+        <h2 id="topics-lessons" class="section-label">주제 {lessonTopics.length}선</h2>
         <div class="topics-grid">
           {
             lessonTopics.map((topic, i) => (

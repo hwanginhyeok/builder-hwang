@@ -31,6 +31,8 @@ jobs:
             echo "::error::Repository variable PUBLIC_INTAKE_API_BASE is empty. Set it under Settings > Secrets and variables > Actions > Variables (public intake API origin) before deploying."
             exit 1
           fi
+      - name: Check class topics match manifest
+        run: node tools/check_class_topics.mjs
       - run: npm ci
       - name: Build
         env:

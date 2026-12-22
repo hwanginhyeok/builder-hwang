@@ -8,9 +8,11 @@ introduction → topics → questionnaire → privacy notice.
 | Route | File | Content |
 | --- | --- | --- |
 | `/class/` | `src/pages/class/index.astro` | Lesson intro, 5 steps (문의 → 문진표 → 확정 → 수업 → 정리), the instructor block (`강사 소개`: 빌더황 · 시스템 구축가 · 문제 해결사, career facts only, links to the three project pages and the portfolio), places, preparation, pricing, FAQ (including 세금계산서 발행 불가 (개인 판매자)). Kmong gig `https://kmong.com/gig/906399` is the only order channel. |
-| `/class/topics/` | `src/pages/class/topics/index.astro` | 12 topics and the 9부 toolbox from `src/data/lesson-topics.ts`; each card has one real step picture copied from the topic's `sample/steps/` into `public/media/class/topics/`. The 12th topic card is 네이버 블로그 자동화 (`naver-blog-automation`, image source: `ai-build-together` topic `topics/naver-blog-automation/sample/steps/02-comment-gate.png`, copied unchanged at 1080×630). |
+| `/class/topics/` | `src/pages/class/topics/index.astro` | 13 topics and the 9부 toolbox from `src/data/lesson-topics.ts`; each card has one real step picture copied from the topic's `sample/steps/` into `public/media/class/topics/`. |
 | `/questionnaire/?t=TOKEN` | `src/pages/questionnaire/index.astro` | Token from the query string → `GET /lesson-q/api/form/<token>` → renders q1..q10 with hints and counters, consent checkbox with a link to `/privacy/`, hidden honeypot, POST `/lesson-q/api/submit/<token>` → thank-you screen. Works without login; no third-party scripts. |
 | `/privacy/` | `src/pages/privacy/index.astro` | Collected: platform nickname + answers. Purpose: lesson suitability and preparation. Kept 1 year after the case closes. No phone/e-mail collected. Contact through Kmong messages only. |
+
+Topic cards are generated from `ai-build-together/topics/class-cards.json` and each topic README summary. From that repo, run `python3 tools/export_class_topics.py --manifest topics/manifest.json --builder-root ../builder-hwang`. `src/data/lesson-topics.manifest.json` is the copy of that manifest. Do not hand-edit `src/data/lesson-topics.ts`. `node tools/check_class_topics.mjs` fails in CI when the TypeScript or the images drift.
 
 The pages use `src/layouts/PlainPage.astro` and the `plain` theme token block in
 `src/styles/global.css`: white background in light and dark device modes
