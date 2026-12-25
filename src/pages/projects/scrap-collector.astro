@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectPage from '../../components/ProjectPage.astro';
+import ScrapCollectorDiagram from '../../components/ScrapCollectorDiagram.astro';
+import ScrapCollectorHeaderCards from '../../components/scrap-collector/ScrapCollectorHeaderCards.astro';
+import { scrapCollector } from '../../data/projects/scrap-collector';
+---
+
+<BaseLayout
+  theme={scrapCollector.theme}
+  title="AI 폐지줍기 · 빌더황"
+  description="X에 흩어진 폐지줍기 목록을 하루 두 번 모아 표·달력·카드로 보여 주고, 자동 응모 봇이 한 번만 제출하는 시스템의 문제, 시스템, 흐름, 시연 상태."
+>
+  <ProjectPage project={scrapCollector}>
+    <ScrapCollectorHeaderCards slot="header-visual" />
+    <ScrapCollectorDiagram slot="diagram" />
+  </ProjectPage>
+</BaseLayout>

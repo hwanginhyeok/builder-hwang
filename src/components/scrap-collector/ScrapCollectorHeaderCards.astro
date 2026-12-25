@@ -1,0 +1,219 @@
+---
+// Header visual: a small fanned stack of the page's real board crops over the
+// editorial gradient mesh. Only files in public/media/scrap-collector/ are used.
+import { url } from '../../lib/url';
+---
+
+<div class="sc-head-cards" data-sc-head-cards>
+  <div class="sc-hc-layer sc-hc-back" data-sc-depth="-16">
+    <figure class="sc-hc-card sc-hc-card-table">
+      <img
+        src={url('/media/scrap-collector/review-table.png')}
+        alt="보드 탭의 표 화면. 마감 순서로 정렬된 공공기관 행사 목록."
+        width="1440"
+        height="1300"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  </div>
+  <div class="sc-hc-layer sc-hc-front" data-sc-depth="14">
+    <figure class="sc-hc-card sc-hc-card-calendar">
+      <img
+        src={url('/media/scrap-collector/review-calendar.png')}
+        alt="보드 탭의 마감 달력 화면. 날짜 칸마다 마감인 행사 칩이 놓여 있다."
+        width="1440"
+        height="1200"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</div>
+
+<style>
+  .sc-head-cards {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .sc-hc-layer {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.3s ease-out;
+    will-change: transform;
+  }
+
+  .sc-hc-card {
+    margin: 0;
+    position: absolute;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 7px;
+    box-shadow:
+      0 24px 48px -24px rgba(22, 19, 31, 0.4),
+      0 6px 16px -10px rgba(22, 19, 31, 0.25);
+  }
+
+  .sc-hc-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: var(--img-bg);
+  }
+
+  .sc-hc-back .sc-hc-card {
+    width: 74%;
+    left: 10%;
+    top: 8%;
+    transform: rotate(-5deg);
+    animation: sc-hc-float-a 7.5s ease-in-out infinite alternate;
+  }
+
+  .sc-hc-front .sc-hc-card {
+    width: 76%;
+    left: 16%;
+    top: 46%;
+    transform: rotate(3deg);
+    animation: sc-hc-float-b 9s ease-in-out 0.8s infinite alternate;
+  }
+
+  @keyframes sc-hc-float-a {
+    from {
+      translate: 0 -5px;
+    }
+    to {
+      translate: 0 6px;
+    }
+  }
+
+  @keyframes sc-hc-float-b {
+    from {
+      translate: 0 5px;
+    }
+    to {
+      translate: 0 -6px;
+    }
+  }
+
+  :global([data-theme='editorial'] .bh-header-visual) {
+    border-color: transparent;
+    background-image:
+      linear-gradient(var(--surface), var(--surface)),
+      linear-gradient(
+        115deg,
+        rgba(224, 69, 123, 0.85),
+        rgba(107, 75, 255, 0.85),
+        rgba(224, 69, 123, 0.85)
+      );
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    background-size:
+      100% 100%,
+      300% 300%;
+    animation: sc-hc-border-shift 16s ease-in-out infinite alternate;
+  }
+
+  @keyframes sc-hc-border-shift {
+    from {
+      background-position:
+        0 0,
+        0% 0%;
+    }
+    to {
+      background-position:
+        0 0,
+        100% 100%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sc-hc-back .sc-hc-card {
+      width: 66%;
+      left: 7%;
+      top: 6%;
+    }
+
+    .sc-hc-front .sc-hc-card {
+      width: 72%;
+      left: 16%;
+      top: 44%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sc-hc-layer {
+      transition: none;
+      transform: none !important;
+    }
+
+    .sc-hc-back .sc-hc-card,
+    .sc-hc-front .sc-hc-card {
+      animation: none;
+    }
+
+    :global([data-theme='editorial'] .bh-header-visual) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const REDUCED = '(prefers-reduced-motion: reduce)';
+  const POINTER = '(hover: hover) and (pointer: fine)';
+
+  function initHeaderCards(): void {
+    const root = document.querySelector<HTMLElement>('[data-sc-head-cards]');
+    if (!root || root.dataset.scHcReady) return;
+    root.dataset.scHcReady = 'true';
+
+    if (
+      window.matchMedia(REDUCED).matches ||
+      !window.matchMedia(POINTER).matches
+    )
+      return;
+
+    const layers = Array.from(
+      root.querySelectorAll<HTMLElement>('[data-sc-depth]'),
+    );
+    if (!layers.length) return;
+
+    const zone = root.closest<HTMLElement>('.bh-header-visual') ?? root;
+
+    zone.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const rect = zone.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / (rect.width || 1) - 0.5;
+        const ny = (event.clientY - rect.top) / (rect.height || 1) - 0.5;
+        for (const layer of layers) {
+          const depth = Number.parseFloat(layer.dataset.scDepth ?? '0');
+          layer.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(
+            ny * depth
+          ).toFixed(1)}px, 0)`;
+        }
+      },
+      { passive: true },
+    );
+
+    zone.addEventListener(
+      'pointerleave',
+      () => {
+        for (const layer of layers) layer.style.transform = 'translate3d(0, 0, 0)';
+      },
+      { passive: true },
+    );
+  }
+
+  const store = window as unknown as { __scHcBound?: boolean };
+  if (!store.__scHcBound) {
+    store.__scHcBound = true;
+    document.addEventListener('astro:page-load', initHeaderCards);
+  }
+  initHeaderCards();
+</script>
