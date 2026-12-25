@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 760" width="820" height="760" role="img" aria-label="폐지줍기 시스템 다이어그램">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;}
+</style>
+<rect width="820" height="760" fill="#ffffff"/>
+<line x1="410" y1="98" x2="410" y2="124" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+<polygon points="402,120 418,120 410,136" fill="#1d4ed8"/>
+<line x1="410" y1="228" x2="410" y2="254" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+<polygon points="402,250 418,250 410,266" fill="#1d4ed8"/>
+<line x1="410" y1="358" x2="410" y2="384" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+<polygon points="402,380 418,380 410,396" fill="#1d4ed8"/>
+<line x1="410" y1="488" x2="410" y2="514" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+<polygon points="402,510 418,510 410,526" fill="#1d4ed8"/>
+<line x1="410" y1="618" x2="410" y2="644" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+<polygon points="402,640 418,640 410,656" fill="#1d4ed8"/>
+
+<rect x="60" y="10" width="700" height="86" rx="20" fill="#ffffff" stroke="#dbe3ef" stroke-width="3"/>
+<rect x="78" y="37" width="46" height="32" rx="9" fill="#ffffff" stroke="#bfd3fa" stroke-width="3"/>
+<text x="101" y="59" text-anchor="middle" font-size="19" font-weight="800" fill="#1d4ed8">01</text>
+<text x="140" y="51" font-size="28" font-weight="800" fill="#0f172a">X 큐레이터 8명</text>
+<text x="140" y="79" font-size="20" font-weight="700" fill="#64748b">폐지줍기 목록을 공유해요</text>
+
+<rect x="60" y="140" width="700" height="86" rx="20" fill="#eff4ff" stroke="#bfd3fa" stroke-width="3"/>
+<rect x="78" y="167" width="46" height="32" rx="9" fill="#ffffff" stroke="#bfd3fa" stroke-width="3"/>
+<text x="101" y="189" text-anchor="middle" font-size="19" font-weight="800" fill="#1d4ed8">02</text>
+<text x="140" y="181" font-size="28" font-weight="800" fill="#0f172a">수집기</text>
+<text x="140" y="209" font-size="20" font-weight="700" fill="#64748b">하루 두 번 · 08:30 / 18:30</text>
+
+<rect x="60" y="270" width="700" height="86" rx="20" fill="#ffffff" stroke="#dbe3ef" stroke-width="3"/>
+<rect x="78" y="297" width="46" height="32" rx="9" fill="#ffffff" stroke="#bfd3fa" stroke-width="3"/>
+<text x="101" y="319" text-anchor="middle" font-size="19" font-weight="800" fill="#1d4ed8">03</text>
+<text x="140" y="311" font-size="28" font-weight="800" fill="#0f172a">보드 탭</text>
+<text x="140" y="339" font-size="20" font-weight="700" fill="#64748b">표 · 달력 · 카드로 한눈에</text>
+
+<rect x="60" y="400" width="700" height="86" rx="20" fill="#eff4ff" stroke="#bfd3fa" stroke-width="3"/>
+<rect x="78" y="427" width="46" height="32" rx="9" fill="#ffffff" stroke="#bfd3fa" stroke-width="3"/>
+<text x="101" y="449" text-anchor="middle" font-size="19" font-weight="800" fill="#1d4ed8">04</text>
+<text x="140" y="441" font-size="28" font-weight="800" fill="#0f172a">자동 응모 봇</text>
+<text x="140" y="469" font-size="20" font-weight="700" fill="#64748b">AI 답 선택(Jev) → 네이버·구글 폼 제출</text>
+
+<rect x="60" y="530" width="700" height="86" rx="20" fill="#ffffff" stroke="#dbe3ef" stroke-width="3"/>
+<rect x="78" y="557" width="46" height="32" rx="9" fill="#ffffff" stroke="#bfd3fa" stroke-width="3"/>
+<text x="101" y="579" text-anchor="middle" font-size="19" font-weight="800" fill="#1d4ed8">05</text>
+<text x="140" y="571" font-size="28" font-weight="800" fill="#0f172a">본인인증 도구</text>
+<text x="140" y="599" font-size="20" font-weight="700" fill="#64748b">본인인증이 필요한 이벤트만</text>
+
+<rect x="60" y="660" width="700" height="86" rx="20" fill="#eff4ff" stroke="#bfd3fa" stroke-width="3"/>
+<rect x="78" y="687" width="46" height="32" rx="9" fill="#ffffff" stroke="#bfd3fa" stroke-width="3"/>
+<text x="101" y="709" text-anchor="middle" font-size="19" font-weight="800" fill="#1d4ed8">06</text>
+<text x="140" y="701" font-size="28" font-weight="800" fill="#0f172a">원장 · 결과 보드</text>
+<text x="140" y="729" font-size="20" font-weight="700" fill="#64748b">응모는 딱 한 번만 기록</text>
+</svg>

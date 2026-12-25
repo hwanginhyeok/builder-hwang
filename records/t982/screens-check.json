@@ -1,0 +1,49 @@
+{
+  "scrap-collector-1280.png": {
+    "metrics": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "title": "AI 폐지줍기 · 빌더황",
+      "h1": "AI 폐지줍기",
+      "broken": [],
+      "imgCount": 4
+    },
+    "consoleErrors": []
+  },
+  "scrap-collector-390.png": {
+    "metrics": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "title": "AI 폐지줍기 · 빌더황",
+      "h1": "AI 폐지줍기",
+      "broken": [],
+      "imgCount": 4
+    },
+    "consoleErrors": []
+  },
+  "home": {
+    "cardLinks": [
+      {
+        "href": "/projects/luck-turtle/",
+        "name": "행운의 거북이"
+      },
+      {
+        "href": "/projects/ai-work-system/",
+        "name": "AI 작업 시스템"
+      },
+      {
+        "href": "/projects/sns-studio/",
+        "name": "SNS 스튜디오"
+      },
+      {
+        "href": "/projects/scrap-collector/",
+        "name": "AI 폐지줍기"
+      },
+      {
+        "href": "/class/",
+        "name": "AI로 같이 만들기"
+      }
+    ],
+    "hasScrapMedia": true
+  }
+}
